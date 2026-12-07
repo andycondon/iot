@@ -1,0 +1,22 @@
+{
+  "status": "ready",
+  "schematic_path": "/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/mcp/pixelhub_moved/pixelhub_moved.kicad_sch",
+  "before_snapshot": "/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/mcp/pixelhub_moved/.kicad-mcp/visual-diff-634fb6b83878db0e-before.kicad_sch",
+  "before_sha256": "21e9191beedf6820a97b7973c8046cf2c46d434e63f15e8ba367769684ab8edd",
+  "after_sha256": "e16a95e18bdfe618fa353d001f2d6b1df9e709dba1db47f652c8eb5845a6d0ca",
+  "changed_objects": [
+    {
+      "id": "no_connect:252.73,115.57",
+      "kind": "no_connect",
+      "change": "added",
+      "before": null,
+      "after": {
+        "kind": "no_connect",
+        "x": 252.73,
+        "y": 115.57
+      }
+    }
+  ],
+  "changed_refs": [],
+  "changed_nets": []
+}

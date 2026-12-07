@@ -1,0 +1,238 @@
+{
+  "status": "ready",
+  "schematic_path": "/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/mcp/pixelhub_faults/pixelhub_faults.kicad_sch",
+  "before_snapshot": "/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/mcp/pixelhub_faults/.kicad-mcp/visual-diff-b75f4b00a7c27857-before.kicad_sch",
+  "before_sha256": "664530fe71a682b7e507f54eb96651dca6f7ec9dc4d166e2410583289a41c89d",
+  "after_sha256": "123b3213524df34be21f4c8b32a5a1c615bc526106ceae819f234d9f63efb616",
+  "changed_objects": [
+    {
+      "id": "symbol:U1:unit=1",
+      "kind": "symbol",
+      "change": "modified",
+      "before": {
+        "kind": "symbol",
+        "lib_id": "74xx:74AHCT125",
+        "reference": "U1",
+        "value": "SN74AHCT125",
+        "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+        "properties": {
+          "Reference": "U1",
+          "Value": "SN74AHCT125",
+          "Footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+          "Datasheet": "",
+          "Description": ""
+        },
+        "dnp": false,
+        "in_bom": true,
+        "x": 69.85,
+        "y": 57.15,
+        "rotation": 0,
+        "unit": 1
+      },
+      "after": {
+        "kind": "symbol",
+        "lib_id": "74xx:74AHCT125",
+        "reference": "U1",
+        "value": "SN74AHCT125",
+        "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+        "properties": {
+          "Reference": "U1",
+          "Value": "SN74AHCT125",
+          "Footprint": "Package_TO_SOT_SMD:SOT-23-5",
+          "Datasheet": "",
+          "Description": ""
+        },
+        "dnp": false,
+        "in_bom": true,
+        "x": 69.85,
+        "y": 57.15,
+        "rotation": 0,
+        "unit": 1
+      }
+    },
+    {
+      "id": "symbol:U1:unit=2",
+      "kind": "symbol",
+      "change": "modified",
+      "before": {
+        "kind": "symbol",
+        "lib_id": "74xx:74AHCT125",
+        "reference": "U1",
+        "value": "SN74AHCT125",
+        "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+        "properties": {
+          "Reference": "U1",
+          "Value": "SN74AHCT125",
+          "Footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+          "Datasheet": "",
+          "Description": ""
+        },
+        "dnp": false,
+        "in_bom": true,
+        "x": 107.95,
+        "y": 57.15,
+        "rotation": 0,
+        "unit": 2
+      },
+      "after": {
+        "kind": "symbol",
+        "lib_id": "74xx:74AHCT125",
+        "reference": "U1",
+        "value": "SN74AHCT125",
+        "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+        "properties": {
+          "Reference": "U1",
+          "Value": "SN74AHCT125",
+          "Footprint": "Package_TO_SOT_SMD:SOT-23-5",
+          "Datasheet": "",
+          "Description": ""
+        },
+        "dnp": false,
+        "in_bom": true,
+        "x": 107.95,
+        "y": 57.15,
+        "rotation": 0,
+        "unit": 2
+      }
+    },
+    {
+      "id": "symbol:U1:unit=3",
+      "kind": "symbol",
+      "change": "modified",
+      "before": {
+        "kind": "symbol",
+        "lib_id": "74xx:74AHCT125",
+        "reference": "U1",
+        "value": "SN74AHCT125",
+        "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+        "properties": {
+          "Reference": "U1",
+          "Value": "SN74AHCT125",
+          "Footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+          "Datasheet": "",
+          "Description": ""
+        },
+        "dnp": false,
+        "in_bom": true,
+        "x": 146.05,
+        "y": 57.15,
+        "rotation": 0,
+        "unit": 3
+      },
+      "after": {
+        "kind": "symbol",
+        "lib_id": "74xx:74AHCT125",
+        "reference": "U1",
+        "value": "SN74AHCT125",
+        "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+        "properties": {
+          "Reference": "U1",
+          "Value": "SN74AHCT125",
+          "Footprint": "Package_TO_SOT_SMD:SOT-23-5",
+          "Datasheet": "",
+          "Description": ""
+        },
+        "dnp": false,
+        "in_bom": true,
+        "x": 146.05,
+        "y": 57.15,
+        "rotation": 0,
+        "unit": 3
+      }
+    },
+    {
+      "id": "symbol:U1:unit=4",
+      "kind": "symbol",
+      "change": "modified",
+      "before": {
+        "kind": "symbol",
+        "lib_id": "74xx:74AHCT125",
+        "reference": "U1",
+        "value": "SN74AHCT125",
+        "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+        "properties": {
+          "Reference": "U1",
+          "Value": "SN74AHCT125",
+          "Footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+          "Datasheet": "",
+          "Description": ""
+        },
+        "dnp": false,
+        "in_bom": true,
+        "x": 184.15,
+        "y": 57.15,
+        "rotation": 0,
+        "unit": 4
+      },
+      "after": {
+        "kind": "symbol",
+        "lib_id": "74xx:74AHCT125",
+        "reference": "U1",
+        "value": "SN74AHCT125",
+        "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+        "properties": {
+          "Reference": "U1",
+          "Value": "SN74AHCT125",
+          "Footprint": "Package_TO_SOT_SMD:SOT-23-5",
+          "Datasheet": "",
+          "Description": ""
+        },
+        "dnp": false,
+        "in_bom": true,
+        "x": 184.15,
+        "y": 57.15,
+        "rotation": 0,
+        "unit": 4
+      }
+    },
+    {
+      "id": "symbol:U1:unit=5",
+      "kind": "symbol",
+      "change": "modified",
+      "before": {
+        "kind": "symbol",
+        "lib_id": "74xx:74AHCT125",
+        "reference": "U1",
+        "value": "SN74AHCT125",
+        "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+        "properties": {
+          "Reference": "U1",
+          "Value": "SN74AHCT125",
+          "Footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+          "Datasheet": "",
+          "Description": ""
+        },
+        "dnp": false,
+        "in_bom": true,
+        "x": 214.63,
+        "y": 69.85,
+        "rotation": 0,
+        "unit": 5
+      },
+      "after": {
+        "kind": "symbol",
+        "lib_id": "74xx:74AHCT125",
+        "reference": "U1",
+        "value": "SN74AHCT125",
+        "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+        "properties": {
+          "Reference": "U1",
+          "Value": "SN74AHCT125",
+          "Footprint": "Package_TO_SOT_SMD:SOT-23-5",
+          "Datasheet": "",
+          "Description": ""
+        },
+        "dnp": false,
+        "in_bom": true,
+        "x": 214.63,
+        "y": 69.85,
+        "rotation": 0,
+        "unit": 5
+      }
+    }
+  ],
+  "changed_refs": [
+    "U1"
+  ],
+  "changed_nets": []
+}

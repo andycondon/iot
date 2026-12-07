@@ -1,0 +1,12 @@
+ERC WARNING: Unconnected pin: INPUT pin 4/2OE of 74AHCT125/U1.
+ERC WARNING: Unconnected pin: INPUT pin 5/2A of 74AHCT125/U1.
+ERC WARNING: Unconnected pin: TRISTATE pin 6/2Y of 74AHCT125/U1.
+ERC WARNING: Unconnected pin: TRISTATE pin 8/3Y of 74AHCT125/U1.
+ERC WARNING: Unconnected pin: INPUT pin 9/3A of 74AHCT125/U1.
+ERC WARNING: Unconnected pin: INPUT pin 10/3OE of 74AHCT125/U1.
+ERC WARNING: Unconnected pin: TRISTATE pin 11/4Y of 74AHCT125/U1.
+ERC WARNING: Unconnected pin: INPUT pin 12/4A of 74AHCT125/U1.
+ERC WARNING: Unconnected pin: INPUT pin 13/4OE of 74AHCT125/U1.
+ERC INFO: 9 warnings found while running ERC.
+ERC INFO: 0 errors found while running ERC.
+

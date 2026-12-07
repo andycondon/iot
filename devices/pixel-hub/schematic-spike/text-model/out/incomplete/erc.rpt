@@ -1,0 +1,108 @@
+ERC report (2026-12-07T08:22:37, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[pin_not_connected]: Pin not connected
+    ; error
+    @(50.80 mm, 58.42 mm): Symbol A1 Pin 3 [GND, Power input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(50.80 mm, 58.42 mm): Symbol A1 Pin 3 [GND, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(50.80 mm, 147.32 mm): Symbol A1 Pin 38 [GND, Power input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(50.80 mm, 147.32 mm): Symbol A1 Pin 38 [GND, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(50.80 mm, 149.86 mm): Symbol A1 Pin 39 [VSYS, Power input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(50.80 mm, 149.86 mm): Symbol A1 Pin 39 [VSYS, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(50.80 mm, 193.04 mm): Symbol R2 Pin 2 [2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(50.80 mm, 215.90 mm): Symbol U1 Pin 1 [1OE, Input, Line]
+[pin_not_driven]: Input pin not driven by any Output pins
+    ; error
+    @(50.80 mm, 215.90 mm): Symbol U1 Pin 1 [1OE, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(50.80 mm, 223.52 mm): Symbol U1 Pin 4 [2OE, Input, Line]
+[pin_not_driven]: Input pin not driven by any Output pins
+    ; error
+    @(50.80 mm, 223.52 mm): Symbol U1 Pin 4 [2OE, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(50.80 mm, 226.06 mm): Symbol U1 Pin 5 [2A, Input, Line]
+[pin_not_driven]: Input pin not driven by any Output pins
+    ; error
+    @(50.80 mm, 226.06 mm): Symbol U1 Pin 5 [2A, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(50.80 mm, 228.60 mm): Symbol U1 Pin 6 [2Y, Output, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(50.80 mm, 231.14 mm): Symbol U1 Pin 7 [GND, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(50.80 mm, 233.68 mm): Symbol U1 Pin 8 [3Y, Output, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(50.80 mm, 236.22 mm): Symbol U1 Pin 9 [3A, Input, Line]
+[pin_not_driven]: Input pin not driven by any Output pins
+    ; error
+    @(50.80 mm, 236.22 mm): Symbol U1 Pin 9 [3A, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(50.80 mm, 238.76 mm): Symbol U1 Pin 10 [3OE, Input, Line]
+[pin_not_driven]: Input pin not driven by any Output pins
+    ; error
+    @(50.80 mm, 238.76 mm): Symbol U1 Pin 10 [3OE, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(50.80 mm, 241.30 mm): Symbol U1 Pin 11 [4Y, Output, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(50.80 mm, 243.84 mm): Symbol U1 Pin 12 [4A, Input, Line]
+[pin_not_driven]: Input pin not driven by any Output pins
+    ; error
+    @(50.80 mm, 243.84 mm): Symbol U1 Pin 12 [4A, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(50.80 mm, 246.38 mm): Symbol U1 Pin 13 [4OE, Input, Line]
+[pin_not_driven]: Input pin not driven by any Output pins
+    ; error
+    @(50.80 mm, 246.38 mm): Symbol U1 Pin 13 [4OE, Input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(50.80 mm, 248.92 mm): Symbol U1 Pin 14 [VCC, Power input, Line]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/incomplete/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 53.34 mm): Symbol A1 [tm_A1]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/incomplete/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 162.56 mm): Symbol C2 [tm_C2]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/incomplete/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 175.26 mm): Symbol J2 [tm_J2]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/incomplete/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 190.50 mm): Symbol R2 [tm_R2]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/incomplete/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 203.20 mm): Symbol R6 [tm_R6]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/incomplete/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 215.90 mm): Symbol U1 [tm_U1]
+
+ ** ERC messages: 32  Errors 26  Warnings 6
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

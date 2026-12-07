@@ -1,0 +1,96 @@
+ERC report (2026-12-07T08:22:38, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(50.80 mm, 149.86 mm): Symbol A1 Pin 39 [VSYS, Power input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(50.80 mm, 337.82 mm): Symbol Q1 Pin 5 [D, Power input, Line]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 53.34 mm): Symbol A1 [tm_A1]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 162.56 mm): Symbol C1 [tm_C1]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 175.26 mm): Symbol C2 [tm_C2]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 187.96 mm): Symbol D1 [tm_D1]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 200.66 mm): Symbol D2 [tm_D2]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 213.36 mm): Symbol D3 [tm_D3]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 226.06 mm): Symbol F1 [tm_F1]
+[footprint_link_issues]: Footprint 'BarrelJack_Switchcraft_RAPC722X_Horizontal' not found in library 'Connector_BarrelJack'
+    ; warning
+    @(60.96 mm, 238.76 mm): Symbol J1 [tm_J1]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 238.76 mm): Symbol J1 [tm_J1]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 254.00 mm): Symbol J2 [tm_J2]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 269.24 mm): Symbol J3 [tm_J3]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 284.48 mm): Symbol J4 [tm_J4]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 299.72 mm): Symbol J5 [tm_J5]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 314.96 mm): Symbol J6 [tm_J6]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 327.66 mm): Symbol Q1 [tm_Q1]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 355.60 mm): Symbol R1 [tm_R1]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 368.30 mm): Symbol R2 [tm_R2]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 381.00 mm): Symbol R3 [tm_R3]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 393.70 mm): Symbol R4 [tm_R4]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 406.40 mm): Symbol R5 [tm_R5]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 419.10 mm): Symbol R6 [tm_R6]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 431.80 mm): Symbol R7 [tm_R7]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 444.50 mm): Symbol R8 [tm_R8]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 457.20 mm): Symbol R9 [tm_R9]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(60.96 mm, 469.90 mm): Symbol R10 [tm_R10]
+[lib_symbol_issues]: The symbol library 'textmodel' was not found at '/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/text-model/out/moved/textmodel.kicad_sym'
+    ; warning
+    @(121.92 mm, 53.34 mm): Symbol U1 [tm_U1]
+
+ ** ERC messages: 28  Errors 2  Warnings 26
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters
