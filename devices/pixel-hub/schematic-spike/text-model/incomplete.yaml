@@ -1,0 +1,21 @@
+# Pixel hub test circuit as text. Pin spec is "NAME type". Types: power_in power_out input
+# output passive bidirectional gpio (may stay unconnected) module (ignored when unconnected).
+name: incomplete
+defs:
+  two: &two {"1": "1 passive", "2": "2 passive"}
+  diode: &diode {"1": "K passive", "2": "A passive"}
+  hdr3: &hdr3 {"1": "DATA input", "2": "5V passive", "3": "GND passive"}
+parts:
+  U1: {value: SN74AHCT125, part: part_1035qe, ic: true, footprint: "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm", pins: {"1": "1OE input", "2": "1A input", "3": "1Y output", "4": "2OE input", "5": "2A input", "6": "2Y output", "7": "GND power_in", "8": "3Y output", "9": "3A input", "10": "3OE input", "11": "4Y output", "12": "4A input", "13": "4OE input", "14": "VCC power_in"}}
+  C2: {value: 0.1uF, role: shunt, footprint: "Capacitor_SMD:C_0805_2012Metric", pins: *two}
+  A1: {value: Pico_2_W, footprint: "Module:RaspberryPi_Pico_Common_THT", pins: {"1": "GP0 gpio", "2": "GP1 gpio", "3": "GND power_in", "4": "GP2 gpio", "5": "GP3 gpio", "6": "GP4 gpio", "7": "GP5 gpio", "8": "GND module", "9": "GP6 gpio", "10": "GP7 gpio", "11": "GP8 gpio", "12": "GP9 gpio", "13": "GND module", "14": "GP10 gpio", "15": "GP11 gpio", "16": "GP12 gpio", "17": "GP13 gpio", "18": "GND module", "19": "GP14 gpio", "20": "GP15 gpio", "21": "GP16 gpio", "22": "GP17 gpio", "23": "GND module", "24": "GP18 gpio", "25": "GP19 gpio", "26": "GP20 gpio", "27": "GP21 gpio", "28": "GND module", "29": "GP22 gpio", "30": "RUN module", "31": "GP26 gpio", "32": "GP27 gpio", "33": "GND module", "34": "GP28 gpio", "35": "ADC_VREF module", "36": "3V3 module", "37": "3V3_EN module", "38": "GND power_in", "39": "VSYS power_in", "40": "VBUS module"}}
+  R2: {value: 10k, role: shunt, footprint: "Resistor_SMD:R_0805_2012Metric", pins: *two}
+  R6: {value: 330, role: series, footprint: "Resistor_SMD:R_0805_2012Metric", pins: *two}
+  J2: {value: PixelPort1, footprint: "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", pins: *hdr3}
+external: [+5V, GND]   # their source (power input) is not added yet
+nets:
+  +5V: [U1.14, C2.1, J2.2]
+  GND: [U1.7, C2.2, J2.3]
+  PORT1_IN: [A1.1, U1.2, R2.1]
+  PORT1_Y: [U1.3, R6.1]
+  PORT1_DATA: [R6.2, J2.1]

@@ -1,0 +1,38 @@
+{
+  "status": "ready",
+  "schematic_path": "/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/mcp/pixelhub/pixelhub.kicad_sch",
+  "before_snapshot": "/Users/acondon/dev/github.com/andycondon/iot/.worktrees/pixel-hub-schematic-spike/devices/pixel-hub/schematic-spike/mcp/pixelhub/.kicad-mcp/visual-diff-641f5b97ae03e92f-before.kicad_sch",
+  "before_sha256": "f89d2df836264483b786d750ea5d599edd449b68b5482227a56d9cf1afb21760",
+  "after_sha256": "dda18724480661ca73eaf51ddd5f35681a1729f6f579e9615e4a14bc43be1593",
+  "changed_objects": [
+    {
+      "id": "symbol:#PWR013:unit=1",
+      "kind": "symbol",
+      "change": "added",
+      "before": null,
+      "after": {
+        "kind": "symbol",
+        "lib_id": "power:+5V",
+        "reference": "#PWR013",
+        "value": "+5V",
+        "footprint": "",
+        "properties": {
+          "Reference": "#PWR013",
+          "Value": "+5V",
+          "Footprint": "",
+          "Datasheet": "~"
+        },
+        "dnp": false,
+        "in_bom": true,
+        "x": 175.26,
+        "y": 101.6,
+        "rotation": 0,
+        "unit": 1
+      }
+    }
+  ],
+  "changed_refs": [
+    "#PWR013"
+  ],
+  "changed_nets": []
+}

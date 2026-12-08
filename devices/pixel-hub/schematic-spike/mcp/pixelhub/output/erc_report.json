@@ -1,0 +1,563 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-07T08:21:45",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/616b3f37-b460-4a86-aedd-67a4dbd1bac7",
+            "violations": [
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 30 [RUN, Passive, Line]",
+                            "pos": {
+                                "x": 40.64,
+                                "y": 78.74
+                            },
+                            "uuid": "357a1400-df41-4a31-bfac-5c7b7cfb7ea5"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 37 [3V3_EN, Passive, Line]",
+                            "pos": {
+                                "x": 40.64,
+                                "y": 81.28
+                            },
+                            "uuid": "a0903603-bafe-4dba-b6a1-aeab289549af"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 4 [GPIO2, Bidirectional, Line]",
+                            "pos": {
+                                "x": 40.64,
+                                "y": 91.44
+                            },
+                            "uuid": "764f62cf-dd2c-45eb-9c76-e07e81b810dc"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 5 [GPIO3, Bidirectional, Line]",
+                            "pos": {
+                                "x": 40.64,
+                                "y": 93.98
+                            },
+                            "uuid": "c2de93c8-417a-4e9a-81db-ba40d74f78c3"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 6 [GPIO4, Bidirectional, Line]",
+                            "pos": {
+                                "x": 40.64,
+                                "y": 96.52
+                            },
+                            "uuid": "1b5cf0c2-e5ca-4790-8e88-aeceb4f40a47"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 7 [GPIO5, Bidirectional, Line]",
+                            "pos": {
+                                "x": 40.64,
+                                "y": 99.06
+                            },
+                            "uuid": "b2dedf19-d895-49ae-9302-5d70759e949c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 9 [GPIO6, Bidirectional, Line]",
+                            "pos": {
+                                "x": 40.64,
+                                "y": 101.6
+                            },
+                            "uuid": "6e77ec4f-635c-4174-96ab-b824e6adb662"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 10 [GPIO7, Bidirectional, Line]",
+                            "pos": {
+                                "x": 40.64,
+                                "y": 104.14
+                            },
+                            "uuid": "2dcfa342-defd-4edb-8bd6-0c7d89fe6981"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 11 [GPIO8, Bidirectional, Line]",
+                            "pos": {
+                                "x": 40.64,
+                                "y": 106.68
+                            },
+                            "uuid": "872e105e-a966-45bf-9ffd-ad4a4227ef3b"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 12 [GPIO9, Bidirectional, Line]",
+                            "pos": {
+                                "x": 40.64,
+                                "y": 109.22
+                            },
+                            "uuid": "ac37a3b4-8d73-4d74-b01f-140c7f299eac"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 14 [GPIO10, Bidirectional, Line]",
+                            "pos": {
+                                "x": 40.64,
+                                "y": 111.76
+                            },
+                            "uuid": "cc2f548b-11b2-4ead-9b3f-7445d2092889"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 15 [GPIO11, Bidirectional, Line]",
+                            "pos": {
+                                "x": 40.64,
+                                "y": 114.3
+                            },
+                            "uuid": "9ed57b52-58ca-466b-a0a5-603a7b935a87"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 16 [GPIO12, Bidirectional, Line]",
+                            "pos": {
+                                "x": 40.64,
+                                "y": 116.84
+                            },
+                            "uuid": "b814391e-d793-4576-b54c-f4644c41b5df"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 17 [GPIO13, Bidirectional, Line]",
+                            "pos": {
+                                "x": 40.64,
+                                "y": 119.38
+                            },
+                            "uuid": "2c2063ce-b045-493b-8389-51e79e369d0e"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 19 [GPIO14, Bidirectional, Line]",
+                            "pos": {
+                                "x": 40.64,
+                                "y": 121.92
+                            },
+                            "uuid": "b523155c-0814-4ee1-9d05-b2602e9f6884"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 20 [GPIO15, Bidirectional, Line]",
+                            "pos": {
+                                "x": 40.64,
+                                "y": 124.46
+                            },
+                            "uuid": "3031ad53-09b6-4811-a213-01b861d6295e"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 39 [VSYS, Power input, Line]",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 63.5
+                            },
+                            "uuid": "3512ad42-a03e-4547-9dcc-4a252e5f41ed"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 39 [VSYS, Power input, Line]",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 63.5
+                            },
+                            "uuid": "3512ad42-a03e-4547-9dcc-4a252e5f41ed"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 40 [VBUS, Power output, Line]",
+                            "pos": {
+                                "x": 63.5,
+                                "y": 63.5
+                            },
+                            "uuid": "d12756ce-1164-4bbd-bfac-07c879dd8030"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 36 [3V3, Power output, Line]",
+                            "pos": {
+                                "x": 68.58,
+                                "y": 63.5
+                            },
+                            "uuid": "19909b30-deb6-4d96-8bd3-b38202ec338f"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 21 [GPIO16, Bidirectional, Line]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 88.9
+                            },
+                            "uuid": "39343661-ed2e-4b2e-832c-b1390318705e"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 22 [GPIO17, Bidirectional, Line]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 91.44
+                            },
+                            "uuid": "2e1585dd-36b5-4227-88f3-ceb1cb544952"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 24 [GPIO18, Bidirectional, Line]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 93.98
+                            },
+                            "uuid": "9f5e5932-bc14-4eaa-85e6-49867580002c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 25 [GPIO19, Bidirectional, Line]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 96.52
+                            },
+                            "uuid": "bd0231f6-ba33-4643-962f-6997861f83a9"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 26 [GPIO20, Bidirectional, Line]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 99.06
+                            },
+                            "uuid": "f149fa37-9062-4d88-b1e9-63083cb9d26f"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 27 [GPIO21, Bidirectional, Line]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 101.6
+                            },
+                            "uuid": "139c1912-34a8-4d67-b408-aacc15a7306d"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 29 [GPIO22, Bidirectional, Line]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 104.14
+                            },
+                            "uuid": "0aaa984b-bcdb-4d1a-a297-f34a6c86973c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 35 [ADC_VREF, Power input, Line]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 109.22
+                            },
+                            "uuid": "80fd0c5b-acfa-4a75-8865-10d5a1efed54"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 35 [ADC_VREF, Power input, Line]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 109.22
+                            },
+                            "uuid": "80fd0c5b-acfa-4a75-8865-10d5a1efed54"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 31 [GPIO26_ADC0, Bidirectional, Line]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 114.3
+                            },
+                            "uuid": "02bd6bce-3510-4498-a815-eeabfcfd318f"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 32 [GPIO27_ADC1, Bidirectional, Line]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 116.84
+                            },
+                            "uuid": "96583f52-dac9-4e60-88f8-48b31150550b"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 34 [GPIO28_ADC2, Bidirectional, Line]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 119.38
+                            },
+                            "uuid": "9a2ef6d1-f91a-4a87-9a3a-0b38c72ed964"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 33 [AGND, Power output, Line]",
+                            "pos": {
+                                "x": 86.36,
+                                "y": 124.46
+                            },
+                            "uuid": "0dd7ae29-5e00-4ca4-802c-80badf8ee0a7"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Symbol U1 has input pins in units [ C, D ] that are not placed",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [74AHCT125]",
+                            "pos": {
+                                "x": 139.7,
+                                "y": 76.2
+                            },
+                            "uuid": "84c0f3eb-8ffa-4bf0-954b-fb211a77c0c0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "missing_input_pin"
+                },
+                {
+                    "description": "Symbol U1 has unplaced units [ C, D ]",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [74AHCT125]",
+                            "pos": {
+                                "x": 139.7,
+                                "y": 76.2
+                            },
+                            "uuid": "84c0f3eb-8ffa-4bf0-954b-fb211a77c0c0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "missing_unit"
+                }
+            ]
+        }
+    ],
+    "source": "pixelhub.kicad_sch"
+}

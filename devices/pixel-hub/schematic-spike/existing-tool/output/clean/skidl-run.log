@@ -1,0 +1,37 @@
+WARNING: KICAD6_SYMBOL_DIR environment variable is missing, so the default KiCad symbol libraries won't be searched. @ [/private/tmp/claude-501/s/503750853450/scratchpad/spike-existing-tool/out/w_clean/<frozen importlib._bootstrap_external>:999=>/private/tmp/claude-501/s/503750853450/scratchpad/spike-existing-tool/out/w_clean/<frozen importlib._bootstrap>:488]
+WARNING: KICAD7_SYMBOL_DIR environment variable is missing, so the default KiCad symbol libraries won't be searched. @ [/private/tmp/claude-501/s/503750853450/scratchpad/spike-existing-tool/out/w_clean/<frozen importlib._bootstrap_external>:999=>/private/tmp/claude-501/s/503750853450/scratchpad/spike-existing-tool/out/w_clean/<frozen importlib._bootstrap>:488]
+WARNING: fp-lib-table file was not found. Component footprints are not available.
+WARNING: fp-lib-table file was not found. Component footprints are not available.
+WARNING: fp-lib-table file was not found. Component footprints are not available.
+WARNING: fp-lib-table file was not found. Component footprints are not available.
+ERC INFO: No errors or warnings found while running ERC.
+
+WARNING: Missing tag on  instantiated at /private/tmp/claude-501/s/503750853450/scratchpad/spike-existing-tool/out/w_clean/<frozen importlib._bootstrap>:488.
+INFO: 5 warnings found while generating netlist.
+INFO: 0 errors found while generating netlist.
+
+INFO: 5 warnings found while generating schematic.
+INFO: 0 errors found while generating schematic.
+
+EXTRA NO_PART_RECORD C2 (C): no part record, pins not checked against data
+EXTRA NO_PART_RECORD R2 (R): no part record, pins not checked against data
+EXTRA NO_PART_RECORD R6 (R): no part record, pins not checked against data
+EXTRA NO_PART_RECORD J2 (Conn_01x03): no part record, pins not checked against data
+EXTRA NO_PART_RECORD F1 (Fuse): no part record, pins not checked against data
+EXTRA NO_PART_RECORD Q1 (FDS6679AZ): no part record, pins not checked against data
+EXTRA NO_PART_RECORD R1 (R): no part record, pins not checked against data
+EXTRA NO_PART_RECORD D1 (D_TVS): no part record, pins not checked against data
+EXTRA NO_PART_RECORD C1 (C_Polarized): no part record, pins not checked against data
+EXTRA NO_PART_RECORD D2 (D_Schottky): no part record, pins not checked against data
+EXTRA NO_PART_RECORD R3 (R): no part record, pins not checked against data
+EXTRA NO_PART_RECORD R7 (R): no part record, pins not checked against data
+EXTRA NO_PART_RECORD J3 (Conn_01x03): no part record, pins not checked against data
+EXTRA NO_PART_RECORD R4 (R): no part record, pins not checked against data
+EXTRA NO_PART_RECORD R8 (R): no part record, pins not checked against data
+EXTRA NO_PART_RECORD J4 (Conn_01x03): no part record, pins not checked against data
+EXTRA NO_PART_RECORD R5 (R): no part record, pins not checked against data
+EXTRA NO_PART_RECORD R9 (R): no part record, pins not checked against data
+EXTRA NO_PART_RECORD J5 (Conn_01x03): no part record, pins not checked against data
+EXTRA NO_PART_RECORD J6 (Conn_01x02): no part record, pins not checked against data
+EXTRA NO_PART_RECORD D3 (LED): no part record, pins not checked against data
+EXTRA NO_PART_RECORD R10 (R): no part record, pins not checked against data

@@ -1,0 +1,5 @@
+ERC WARNING: Unconnected pin: INPUT pin 13/4OE of 74AHCT125/U1.
+ERC WARNING: Unconnected pin: POWER-IN pin 14/VCC of 74AHCT125/U1.
+ERC INFO: 2 warnings found while running ERC.
+ERC INFO: 0 errors found while running ERC.
+
