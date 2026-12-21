@@ -1,6 +1,6 @@
 package contract
 
-type ButtonPress map[string]interface{}
+type ButtonEvent map[string]interface{}
 
 // A change to a port's state. A field left out leaves that part unchanged. Color switches
 // the port to color mode, ColorTemp to temperature mode; a command with both is dropped.

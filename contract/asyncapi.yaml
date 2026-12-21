@@ -52,7 +52,7 @@ channels:
     parameters:
       device: { $ref: '#/components/parameters/device' }
     messages:
-      buttonPress: { $ref: '#/components/messages/ButtonPress' }
+      buttonEvent: { $ref: '#/components/messages/ButtonEvent' }
 
 operations:
   publishPortState:
@@ -75,7 +75,7 @@ operations:
     summary: The device, or the broker through its Last Will, publishes availability.
     channel: { $ref: '#/channels/availability' }
     bindings: { mqtt: { qos: 1, retain: true } }
-  publishButtonPress:
+  publishButtonEvent:
     action: send
     summary: The device publishes a button press.
     channel: { $ref: '#/channels/buttonEvent' }
@@ -102,10 +102,10 @@ components:
       name: DeviceAvailability
       contentType: application/json
       payload: { $ref: '#/components/schemas/DeviceAvailability' }
-    ButtonPress:
-      name: ButtonPress
+    ButtonEvent:
+      name: ButtonEvent
       contentType: application/json
-      payload: { $ref: '#/components/schemas/ButtonPress' }
+      payload: { $ref: '#/components/schemas/ButtonEvent' }
   schemas:
     Power:
       title: Power
@@ -161,8 +161,8 @@ components:
       properties:
         Status: { $ref: '#/components/schemas/Status' }
       required: ["Status"]
-    ButtonPress:
-      title: ButtonPress
+    ButtonEvent:
+      title: ButtonEvent
       description: One press of the device's button.
       type: object
       properties: {}

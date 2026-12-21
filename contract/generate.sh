@@ -15,7 +15,7 @@ run asyncapi generate models golang asyncapi.yaml -o gen/go-modelina --packageNa
 # quicktype: Go and C from the payload schemas inside the AsyncAPI document.
 # quicktype reads plain JSON Schema, so the schemas are copied out to JSON first,
 # keeping their path so the document's own $refs still resolve.
-types="LightCommand LightState DeviceAvailability ButtonPress"
+types="LightCommand LightState DeviceAvailability ButtonEvent"
 srcs=""; for t in $types; do srcs="$srcs --src /tmp/schemas.json#/components/schemas/$t"; done
 mkdir -p gen/go-quicktype gen/c-quicktype
 run sh -c "yq -o json '{\"components\": {\"schemas\": .components.schemas}}' asyncapi.yaml > /tmp/schemas.json \

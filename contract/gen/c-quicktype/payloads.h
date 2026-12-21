@@ -78,7 +78,7 @@ struct DeviceAvailability {
     enum Status status;
 };
 
-struct ButtonPress {
+struct ButtonEvent {
     hashtable_t * value;
 };
 
@@ -109,11 +109,11 @@ cJSON * cJSON_CreateDeviceAvailability(const struct DeviceAvailability * x);
 char * cJSON_PrintDeviceAvailability(const struct DeviceAvailability * x);
 void cJSON_DeleteDeviceAvailability(struct DeviceAvailability * x);
 
-struct ButtonPress * cJSON_ParseButtonPress(const char * s);
-struct ButtonPress * cJSON_GetButtonPressValue(const cJSON * j);
-cJSON * cJSON_CreateButtonPress(const struct ButtonPress * x);
-char * cJSON_PrintButtonPress(const struct ButtonPress * x);
-void cJSON_DeleteButtonPress(struct ButtonPress * x);
+struct ButtonEvent * cJSON_ParseButtonEvent(const char * s);
+struct ButtonEvent * cJSON_GetButtonEventValue(const cJSON * j);
+cJSON * cJSON_CreateButtonEvent(const struct ButtonEvent * x);
+char * cJSON_PrintButtonEvent(const struct ButtonEvent * x);
+void cJSON_DeleteButtonEvent(struct ButtonEvent * x);
 
 enum Power cJSON_GetPowerValue(const cJSON * j) {
     enum Power x = 0;
@@ -395,23 +395,23 @@ void cJSON_DeleteDeviceAvailability(struct DeviceAvailability * x) {
     }
 }
 
-struct ButtonPress * cJSON_ParseButtonPress(const char * s) {
-    struct ButtonPress * x = NULL;
+struct ButtonEvent * cJSON_ParseButtonEvent(const char * s) {
+    struct ButtonEvent * x = NULL;
     if (NULL != s) {
         cJSON * j = cJSON_Parse(s);
         if (NULL != j) {
-            x = cJSON_GetButtonPressValue(j);
+            x = cJSON_GetButtonEventValue(j);
             cJSON_Delete(j);
         }
     }
     return x;
 }
 
-struct ButtonPress * cJSON_GetButtonPressValue(const cJSON * j) {
-    struct ButtonPress * x = NULL;
+struct ButtonEvent * cJSON_GetButtonEventValue(const cJSON * j) {
+    struct ButtonEvent * x = NULL;
     if (NULL != j) {
-        if (NULL != (x = cJSON_malloc(sizeof(struct ButtonPress)))) {
-            memset(x, 0, sizeof(struct ButtonPress));
+        if (NULL != (x = cJSON_malloc(sizeof(struct ButtonEvent)))) {
+            memset(x, 0, sizeof(struct ButtonEvent));
             x->value = hashtable_create(64, false);
             if (NULL != x->value) {
                 cJSON * e = NULL;
@@ -424,7 +424,7 @@ struct ButtonPress * cJSON_GetButtonPressValue(const cJSON * j) {
     return x;
 }
 
-cJSON * cJSON_CreateButtonPress(const struct ButtonPress * x) {
+cJSON * cJSON_CreateButtonEvent(const struct ButtonEvent * x) {
     cJSON * j = NULL;
     if (NULL != x) {
         if (NULL != x->value) {
@@ -444,10 +444,10 @@ cJSON * cJSON_CreateButtonPress(const struct ButtonPress * x) {
     return j;
 }
 
-char * cJSON_PrintButtonPress(const struct ButtonPress * x) {
+char * cJSON_PrintButtonEvent(const struct ButtonEvent * x) {
     char * s = NULL;
     if (NULL != x) {
-        cJSON * j = cJSON_CreateButtonPress(x);
+        cJSON * j = cJSON_CreateButtonEvent(x);
         if (NULL != j) {
             s = cJSON_Print(j);
             cJSON_Delete(j);
@@ -456,7 +456,7 @@ char * cJSON_PrintButtonPress(const struct ButtonPress * x) {
     return s;
 }
 
-void cJSON_DeleteButtonPress(struct ButtonPress * x) {
+void cJSON_DeleteButtonEvent(struct ButtonEvent * x) {
     if (NULL != x) {
         if (NULL != x->value) {
             char **keys = NULL;
