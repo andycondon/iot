@@ -93,16 +93,76 @@ components:
     LightState:
       name: LightState
       contentType: application/json
-      payload: { $ref: './payloads.schema.json#/definitions/LightState' }
+      payload: { $ref: '#/components/schemas/LightState' }
     Command:
       name: Command
       contentType: application/json
-      payload: { $ref: './payloads.schema.json#/definitions/Command' }
+      payload: { $ref: '#/components/schemas/Command' }
     DeviceAvailability:
       name: DeviceAvailability
       contentType: application/json
-      payload: { $ref: './payloads.schema.json#/definitions/DeviceAvailability' }
+      payload: { $ref: '#/components/schemas/DeviceAvailability' }
     ButtonPress:
       name: ButtonPress
       contentType: application/json
-      payload: { $ref: './payloads.schema.json#/definitions/ButtonPress' }
+      payload: { $ref: '#/components/schemas/ButtonPress' }
+  schemas:
+    Power:
+      title: Power
+      type: string
+      enum: ["on", "off"]
+    Mode:
+      title: Mode
+      type: string
+      enum: ["color", "temperature"]
+    Status:
+      title: Status
+      type: string
+      enum: ["online", "offline"]
+    Percent:
+      title: Percent
+      type: integer
+      minimum: 0
+      maximum: 100
+    RGB:
+      title: RGB
+      type: string
+      pattern: "^#[0-9A-Fa-f]{6}$"
+    ColorTemp:
+      title: ColorTemp
+      description: "A color temperature in kelvin, limited to what the pixels can mix."
+      type: integer
+      minimum: 2200
+      maximum: 6500
+    Command:
+      title: Command
+      description: "A change to a port's state. A field left out leaves that part unchanged. Color switches the port to color mode, ColorTemp to temperature mode; a command with both is dropped."
+      type: object
+      properties:
+        Power: { $ref: '#/components/schemas/Power' }
+        Brightness: { $ref: '#/components/schemas/Percent' }
+        Color: { $ref: '#/components/schemas/RGB' }
+        ColorTemp: { $ref: '#/components/schemas/ColorTemp' }
+    LightState:
+      title: LightState
+      description: What a port reports. Every field is always present.
+      type: object
+      properties:
+        Power: { $ref: '#/components/schemas/Power' }
+        Brightness: { $ref: '#/components/schemas/Percent' }
+        Mode: { $ref: '#/components/schemas/Mode' }
+        Color: { $ref: '#/components/schemas/RGB' }
+        ColorTemp: { $ref: '#/components/schemas/ColorTemp' }
+      required: ["Power", "Brightness", "Mode", "Color", "ColorTemp"]
+    DeviceAvailability:
+      title: DeviceAvailability
+      description: Whether the device is connected to the broker.
+      type: object
+      properties:
+        Status: { $ref: '#/components/schemas/Status' }
+      required: ["Status"]
+    ButtonPress:
+      title: ButtonPress
+      description: One press of the device's button.
+      type: object
+      properties: {}

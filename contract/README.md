@@ -4,10 +4,9 @@ A trial of defining the IoT network's contract once, in AsyncAPI, and generating
 
 | File | What it is |
 |---|---|
-| `asyncapi.yaml` | The contract: the five topics, who sends and receives each, and the MQTT bindings (retain, QoS). AsyncAPI 3.0.0 |
-| `payloads.schema.json` | The payloads and their field types, as JSON Schema (draft 7). `asyncapi.yaml` points into it |
+| `asyncapi.yaml` | The whole contract, AsyncAPI 3.0.0: the five topics, who sends and receives each, the MQTT bindings (retain, QoS), and the payloads and their field types as JSON Schema under `components.schemas` |
 | `generate.sh` | Validates the contract and regenerates `gen/`. Needs only Docker: the tools are pinned in `tools/Dockerfile` |
-| `gen/go-quicktype/` | Go, from quicktype reading the JSON Schema, with round-trip tests |
+| `gen/go-quicktype/` | Go, from quicktype reading the payload schemas, with round-trip tests. quicktype reads only plain JSON Schema, so `generate.sh` first copies the schemas out of `asyncapi.yaml` to JSON with `yq` |
 | `gen/go-modelina/` | Go, from Modelina (AsyncAPI's generator) reading the AsyncAPI document |
 | `gen/c-quicktype/` | C, from quicktype, using cJSON |
 | `poc/tinygo/` | Uses the quicktype Go types on the Pico 2 W, to check they build with TinyGo |
