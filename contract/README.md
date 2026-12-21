@@ -16,7 +16,7 @@ Run `./generate.sh`, then `go test ./...`.
 ## What the trial showed
 
 - **The contract fits AsyncAPI.** Topics with `{device}` and `{port}` parameters, retained flags and QoS through the MQTT binding, and the Last Will described on the availability channel. `asyncapi validate` passes; its only note is that 3.1.0 exists.
-- **quicktype's Go is what we want.** Plain structs with JSON tags, pointers for `Command`'s optional fields, string enums, no imports. The tests pass: a `Command` keeps unsent fields nil, a `LightState` encodes every field, unknown fields are ignored.
+- **quicktype's Go is what we want.** Plain structs with JSON tags, pointers for `LightCommand`'s optional fields, string enums, no imports. The tests pass: a `LightCommand` keeps unsent fields nil, a `LightState` encodes every field, unknown fields are ignored.
 - **It builds with TinyGo for the Pico 2 W** (TinyGo 0.45): 332 KB of flash and 30 KB of RAM with `encoding/json`, out of 4 MB and 520 KB. Not yet run on the board.
 - **Modelina's Go isn't usable as is.** Without flags it has no JSON tags. With `--goIncludeTags`, enums are integers with hand-written JSON methods, and an unknown value silently becomes the first one (`"foo"` reads as `on`). Optional numbers aren't pointers, so `Brightness: 0` is dropped by `omitempty`. It skips the empty `ButtonPress`, and the code isn't gofmt'd.
 - **quicktype's C works but is heavy for a device.** It needs cJSON plus two small list and hashtable libraries, and allocates on the heap for every message. Fine on a Linux box; on a microcontroller a hand-written or smaller-library parser may be better. Not compiled here.

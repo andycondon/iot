@@ -43,7 +43,7 @@ enum Power {
  * A change to a port's state. A field left out leaves that part unchanged. Color switches
  * the port to color mode, ColorTemp to temperature mode; a command with both is dropped.
  */
-struct Command {
+struct LightCommand {
     int64_t * brightness;
     char * color;
     int64_t * color_temp;
@@ -91,11 +91,11 @@ cJSON * cJSON_CreateMode(const enum Mode x);
 enum Status cJSON_GetStatusValue(const cJSON * j);
 cJSON * cJSON_CreateStatus(const enum Status x);
 
-struct Command * cJSON_ParseCommand(const char * s);
-struct Command * cJSON_GetCommandValue(const cJSON * j);
-cJSON * cJSON_CreateCommand(const struct Command * x);
-char * cJSON_PrintCommand(const struct Command * x);
-void cJSON_DeleteCommand(struct Command * x);
+struct LightCommand * cJSON_ParseLightCommand(const char * s);
+struct LightCommand * cJSON_GetLightCommandValue(const cJSON * j);
+cJSON * cJSON_CreateLightCommand(const struct LightCommand * x);
+char * cJSON_PrintLightCommand(const struct LightCommand * x);
+void cJSON_DeleteLightCommand(struct LightCommand * x);
 
 struct LightState * cJSON_ParseLightState(const char * s);
 struct LightState * cJSON_GetLightStateValue(const cJSON * j);
@@ -169,23 +169,23 @@ cJSON * cJSON_CreateStatus(const enum Status x) {
     return j;
 }
 
-struct Command * cJSON_ParseCommand(const char * s) {
-    struct Command * x = NULL;
+struct LightCommand * cJSON_ParseLightCommand(const char * s) {
+    struct LightCommand * x = NULL;
     if (NULL != s) {
         cJSON * j = cJSON_Parse(s);
         if (NULL != j) {
-            x = cJSON_GetCommandValue(j);
+            x = cJSON_GetLightCommandValue(j);
             cJSON_Delete(j);
         }
     }
     return x;
 }
 
-struct Command * cJSON_GetCommandValue(const cJSON * j) {
-    struct Command * x = NULL;
+struct LightCommand * cJSON_GetLightCommandValue(const cJSON * j) {
+    struct LightCommand * x = NULL;
     if (NULL != j) {
-        if (NULL != (x = cJSON_malloc(sizeof(struct Command)))) {
-            memset(x, 0, sizeof(struct Command));
+        if (NULL != (x = cJSON_malloc(sizeof(struct LightCommand)))) {
+            memset(x, 0, sizeof(struct LightCommand));
             if (cJSON_HasObjectItem(j, "Brightness")) {
                 if (NULL != (x->brightness = cJSON_malloc(sizeof(int64_t)))) {
                     *x->brightness = cJSON_GetNumberValue(cJSON_GetObjectItemCaseSensitive(j, "Brightness"));
@@ -209,7 +209,7 @@ struct Command * cJSON_GetCommandValue(const cJSON * j) {
     return x;
 }
 
-cJSON * cJSON_CreateCommand(const struct Command * x) {
+cJSON * cJSON_CreateLightCommand(const struct LightCommand * x) {
     cJSON * j = NULL;
     if (NULL != x) {
         if (NULL != (j = cJSON_CreateObject())) {
@@ -230,10 +230,10 @@ cJSON * cJSON_CreateCommand(const struct Command * x) {
     return j;
 }
 
-char * cJSON_PrintCommand(const struct Command * x) {
+char * cJSON_PrintLightCommand(const struct LightCommand * x) {
     char * s = NULL;
     if (NULL != x) {
-        cJSON * j = cJSON_CreateCommand(x);
+        cJSON * j = cJSON_CreateLightCommand(x);
         if (NULL != j) {
             s = cJSON_Print(j);
             cJSON_Delete(j);
@@ -242,7 +242,7 @@ char * cJSON_PrintCommand(const struct Command * x) {
     return s;
 }
 
-void cJSON_DeleteCommand(struct Command * x) {
+void cJSON_DeleteLightCommand(struct LightCommand * x) {
     if (NULL != x) {
         if (NULL != x->brightness) {
             cJSON_free(x->brightness);

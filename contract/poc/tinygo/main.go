@@ -11,7 +11,7 @@ import (
 
 func main() {
 	for {
-		var c contract.Command
+		var c contract.LightCommand
 		if err := json.Unmarshal([]byte(`{"Power":"on","ColorTemp":2700}`), &c); err != nil {
 			println("decode:", err.Error())
 		}

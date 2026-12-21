@@ -2,7 +2,7 @@
 package contract
 
 // A change to a port's state. A field left out leaves that part unchanged. Color switches the port to color mode, ColorTemp to temperature mode; a command with both is dropped.
-type Command struct {
+type LightCommand struct {
   Power *Power `json:"Power,omitempty"`
   Brightness int `json:"Brightness,omitempty"`
   Color string `json:"Color,omitempty"`

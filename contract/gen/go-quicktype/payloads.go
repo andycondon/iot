@@ -4,7 +4,7 @@ type ButtonPress map[string]interface{}
 
 // A change to a port's state. A field left out leaves that part unchanged. Color switches
 // the port to color mode, ColorTemp to temperature mode; a command with both is dropped.
-type Command struct {
+type LightCommand struct {
 	Brightness *int64  `json:"Brightness,omitempty"`
 	Color      *string `json:"Color,omitempty"`
 	ColorTemp  *int64  `json:"ColorTemp,omitempty"`

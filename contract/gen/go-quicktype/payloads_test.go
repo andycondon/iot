@@ -5,9 +5,9 @@ import (
 	"testing"
 )
 
-// A Command decodes with only the fields that were sent; the rest stay nil.
+// A LightCommand decodes with only the fields that were sent; the rest stay nil.
 func TestCommandLeavesOutUnsentFields(t *testing.T) {
-	var c Command
+	var c LightCommand
 	if err := json.Unmarshal([]byte(`{"ColorTemp":2700}`), &c); err != nil {
 		t.Fatal(err)
 	}

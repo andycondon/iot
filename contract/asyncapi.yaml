@@ -28,14 +28,14 @@ channels:
       device: { $ref: '#/components/parameters/device' }
       port: { $ref: '#/components/parameters/port' }
     messages:
-      command: { $ref: '#/components/messages/Command' }
+      command: { $ref: '#/components/messages/LightCommand' }
   allSet:
     address: 'iot/{device}/all/set'
     description: A command for every port on the device.
     parameters:
       device: { $ref: '#/components/parameters/device' }
     messages:
-      command: { $ref: '#/components/messages/Command' }
+      command: { $ref: '#/components/messages/LightCommand' }
   availability:
     address: 'iot/{device}/availability'
     description: |
@@ -94,10 +94,10 @@ components:
       name: LightState
       contentType: application/json
       payload: { $ref: '#/components/schemas/LightState' }
-    Command:
-      name: Command
+    LightCommand:
+      name: LightCommand
       contentType: application/json
-      payload: { $ref: '#/components/schemas/Command' }
+      payload: { $ref: '#/components/schemas/LightCommand' }
     DeviceAvailability:
       name: DeviceAvailability
       contentType: application/json
@@ -134,8 +134,8 @@ components:
       type: integer
       minimum: 2200
       maximum: 6500
-    Command:
-      title: Command
+    LightCommand:
+      title: LightCommand
       description: "A change to a port's state. A field left out leaves that part unchanged. Color switches the port to color mode, ColorTemp to temperature mode; a command with both is dropped."
       type: object
       properties:
