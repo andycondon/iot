@@ -1,0 +1,108 @@
+asyncapi: 3.0.0
+info:
+  title: IoT network contract
+  version: 0.1.0
+  description: |
+    Topics and payloads shared by the devices, the device hub and the TUI.
+    Every topic lives under iot/{device}/. Readers ignore fields they don't know.
+
+servers:
+  broker:
+    host: mqtt.local:1883
+    protocol: mqtt
+    description: Clients reach the broker by a fixed name on the network.
+
+channels:
+  portState:
+    address: 'iot/{device}/port/{port}/state'
+    description: A port's state, on every change and on each connect.
+    parameters:
+      device: { $ref: '#/components/parameters/device' }
+      port: { $ref: '#/components/parameters/port' }
+    messages:
+      lightState: { $ref: '#/components/messages/LightState' }
+  portSet:
+    address: 'iot/{device}/port/{port}/set'
+    description: A command for one port.
+    parameters:
+      device: { $ref: '#/components/parameters/device' }
+      port: { $ref: '#/components/parameters/port' }
+    messages:
+      command: { $ref: '#/components/messages/Command' }
+  allSet:
+    address: 'iot/{device}/all/set'
+    description: A command for every port on the device.
+    parameters:
+      device: { $ref: '#/components/parameters/device' }
+    messages:
+      command: { $ref: '#/components/messages/Command' }
+  availability:
+    address: 'iot/{device}/availability'
+    description: |
+      Whether the device is connected to the broker. On connect the device sets its
+      Last Will to {"Status":"offline"} on this topic (retained, 15 s keepalive),
+      then publishes {"Status":"online"}. Before a clean disconnect it publishes offline itself.
+    parameters:
+      device: { $ref: '#/components/parameters/device' }
+    messages:
+      deviceAvailability: { $ref: '#/components/messages/DeviceAvailability' }
+  buttonEvent:
+    address: 'iot/{device}/event/button'
+    description: One press. Dropped, not queued, when the broker is unreachable.
+    parameters:
+      device: { $ref: '#/components/parameters/device' }
+    messages:
+      buttonPress: { $ref: '#/components/messages/ButtonPress' }
+
+operations:
+  publishPortState:
+    action: send
+    summary: The device publishes each port's state.
+    channel: { $ref: '#/channels/portState' }
+    bindings: { mqtt: { qos: 1, retain: true } }
+  receivePortSet:
+    action: receive
+    summary: The device applies a command for one port.
+    channel: { $ref: '#/channels/portSet' }
+    bindings: { mqtt: { qos: 1, retain: false } }
+  receiveAllSet:
+    action: receive
+    summary: The device applies a command to every port.
+    channel: { $ref: '#/channels/allSet' }
+    bindings: { mqtt: { qos: 1, retain: false } }
+  publishAvailability:
+    action: send
+    summary: The device, or the broker through its Last Will, publishes availability.
+    channel: { $ref: '#/channels/availability' }
+    bindings: { mqtt: { qos: 1, retain: true } }
+  publishButtonPress:
+    action: send
+    summary: The device publishes a button press.
+    channel: { $ref: '#/channels/buttonEvent' }
+    bindings: { mqtt: { qos: 0, retain: false } }
+
+components:
+  parameters:
+    device:
+      description: The device's name. Lowercase letters, digits and hyphens.
+      examples: [monitor-arms]
+    port:
+      description: The port's number, or its configured name. Lowercase letters, digits and hyphens.
+      examples: ['1', arm1]
+  messages:
+    LightState:
+      name: LightState
+      contentType: application/json
+      payload: { $ref: './payloads.schema.json#/definitions/LightState' }
+    Command:
+      name: Command
+      contentType: application/json
+      payload: { $ref: './payloads.schema.json#/definitions/Command' }
+    DeviceAvailability:
+      name: DeviceAvailability
+      contentType: application/json
+      payload: { $ref: './payloads.schema.json#/definitions/DeviceAvailability' }
+    ButtonPress:
+      name: ButtonPress
+      contentType: application/json
+      payload: { $ref: './payloads.schema.json#/definitions/ButtonPress' }
