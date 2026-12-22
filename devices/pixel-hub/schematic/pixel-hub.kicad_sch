@@ -3032,7 +3032,7 @@
 					(alternate "UART1_RTS" output line)
 					(alternate "USB_OVCUR_DET" input line)
 				)
-				(pin power_out line
+				(pin power_in line
 					(at 22.86 -22.86 180)
 					(length 3.81)
 					(name "AGND"
@@ -4233,9 +4233,25 @@
 		(at 210.82 129.54)
 		(uuid "3e63983e-47ae-5221-8ad9-ca653cd8b2e2")
 	)
-	(no_connect
-		(at 210.82 137.16)
-		(uuid "47808b75-8d13-511d-97e6-349aa8a4c121")
+	(wire
+		(pts
+			(xy 210.82 137.16) (xy 215.9 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10eef9d8-9936-4bbc-a7e5-3f0a45b0eb70")
+	)
+	(wire
+		(pts
+			(xy 215.9 137.16) (xy 215.9 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55b41b6c-cde8-4715-8bb7-1eb0e27d381a")
 	)
 	(no_connect
 		(at 165.1 111.76)
@@ -6030,6 +6046,81 @@
 			(project "pixel-hub"
 				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
 					(reference "#PWR13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 215.9 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "15b33356-fce7-429f-ab30-753647d97613")
+		(property "Reference" "#PWR28"
+			(at 215.9 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 215.9 144.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 215.9 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 215.9 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f6ebec50-a487-4701-a5e4-9354bdaee0a9")
+		)
+		(instances
+			(project "pixel-hub"
+				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
+					(reference "#PWR28")
 					(unit 1)
 				)
 			)

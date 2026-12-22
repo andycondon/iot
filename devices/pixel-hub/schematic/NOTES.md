@@ -15,7 +15,7 @@ The `.kicad_sch` file is the source. It was first written by a throwaway script 
 | --- | --- | --- |
 | Q1 | `Transistor_FET:IRF7404` symbol (same SO-8 pinout: 1-3 S, 4 G, 5-8 D, as in the FDS6679AZ part record), value and fields changed | nothing |
 | D1 | `Diode:SMAJ5.0A` symbol (unidirectional), value SMBJ5.0A, footprint `D_SMB`. Pin 1 is the cathode | nothing |
-| A1 | `RaspberryPi_Pico_W` symbol (KiCad has no Pico 2 W) | nothing |
+| A1 | `RaspberryPi_Pico_W` symbol (KiCad has no Pico 2 W). Its AGND pin (33) is changed from power output to power input in this sheet's copy, so it can join GND without a power-output conflict | nothing |
 | J1 | `BarrelJack_Horizontal` footprint | **It does not match the RAPC722X drawing.** The part record gives 6.25 mm between the end terminals; the footprint has 6.0 mm. Which physical terminal is pad 1, 2 or 3 is unverified, and the record gives the terminals no numbers. Likely needs its own footprint. |
 | F1 | Schurter 0031 8201 holder footprint. 22.5 mm pitch and 1.3 mm holes match the Littelfuse 656 (65600001009) record | body outline |
 | J2 to J6, D3, R, C2 | generic | C2, see below |
@@ -25,7 +25,7 @@ The `.kicad_sch` file is the source. It was first written by a throwaway script 
 
 ## Checks
 - `kicad-cli sch erc --severity-all`: 0 errors, 0 warnings. KiCad's default ignored checks apply (single global label, four-way junction, SPICE model, footprint filters).
-- Netlist against the README's nets table: 21 nets, 79 nodes, 0 differences. Apart from those, the Pico's other ground pins (8, 13, 18, 23, 28) are on GND, because the symbol stacks them on pin 3. 27 pins are unconnected: 26 on the Pico and J1 pin 3, each with a no-connect flag.
+- Netlist against the README's nets table: 21 nets, 79 nodes, 0 differences. Apart from those, the Pico's other ground pins (8, 13, 18, 23, 28) are on GND, because the symbol stacks them on pin 3. 26 pins are unconnected: 25 on the Pico and J1 pin 3, each with a no-connect flag. The Pico's AGND (pin 33) was first drawn with a no-connect flag by mistake, which ERC can't catch; it is now on GND.
 - Every component's pin numbers match its footprint's pad numbers.
 - Not checked: nothing has been opened in the KiCad app.
 
