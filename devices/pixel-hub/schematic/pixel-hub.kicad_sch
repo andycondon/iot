@@ -1510,158 +1510,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:Fuse"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "F"
-				(at 2.032 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Fuse"
-				(at -1.905 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at -1.778 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Fuse"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "fuse"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "*Fuse*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Fuse_0_1"
-				(rectangle
-					(start -0.762 -2.54)
-					(end 0.762 2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Fuse_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:LED"
 			(pin_numbers
 				(hide yes)
@@ -4235,6 +4083,16 @@
 	)
 	(wire
 		(pts
+			(xy 49.53 63.5) (xy 57.15 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "225e2732-83da-41d1-895e-95454c5c2340")
+	)
+	(wire
+		(pts
 			(xy 210.82 137.16) (xy 215.9 137.16)
 		)
 		(stroke
@@ -5208,16 +5066,6 @@
 			(justify left bottom)
 		)
 		(uuid "aed075be-961c-5972-9cdb-488f2a9852db")
-	)
-	(label "VFUSED"
-		(at 57.15 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d0ef5d80-d631-5804-8711-4e8eea595d38")
 	)
 	(global_label "BTN"
 		(shape input)
@@ -6529,7 +6377,7 @@
 				)
 			)
 		)
-		(property "Value" "SN74AHCT125"
+		(property "Value" "SN74LV4T125"
 			(at 300.99 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6539,7 +6387,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+		(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 289.56 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -6561,7 +6409,7 @@
 				)
 			)
 		)
-		(property "Description" "Quad bus buffer, TTL inputs, SOIC-14 (D)"
+		(property "Description" "Quad buffer with level shifting, 1.6 to 5.5 V, TSSOP-14 (PW)"
 			(at 289.56 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -6572,7 +6420,7 @@
 				)
 			)
 		)
-		(property "MPN" "SN74AHCT125DR"
+		(property "MPN" "SN74LV4T125PWR"
 			(at 289.56 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -6807,7 +6655,7 @@
 				)
 			)
 		)
-		(property "Value" "SN74AHCT125"
+		(property "Value" "SN74LV4T125"
 			(at 300.99 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6817,7 +6665,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+		(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 289.56 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -6839,7 +6687,7 @@
 				)
 			)
 		)
-		(property "Description" "Quad bus buffer, TTL inputs, SOIC-14 (D)"
+		(property "Description" "Quad buffer with level shifting, 1.6 to 5.5 V, TSSOP-14 (PW)"
 			(at 289.56 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -6850,7 +6698,7 @@
 				)
 			)
 		)
-		(property "MPN" "SN74AHCT125DR"
+		(property "MPN" "SN74LV4T125PWR"
 			(at 289.56 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -7010,7 +6858,7 @@
 				)
 			)
 		)
-		(property "Value" "SN74AHCT125"
+		(property "Value" "SN74LV4T125"
 			(at 309.88 191.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7020,7 +6868,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+		(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 294.64 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -7042,7 +6890,7 @@
 				)
 			)
 		)
-		(property "Description" "Quad bus buffer, TTL inputs, SOIC-14 (D)"
+		(property "Description" "Quad buffer with level shifting, 1.6 to 5.5 V, TSSOP-14 (PW)"
 			(at 294.64 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -7053,7 +6901,7 @@
 				)
 			)
 		)
-		(property "MPN" "SN74AHCT125DR"
+		(property "MPN" "SN74LV4T125PWR"
 			(at 294.64 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -7211,7 +7059,7 @@
 				)
 			)
 		)
-		(property "Value" "SN74AHCT125"
+		(property "Value" "SN74LV4T125"
 			(at 300.99 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7221,7 +7069,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+		(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 289.56 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -7243,7 +7091,7 @@
 				)
 			)
 		)
-		(property "Description" "Quad bus buffer, TTL inputs, SOIC-14 (D)"
+		(property "Description" "Quad buffer with level shifting, 1.6 to 5.5 V, TSSOP-14 (PW)"
 			(at 289.56 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -7254,7 +7102,7 @@
 				)
 			)
 		)
-		(property "MPN" "SN74AHCT125DR"
+		(property "MPN" "SN74LV4T125PWR"
 			(at 289.56 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -7898,106 +7746,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Fuse")
-		(at 53.34 63.5 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6159297d-131a-58e8-a13b-c53094dbfd2e")
-		(property "Reference" "F1"
-			(at 53.34 58.42 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "5A time-lag"
-			(at 53.34 67.31 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Fuse:Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open"
-			(at 53.34 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 53.34 63.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Littelfuse 0218005 5x20 mm fuse in a Littelfuse 656 holder"
-			(at 53.34 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0218005"
-			(at 53.34 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Holder_MPN" "65600001009"
-			(at 53.34 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9abc043c-69d1-5c60-817e-1a128d63fcc0")
-		)
-		(pin "2"
-			(uuid "6713d92a-0c96-56cd-a7d9-f75bcf1ff731")
-		)
-		(instances
-			(project "pixel-hub"
-				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
-					(reference "F1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+5V")
 		(at 377.19 111.76 90)
 		(unit 1)
@@ -8170,7 +7918,7 @@
 				)
 			)
 		)
-		(property "Value" "SN74AHCT125"
+		(property "Value" "SN74LV4T125"
 			(at 300.99 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8180,7 +7928,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+		(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 289.56 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -8202,7 +7950,7 @@
 				)
 			)
 		)
-		(property "Description" "Quad bus buffer, TTL inputs, SOIC-14 (D)"
+		(property "Description" "Quad buffer with level shifting, 1.6 to 5.5 V, TSSOP-14 (PW)"
 			(at 289.56 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -8213,7 +7961,7 @@
 				)
 			)
 		)
-		(property "MPN" "SN74AHCT125DR"
+		(property "MPN" "SN74LV4T125PWR"
 			(at 289.56 109.22 0)
 			(hide yes)
 			(show_name no)
