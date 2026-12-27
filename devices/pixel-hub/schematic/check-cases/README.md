@@ -8,3 +8,5 @@ Two broken copies of `../pixel-hub.kicad_sch`, both saved by KiCad 10 on 2026-12
 | `undone-drag/` | The move was undone and saved, and one wire was left missing: (165.1, 104.14) to (160.02, 104.14) | A1.4 is no longer on PORT3_IN | 2 errors: the PORT3_IN label and A1 pin 4 aren't connected |
 
 Why the wire was missing after the undo isn't known.
+
+Each folder also has `netlist.xml`, what `kicad-cli sch export netlist --format kicadxml` (KiCad 10.0.8) gives for that schematic, so the cases can be used on a machine without KiCad. `good/` has only the netlist: its schematic is `../pixel-hub.kicad_sch`. The local folder path in each file's `<source>` was shortened.
