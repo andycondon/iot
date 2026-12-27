@@ -18,7 +18,7 @@ parts:
   Q1: bom_ww53eh                         # P-channel MOSFET: 1 to 3 source, 4 gate, 5 to 8 drain
   R1: {line: bom_x8q7gc, value: 100k}    # Q1's gate to ground
   D1: bom_axr1kz                         # over-voltage TVS: 1 cathode, 2 anode
-  C1: {line: bom_1y5kff, value: 1000uF}  # bulk capacitor: 1 plus, 2 minus
+  C1: {line: bom_1y5kff, value: 1000 uF 16 V}  # bulk capacitor: 1 plus, 2 minus
   D2: bom_gnn84k                         # Pico power diode: 1 cathode, 2 anode
 
   # Pico and level shifter
