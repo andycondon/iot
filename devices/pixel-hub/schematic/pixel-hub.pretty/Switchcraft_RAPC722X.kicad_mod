@@ -1,0 +1,232 @@
+(footprint "Switchcraft_RAPC722X"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Switchcraft RAPC722X right-angle DC power jack, 5.5 x 2.1 mm, 5 A. Slots from the maker's recommended PC board layout (rev A). Pad 1 centre pin, 2 sleeve, 3 switch. The mating face is on the board edge, at x = -13.74.")
+	(tags "DC power barrel jack")
+	(property "Reference" "REF**"
+		(at -6.5 -6 0)
+		(layer "F.SilkS")
+		(uuid "43b85306-25d6-485b-894d-7c9546dadb80")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "RAPC722X"
+		(at -6.5 8 0)
+		(layer "F.Fab")
+		(uuid "1961e553-ac2f-4e37-a318-86832ea26263")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a9229555-8916-42e3-b0a5-1882b3959dfa")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7b77358e-99e6-429f-ab99-834f8bd472ce")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -13.74 -4.62)
+		(end 0.88 -4.62)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b99747a2-580c-4111-bede-5789ee394fc7")
+	)
+	(fp_line
+		(start -13.74 4.62)
+		(end -5.6 4.62)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3355e936-a0e0-46fd-83d2-a905911088eb")
+	)
+	(fp_line
+		(start -0.4 4.62)
+		(end 0.88 4.62)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3c24975f-5468-42cd-8f48-b311cf869a8d")
+	)
+	(fp_line
+		(start 0.88 -4.62)
+		(end 0.88 -2.75)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9673d90c-b9d7-4a26-9fc7-e21d8adc5f12")
+	)
+	(fp_line
+		(start 0.88 2.75)
+		(end 0.88 4.62)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "73b4e8ab-15c1-4714-aff5-49adcbb6a02a")
+	)
+	(fp_line
+		(start -13.74 -5.5)
+		(end -13.74 5.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "8989d074-2f7b-40ef-8ef0-6be0a86b24e0")
+	)
+	(fp_line
+		(start -13.99 -4.75)
+		(end 2 -4.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d2784ed5-49c8-4ff2-9432-d58ce1140946")
+	)
+	(fp_line
+		(start -13.99 6.7)
+		(end -13.99 -4.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "b4a9177e-910b-4faf-b8a8-390a3e9033e2")
+	)
+	(fp_line
+		(start 2 -4.75)
+		(end 2 6.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "0316fc98-e063-43dd-b07c-4e402ad37167")
+	)
+	(fp_line
+		(start 2 6.7)
+		(end -13.99 6.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "07dfa2a5-942f-41d9-88ee-0352caa67195")
+	)
+	(fp_line
+		(start -13.74 -4.5)
+		(end 0.76 -4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c07741b2-2069-4028-aacd-7ffb684f8cd4")
+	)
+	(fp_line
+		(start -13.74 4.5)
+		(end -13.74 -4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "60871b7c-a77f-4fd7-8046-720f85cc885d")
+	)
+	(fp_line
+		(start 0.76 -4.5)
+		(end 0.76 4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "83c701d2-b7e0-418b-9c8c-7544f27219c8")
+	)
+	(fp_line
+		(start 0.76 4.5)
+		(end -13.74 4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b0122e59-58c5-47d1-8b7b-d1d22a676951")
+	)
+	(fp_text user "board edge"
+		(at -15 0 90)
+		(layer "Dwgs.User")
+		(uuid "e57deefe-aeeb-420b-86a6-8d7236451ac4")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2.6 5.1)
+		(drill oval 1.02 3.56)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "32ab8e2b-3dc0-4754-b454-91bbce64ca0e")
+	)
+	(pad "2" thru_hole roundrect
+		(at -6.25 0)
+		(size 2.4 4.7)
+		(drill oval 0.76 3.05)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.2)
+		(uuid "ba11149e-9534-4f89-ad81-16db99aece51")
+	)
+	(pad "3" thru_hole roundrect
+		(at -3 4.8)
+		(size 4.7 2.4)
+		(drill oval 3.05 0.76)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.2)
+		(uuid "10a48129-e56a-478b-a01c-cad12cb059bc")
+	)
+	(embedded_fonts no)
+)
