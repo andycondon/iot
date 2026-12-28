@@ -5,7 +5,7 @@ Open `pixel-hub.kicad_pro` in KiCad 10. `render/pixel-hub.png` (and `.svg`) show
 The `.kicad_sch` file is the source. It was first written by a throwaway script (not kept) that computed pin positions from the library symbols, then saved once by `kicad-cli sch upgrade --force` so it is in KiCad's own format. Edit it in KiCad or as text.
 
 ## What it is
-- Circuit: the parts and nets tables in [../schematic-spike/README.md](../schematic-spike/README.md). Its placeholder values (R2 to R10) are still placeholders. Changed since (2026-12-21): no input fuse, so F1 is gone and J1.1 goes straight to Q1's drain on VIN (the VFUSED net is gone); U1 is the SN74LV4T125 in TSSOP-14 in place of the SN74AHCT125. Both follow decisions in the ai-workspace graph: no input fuse (`dec_kfpgh3`, accepted) and the SN74LV4T125 buffer (`dec_j47036`, proposed).
+- Circuit: the parts and nets tables in [../schematic-spike/README.md](../schematic-spike/README.md). Its placeholder values (R2 to R9) are still placeholders. R10 is 1k, for a red, yellow or older-style green LED; its 330 ohms was one of them (2026-12-28). Changed since (2026-12-21): no input fuse, so F1 is gone and J1.1 goes straight to Q1's drain on VIN (the VFUSED net is gone); U1 is the SN74LV4T125 in TSSOP-14 in place of the SN74AHCT125. Both follow decisions in the ai-workspace graph: no input fuse (`dec_kfpgh3`, accepted) and the SN74LV4T125 buffer (`dec_j47036`, proposed).
 - U1 is the SN74LV4T125, drawn with KiCad's multi-unit `74xx:74AHCT125` symbol as a stand-in (KiCad has no LV4T125; the pinout is the same, per `part_xrg4cj`): units A to D are the gates, unit E is power, with C2 beside it. Value, footprint (`TSSOP-14_4.4x5mm_P0.65mm`) and MPN (`SN74LV4T125PWR`) are the LV4T125's.
 - Single A3 sheet. Wires inside a region, global labels between regions. Local labels name the other nets.
 - No project symbol library and no `sym-lib-table`: every symbol is from KiCad's own libraries.
@@ -34,7 +34,7 @@ Nothing here was decided. Where each question would land on the sheet:
 | Question | Where |
 | --- | --- |
 | Reverse-polarity protection choice | Q1, R1 |
-| Pulldown values | R2 to R5 (and the series and LED values, R6 to R10) |
+| Pulldown values | R2 to R5 (and the series values, R6 to R9) |
 | Strip power (through the port headers or not) | J2 to J5 pin 2 |
 | Pico access: USB, BOOTSEL, test points, mounting holes | A1 region. None are drawn. Test points and holes would be new symbols |
 | C2: the sheet has 0805; the draft BOM lists a through-hole KEMET C322 as on hand | C2 footprint |

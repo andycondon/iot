@@ -3925,7 +3925,7 @@
 		)
 		(uuid "3facbc6c-8294-5623-8cbd-fca3cc4f35f9")
 	)
-	(text "BTN uses the Pico internal pull-up. R10 (330) is a placeholder value."
+	(text "BTN uses the Pico internal pull-up. R10 (1k) suits a red, yellow or older-style green LED."
 		(exclude_from_sim no)
 		(at 15.24 245.11 0)
 		(effects
@@ -6503,7 +6503,7 @@
 				)
 			)
 		)
-		(property "Value" "330"
+		(property "Value" "1k"
 			(at 124.46 220.98 90)
 			(show_name no)
 			(do_not_autoplace no)

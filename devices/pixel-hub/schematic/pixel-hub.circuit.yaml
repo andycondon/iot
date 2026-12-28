@@ -47,7 +47,7 @@ parts:
   # Button and indicator LED
   J6: bom_43eag7                         # 1 button, 2 ground
   D3: bom_jk3nwe                         # LED: 1 cathode, 2 anode
-  R10: {line: bom_jk3nwe, value: 330}    # LED series resistor, a placeholder
+  R10: {line: bom_jk3nwe, value: 1k}     # LED series resistor, for a red, yellow or older-style green LED
 
 nets:
   # Power
