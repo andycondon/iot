@@ -3902,7 +3902,7 @@
 		)
 		(uuid "22874d67-19f9-5a55-a19d-b8a7aa647f8e")
 	)
-	(text "R2-R5 (10k) and R6-R9 (330) are\nplaceholder values."
+	(text "R2-R5 (4.7k) hold the data lines low at boot.\nR6-R9 (330) limit current and ringing."
 		(exclude_from_sim no)
 		(at 335.28 177.8 0)
 		(effects
@@ -5528,7 +5528,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 271.78 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7841,7 +7841,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 271.78 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8531,7 +8531,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 271.78 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10082,7 +10082,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 271.78 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)

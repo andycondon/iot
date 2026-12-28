@@ -28,10 +28,10 @@ parts:
   C2: {line: bom_an8bxq, value: 0.1uF}   # beside U1
 
   # Pulldowns on U1's inputs. The values are placeholders.
-  R2: {line: bom_mwbpaa, value: 10k}
-  R3: {line: bom_mwbpaa, value: 10k}
-  R4: {line: bom_mwbpaa, value: 10k}
-  R5: {line: bom_mwbpaa, value: 10k}
+  R2: {line: bom_mwbpaa, value: 4.7k}
+  R3: {line: bom_mwbpaa, value: 4.7k}
+  R4: {line: bom_mwbpaa, value: 4.7k}
+  R5: {line: bom_mwbpaa, value: 4.7k}
 
   # Series resistors on U1's outputs. The values are placeholders.
   R6: {line: bom_6myybb, value: 330}
