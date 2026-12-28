@@ -1,0 +1,130 @@
+# The pixel hub's intended circuit: how the board is meant to be wired.
+#
+# `sparky check pixel-hub.kicad_sch` compares the drawing with this file. When
+# they differ, this file is taken as right. A person approves every change to it.
+#
+# Written from the nets table in ../schematic-spike/README.md, not from the
+# drawing, and brought up to date with the decisions made since:
+#   - no input fuse: F1 and the VFUSED net are gone, and J1.1 goes to Q1's drain
+#   - U1 is the SN74LV4T125 in place of the SN74AHCT125
+#   - the Pico's analogue ground (AGND) is on GND
+#
+# A pin is written by its name in the selected part's record (Q1, U1, A1), and
+# a name stands for every pin that has it. The pins
+# of the other parts are written by number.
+
+parts:
+  # Power input
+  J1: bom_zz4d01                         # barrel jack: 1 tip (+), 2 sleeve (ground), 3 switch
+  Q1: bom_ww53eh                         # P-channel MOSFET: S source (1 to 3), G gate (4), D drain (5 to 8)
+  R1: {line: bom_x8q7gc, value: 100k}    # Q1's gate to ground
+  D1: bom_axr1kz                         # over-voltage TVS: 1 cathode, 2 anode
+  C1: {line: bom_1y5kff, value: 1000 uF 16 V}  # bulk capacitor: 1 plus, 2 minus
+  D2: bom_gnn84k                         # Pico power diode: 1 cathode, 2 anode
+
+  # Pico and level shifter
+  A1: bom_509cc8
+  U1: bom_9qs77a
+  C2: {line: bom_an8bxq, value: 0.1uF}   # beside U1
+
+  # Pulldowns on U1's inputs. The values are placeholders.
+  R2: {line: bom_mwbpaa, value: 10k}
+  R3: {line: bom_mwbpaa, value: 10k}
+  R4: {line: bom_mwbpaa, value: 10k}
+  R5: {line: bom_mwbpaa, value: 10k}
+
+  # Series resistors on U1's outputs. The values are placeholders.
+  R6: {line: bom_6myybb, value: 330}
+  R7: {line: bom_6myybb, value: 330}
+  R8: {line: bom_6myybb, value: 330}
+  R9: {line: bom_6myybb, value: 330}
+
+  # Pixel ports 1 to 4: 1 data, 2 +5V, 3 ground
+  J2: bom_fyettq
+  J3: bom_fyettq
+  J4: bom_fyettq
+  J5: bom_fyettq
+
+  # Button and indicator LED
+  J6: bom_43eag7                         # 1 button, 2 ground
+  D3: bom_jk3nwe                         # LED: 1 cathode, 2 anode
+  R10: {line: bom_jk3nwe, value: 1k}     # LED series resistor, for a red, yellow or older-style green LED
+
+nets:
+  # Power
+  VIN: [J1.1, Q1.D]
+  GATE: [Q1.G, R1.1]
+  +5V: [Q1.S, D1.1, C1.1, D2.2, U1.VCC, C2.1, J2.2, J3.2, J4.2, J5.2]
+  VSYS: [D2.1, A1.VSYS]
+  GND:
+    - J1.2
+    - R1.2
+    - D1.2
+    - C1.2
+    - A1.GND                             # every ground pin of the Pico
+    - A1.GND / AGND
+    - U1.GND
+    - U1.1OE                             # all four enables tied low: always on
+    - U1.2OE
+    - U1.3OE
+    - U1.4OE
+    - C2.2
+    - R2.2
+    - R3.2
+    - R4.2
+    - R5.2
+    - J2.3
+    - J3.3
+    - J4.3
+    - J5.3
+    - J6.2
+    - D3.1
+
+  # Pixel data, from the Pico to U1
+  PORT1_IN: [A1.GP0, U1.1A, R2.1]
+  PORT2_IN: [A1.GP1, U1.2A, R3.1]
+  PORT3_IN: [A1.GP2, U1.3A, R4.1]
+  PORT4_IN: [A1.GP3, U1.4A, R5.1]
+
+  # Pixel data, from U1 to the ports
+  PORT1_Y: [U1.1Y, R6.1]
+  PORT2_Y: [U1.2Y, R7.1]
+  PORT3_Y: [U1.3Y, R8.1]
+  PORT4_Y: [U1.4Y, R9.1]
+  PORT1_DATA: [R6.2, J2.1]
+  PORT2_DATA: [R7.2, J3.1]
+  PORT3_DATA: [R8.2, J4.1]
+  PORT4_DATA: [R9.2, J5.1]
+
+  # Button and indicator LED
+  BTN: [A1.GP15, J6.1]
+  LED_DRIVE: [A1.GP16, R10.1]
+  LED_A: [R10.2, D3.2]
+
+unconnected:
+  - J1.3
+  - A1.GP4
+  - A1.GP5
+  - A1.GP6
+  - A1.GP7
+  - A1.GP8
+  - A1.GP9
+  - A1.GP10
+  - A1.GP11
+  - A1.GP12
+  - A1.GP13
+  - A1.GP14
+  - A1.GP17
+  - A1.GP18
+  - A1.GP19
+  - A1.GP20
+  - A1.GP21
+  - A1.GP22
+  - A1.GP26
+  - A1.GP27
+  - A1.GP28
+  - A1.RUN
+  - A1.ADC_VREF
+  - A1.3V3 (OUT)
+  - A1.3V3_EN
+  - A1.VBUS
