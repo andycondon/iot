@@ -5,3 +5,5 @@ fp-info-cache
 *-backups/
 .history/
 ~*.lck
+.kicad-mcp/
+pico2w-sample/output/
