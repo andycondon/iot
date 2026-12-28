@@ -6398,7 +6398,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lv4t125.pdf"
 			(at 289.56 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -6676,7 +6676,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lv4t125.pdf"
 			(at 289.56 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -6879,7 +6879,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lv4t125.pdf"
 			(at 294.64 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -7080,7 +7080,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lv4t125.pdf"
 			(at 289.56 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -7939,7 +7939,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lv4t125.pdf"
 			(at 289.56 109.22 0)
 			(hide yes)
 			(show_name no)
