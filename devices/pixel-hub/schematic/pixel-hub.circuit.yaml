@@ -3,8 +3,9 @@
 # `sparky check pixel-hub.kicad_sch` compares the drawing with this file. When
 # they differ, this file is taken as right. A person approves every change to it.
 #
-# Written from the nets table in ../schematic-spike/README.md, not from the
-# drawing, and brought up to date with the decisions made since:
+# Written from the nets table of the first experiment (commit 816b84e,
+# devices/pixel-hub/schematic-spike/README.md), not from the drawing, and
+# brought up to date with the decisions made since:
 #   - no input fuse: F1 and the VFUSED net are gone, and J1.1 goes to Q1's drain
 #   - U1 is the SN74LV4T125 in place of the SN74AHCT125
 #   - the Pico's analogue ground (AGND) is on GND
