@@ -8,8 +8,10 @@
 #   - no input fuse: F1 and the VFUSED net are gone, and J1.1 goes to Q1's drain
 #   - U1 is the SN74LV4T125 in place of the SN74AHCT125
 #   - the Pico's analogue ground (AGND) is on GND
+#   - a push button on the board, SW1, in parallel with the connector J6
+#   - test points for 5 V, 3.3 V and ground
 #
-# A pin is written by its name in the selected part's record (Q1, U1, A1), and
+# A pin is written by its name in the selected part's record (Q1, U1, A1, SW1), and
 # a name stands for every pin that has it. The pins
 # of the other parts are written by number.
 
@@ -27,13 +29,13 @@ parts:
   U1: bom_9qs77a
   C2: {line: bom_an8bxq, value: 0.1uF}   # beside U1
 
-  # Pulldowns on U1's inputs. The values are placeholders.
+  # Pulldowns on U1's inputs: they hold the data lines low while the Pico boots.
   R2: {line: bom_mwbpaa, value: 4.7k}
   R3: {line: bom_mwbpaa, value: 4.7k}
   R4: {line: bom_mwbpaa, value: 4.7k}
   R5: {line: bom_mwbpaa, value: 4.7k}
 
-  # Series resistors on U1's outputs. The values are placeholders.
+  # Series resistors on U1's outputs: they limit current and ringing.
   R6: {line: bom_6myybb, value: 330}
   R7: {line: bom_6myybb, value: 330}
   R8: {line: bom_6myybb, value: 330}
@@ -45,17 +47,30 @@ parts:
   J4: bom_fyettq
   J5: bom_fyettq
 
-  # Button and indicator LED
-  J6: bom_43eag7                         # 1 button, 2 ground
+  # Buttons and indicator LED. SW1 and J6 are in parallel: use either or both.
+  SW1: bom_ccwazd                        # button on the board: 1 and 2 are joined, and so are 3 and 4
+  J6: bom_43eag7                         # connector for an external button: 1 button, 2 ground
   D3: bom_jk3nwe                         # LED: 1 cathode, 2 anode
   R10: {line: bom_jk3nwe, value: 1k}     # LED series resistor, for a red, yellow or older-style green LED
+
+  # Test points: bare pads, so their line is the circuit board's
+  TP1: bom_twty5f                        # 5 V
+  TP2: bom_twty5f                        # 3.3 V, from the Pico
+  TP3: bom_twty5f                        # ground
+
+  # M3 mounting holes, not connected to anything
+  H1: bom_twty5f
+  H2: bom_twty5f
+  H3: bom_twty5f
+  H4: bom_twty5f
 
 nets:
   # Power
   VIN: [J1.1, Q1.D]
   GATE: [Q1.G, R1.1]
-  +5V: [Q1.S, D1.1, C1.1, D2.2, U1.VCC, C2.1, J2.2, J3.2, J4.2, J5.2]
+  +5V: [Q1.S, D1.1, C1.1, D2.2, U1.VCC, C2.1, J2.2, J3.2, J4.2, J5.2, TP1.1]
   VSYS: [D2.1, A1.VSYS]
+  +3V3: [A1.3V3 (OUT), TP2.1]            # the Pico's own 3.3 V output
   GND:
     - J1.2
     - R1.2
@@ -78,6 +93,9 @@ nets:
     - J4.3
     - J5.3
     - J6.2
+    - SW1.3
+    - SW1.4
+    - TP3.1
     - D3.1
 
   # Pixel data, from the Pico to U1
@@ -97,7 +115,7 @@ nets:
   PORT4_DATA: [R9.2, J5.1]
 
   # Button and indicator LED
-  BTN: [A1.GP15, J6.1]
+  BTN: [A1.GP15, J6.1, SW1.1, SW1.2]
   LED_DRIVE: [A1.GP16, R10.1]
   LED_A: [R10.2, D3.2]
 
@@ -125,6 +143,5 @@ unconnected:
   - A1.GP28
   - A1.RUN
   - A1.ADC_VREF
-  - A1.3V3 (OUT)
   - A1.3V3_EN
   - A1.VBUS
