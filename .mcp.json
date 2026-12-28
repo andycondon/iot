@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "kicad": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--python",
+        "3.13",
+        "kicad-mcp-pro"
+      ],
+      "env": {
+        "KICAD_MCP_PROJECT_DIR": "/Users/acondon/dev/github.com/andycondon/iot",
+        "KICAD_MCP_OPERATING_MODE": "write",
+        "KICAD_MCP_PROFILE": "full"
+      }
+    }
+  }
+}
