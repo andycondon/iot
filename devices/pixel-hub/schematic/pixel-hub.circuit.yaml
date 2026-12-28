@@ -9,13 +9,14 @@
 #   - U1 is the SN74LV4T125 in place of the SN74AHCT125
 #   - the Pico's analogue ground (AGND) is on GND
 #
-# A pin is written by its name in the selected part's record (U1, A1). The pins
+# A pin is written by its name in the selected part's record (Q1, U1, A1), and
+# a name stands for every pin that has it. The pins
 # of the other parts are written by number.
 
 parts:
   # Power input
   J1: bom_zz4d01                         # barrel jack: 1 tip (+), 2 sleeve (ground), 3 switch
-  Q1: bom_ww53eh                         # P-channel MOSFET: 1 to 3 source, 4 gate, 5 to 8 drain
+  Q1: bom_ww53eh                         # P-channel MOSFET: S source (1 to 3), G gate (4), D drain (5 to 8)
   R1: {line: bom_x8q7gc, value: 100k}    # Q1's gate to ground
   D1: bom_axr1kz                         # over-voltage TVS: 1 cathode, 2 anode
   C1: {line: bom_1y5kff, value: 1000 uF 16 V}  # bulk capacitor: 1 plus, 2 minus
@@ -51,9 +52,9 @@ parts:
 
 nets:
   # Power
-  VIN: [J1.1, Q1.5, Q1.6, Q1.7, Q1.8]
-  GATE: [Q1.4, R1.1]
-  +5V: [Q1.1, Q1.2, Q1.3, D1.1, C1.1, D2.2, U1.VCC, C2.1, J2.2, J3.2, J4.2, J5.2]
+  VIN: [J1.1, Q1.D]
+  GATE: [Q1.G, R1.1]
+  +5V: [Q1.S, D1.1, C1.1, D2.2, U1.VCC, C2.1, J2.2, J3.2, J4.2, J5.2]
   VSYS: [D2.1, A1.VSYS]
   GND:
     - J1.2

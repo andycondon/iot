@@ -9690,7 +9690,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/fds6679az-d.pdf"
 			(at 73.66 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -10255,7 +10255,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.littelfuse.com/assetdocs/tvs-diodes-smbj-series-datasheet?assetguid=ba555e99-a12d-4f72-a0b6-86b06c67171e"
 			(at 96.52 73.66 0)
 			(hide yes)
 			(show_name no)
