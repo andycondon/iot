@@ -1,29 +1,30 @@
 # Pixel hub schematic, rev A draft
 
-Open `pixel-hub.kicad_pro` in KiCad 10. `render/pixel-hub.png` (and `.svg`) show the sheet as drawn.
+Open `pixel-hub.kicad_pro` in KiCad 10. `render/pixel-hub.png` shows the sheet as drawn, for reading it without KiCad. It is made from KiCad's SVG export, which isn't kept.
 
 The `.kicad_sch` file is the source. It was first written by a throwaway script (not kept) that computed pin positions from the library symbols, then saved once by `kicad-cli sch upgrade --force` so it is in KiCad's own format. Edit it in KiCad or as text.
 
 ## What it is
-- Circuit: the parts and nets tables in [the first experiment's README](https://github.com/andycondon/iot/blob/816b84e/devices/pixel-hub/schematic-spike/README.md), since deleted from the repo. Its values for R2 to R10 were placeholders, and are now chosen (2026-12-28). R2 to R5 are 4.7k, in place of 10k. R6 to R9 stay at 330. R10 is 1k, for a red, yellow or older-style green LED, in place of 330. R1 to R10 are through-hole, 1/4 W, laid flat with 10.16 mm between the leads (2026-12-28); they were 0805. Added on 2026-12-28: a push button on the board (SW1), in parallel with J6; test points for 5 V, 3.3 V and ground (TP1 to TP3); and four M3 mounting holes (H1 to H4). C2 and D3 became through-hole, and J1 got its own footprint. Changed since (2026-12-21): no input fuse, so F1 is gone and J1.1 goes straight to Q1's drain on VIN (the VFUSED net is gone); U1 is the SN74LV4T125 in TSSOP-14 in place of the SN74AHCT125. Both follow decisions in the ai-workspace graph: no input fuse (`dec_kfpgh3`, accepted) and the SN74LV4T125 buffer (`dec_j47036`, accepted).
+- Circuit: the parts and nets tables in [the first experiment's README](https://github.com/andycondon/iot/blob/816b84e/devices/pixel-hub/schematic-spike/README.md), since deleted from the repo. Its values for R2 to R10 were placeholders, and are now chosen (2026-12-28). R2 to R5 are 4.7k, in place of 10k. R6 to R9 stay at 330. R10 and R11 are 470, one for each half of the red/green indicator, in place of a single 330. R1 to R11 are 1206 surface-mount, 1/4 W, on hand-soldering pads (2026-12-28). Added on 2026-12-28: a push button on the board (SW1), in parallel with J6; test points for 5 V, 3.3 V and ground (TP1 to TP3); and four M3 mounting holes (H1 to H4). C2 became through-hole (and 1206 surface-mount on 2026-12-29), and J1 got its own footprint. D3 became a red/green LED, and J7 was added for a light in a case. Changed since (2026-12-21): no input fuse, so F1 is gone and J1.1 goes straight to Q1's drain on VIN (the VFUSED net is gone); U1 is the SN74LV4T125 in TSSOP-14 in place of the SN74AHCT125. Both follow decisions in the ai-workspace graph: no input fuse (`dec_kfpgh3`, accepted) and the SN74LV4T125 buffer (`dec_j47036`, accepted).
 - U1 is the SN74LV4T125, drawn with KiCad's multi-unit `74xx:74AHCT125` symbol as a stand-in (KiCad has no LV4T125; the pinout is the same, per `part_xrg4cj`): units A to D are the gates, unit E is power, with C2 beside it. Value, footprint (`TSSOP-14_4.4x5mm_P0.65mm`) and MPN (`SN74LV4T125PWR`) are the LV4T125's.
 - Single A3 sheet. Wires inside a region, global labels between regions. Local labels name the other nets.
-- No project symbol library and no `sym-lib-table`: every symbol is from KiCad's own libraries. Two footprints are the board's own, in `pixel-hub.pretty/`: `Switchcraft_RAPC722X` and `Omron_B3F-40xx`. They are found through `fp-lib-table`.
+- No project symbol library and no `sym-lib-table`: every symbol is from KiCad's own libraries. Three footprints are the board's own, in `pixel-hub.pretty/`: `Switchcraft_RAPC722X`, `Omron_B3F-40xx` and `Vishay_VLMKG3400_PLCC-4`. They are found through `fp-lib-table`.
 
 ## Stand-in symbols and footprints
 | Ref | Used | Check before layout |
 | --- | --- | --- |
 | Q1 | `Transistor_FET:IRF7404` symbol (same SO-8 pinout: 1-3 S, 4 G, 5-8 D, as in the FDS6679AZ part record), value and fields changed | nothing |
-| D1 | `Diode:SMAJ5.0A` symbol (unidirectional), value SMBJ5.0A, footprint `D_SMB`. Pin 1 is the cathode | nothing |
+| D1 | `Diode:SMAJ5.0A` symbol (unidirectional), value SMBJ5.0A, for the SMC Diode Solutions part (2026-12-29), footprint `D_SMB`. Pin 1 is the cathode | nothing |
 | A1 | `RaspberryPi_Pico_W` symbol (KiCad has no Pico 2 W). Its AGND pin (33) is changed from power output to power input in this sheet's copy, so it can join GND without a power-output conflict | nothing |
-| J1 | `pixel-hub:Switchcraft_RAPC722X`, drawn for this board from the slots in the maker's recommended layout. KiCad's `BarrelJack_Horizontal` doesn't fit: 6.0 mm between the end terminals, against 6.25 mm | The drawing doesn't label the terminals. Pad 1 is taken as the centre pin because the rear terminal is riveted to it, pad 2 as the sleeve because the front terminal is the thin spring, and pad 3 as the switch. Confirm with a meter on the real jack before ordering boards |
+| J1 | `pixel-hub:Switchcraft_RAPC722X`, drawn for this board from the slots in the maker's recommended layout. KiCad's `BarrelJack_Horizontal` doesn't fit: 6.0 mm between the end terminals, against 6.25 mm. The maker's drawing doesn't label the terminals, so they were measured on a real jack with the board's supply plugged in (2026-12-28): +5.144 V from pad 1's terminal (rear, the centre pin) to pad 2's (front, the sleeve). Pad 3 is taken as the switch contact, which wasn't measured and isn't connected | nothing |
 | SW1 | `Switch:SW_MEC_5G` symbol, which has the B3F-4050's terminals: 1 and 2 joined, 3 and 4 joined, and one contact between the pairs. Footprint `pixel-hub:Omron_B3F-40xx`, a copy of KiCad's `SW_SPST_Omron_B3F-40xx` with the pads numbered as Omron numbers them. KiCad's calls the second pair 2, which is one of Omron's first pair | nothing |
-| C2 | `C_Disc_D5.1mm_W3.2mm_P5.00mm`, for a KEMET C322 (leads 5.08 mm apart, give or take 0.78 mm; body up to 5.08 by 3.18 mm) | that the capacitors on hand are C322s: measure the gap between the leads |
-| D3 | `LED_D3.0mm`, a 3 mm LED. Its holes are 2.54 mm apart, so a 2-pin header fits too | nothing |
+| C2 | `Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder`, for a KEMET C1206C104K5RACTU, 0.1 µF, 50 V, X7R, 3.2 by 1.6 mm (2026-12-29). KEMET's datasheet covers wave and reflow soldering only. With an iron, heat the pad and don't press on the part, which is general practice and not from the datasheet | nothing |
+| D3 | `Device:LED_Dual_KAKA` symbol, for a Vishay VLMKG3400, red and green, 3.5 by 2.8 mm: 1 red cathode (the notched corner), 2 red anode, 3 green cathode, 4 green anode. Footprint `pixel-hub:Vishay_VLMKG3400_PLCC-4`, a copy of KiCad's `LED_Kingbright_AAA3528ESGCT`, which numbers the pads the same way, with the larger pads Vishay gives for wave soldering, to leave room for an iron. Vishay's general guidance for an iron is 25 W or less, under 350 °C, 3 s a joint | nothing |
+| J7 | `PinHeader_1x03`, left empty ("do not populate"). It takes a 3-pin header to a light in a case, or a 3 mm red/green LED with a shared cathode, in place of D3 | nothing |
 | J2 to J6, R | generic | that the headers bought for J2 to J5 are rated 3 A: some generic ones are rated 1 A |
 
 ## Ports
-All four pixel ports are drawn and fitted. No part is marked "do not populate".
+All four pixel ports are drawn and fitted. J7 is the only part marked "do not populate".
 
 ## Checks
 - `kicad-cli sch erc --severity-all`: 0 errors, 0 warnings. KiCad's default ignored checks apply (single global label, four-way junction, SPICE model, footprint filters).
@@ -32,6 +33,7 @@ All four pixel ports are drawn and fitted. No part is marked "do not populate".
 - `sparky check` compares the sheet with `pixel-hub.circuit.yaml`. Test points and mounting holes need entries there too, on the circuit board's line.
 
 ## For the layout
+- Keep the board as small as possible, with the button (SW1), the indicator (D3) and the pixel ports (J2 to J5) easy to reach. Put the ports along an edge, and keep tall parts such as C1 and the Pico from hiding D3 or crowding SW1. SW1's cap is 12 by 12 mm, so leave a little room around it.
 - Put the Pico's USB end at the board's edge, so a cable plugs in, and leave its BOOTSEL button uncovered.
 - Put J1's mating face on the board's edge. The footprint marks the line.
 - Put C2 close to U1's supply pins, and R6 to R9 close to U1's outputs.

@@ -7,3 +7,4 @@ fp-info-cache
 ~*.lck
 .kicad-mcp/
 pico2w-sample/output/
+__pycache__/

@@ -1633,12 +1633,9 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:LED"
-			(pin_numbers
-				(hide yes)
-			)
+		(symbol "Device:LED_Dual_KAKA"
 			(pin_names
-				(offset 1.016)
+				(offset 0)
 				(hide yes)
 			)
 			(exclude_from_sim no)
@@ -1647,7 +1644,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "D"
-				(at 0 2.54 0)
+				(at 0 5.715 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1656,8 +1653,8 @@
 					)
 				)
 			)
-			(property "Value" "LED"
-				(at 0 -2.54 0)
+			(property "Value" "LED_Dual_KAKA"
+				(at 0 -6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1667,7 +1664,7 @@
 				)
 			)
 			(property "Footprint" ""
-				(at 0 0 0)
+				(at 0.762 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1678,6 +1675,17 @@
 				)
 			)
 			(property "Datasheet" ""
+				(at 0.762 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Dual LED, cathodes on pins 1 and 3"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1688,29 +1696,7 @@
 					)
 				)
 			)
-			(property "Description" "Light emitting diode"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Sim.Pins" "1=K 2=A"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "LED diode"
+			(property "ki_keywords" "LED diode bicolor dual"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1732,10 +1718,10 @@
 					)
 				)
 			)
-			(symbol "LED_0_1"
+			(symbol "LED_Dual_KAKA_0_1"
 				(polyline
 					(pts
-						(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+						(xy -5.08 2.54) (xy 2.032 2.54)
 					)
 					(stroke
 						(width 0)
@@ -1747,7 +1733,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+						(xy -5.08 -2.54) (xy 2.032 -2.54)
 					)
 					(stroke
 						(width 0)
@@ -1759,19 +1745,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.27 0) (xy 1.27 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 -1.27) (xy -1.27 1.27)
+						(xy -1.27 3.81) (xy -1.27 1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -1783,10 +1757,93 @@
 				)
 				(polyline
 					(pts
-						(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+						(xy -1.27 -1.27) (xy -1.27 -3.81)
 					)
 					(stroke
 						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 4.572)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 3.81) (xy 1.27 1.27) (xy -1.27 2.54) (xy 1.27 3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27) (xy 1.27 -3.81) (xy -1.27 -2.54) (xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.032 5.08) (xy 3.556 6.604) (xy 2.794 6.604) (xy 3.556 6.604) (xy 3.556 5.842)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 4.064) (xy 4.826 5.588) (xy 4.064 5.588) (xy 4.826 5.588) (xy 4.826 4.826)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.81 2.54) (xy 1.905 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.81 -2.54) (xy 1.905 -2.54)
+					)
+					(stroke
+						(width 0)
 						(type default)
 					)
 					(fill
@@ -1794,11 +1851,11 @@
 					)
 				)
 			)
-			(symbol "LED_1_1"
+			(symbol "LED_Dual_KAKA_1_1"
 				(pin passive line
-					(at -3.81 0 0)
-					(length 2.54)
-					(name "K"
+					(at -7.62 2.54 0)
+					(length 3.048)
+					(name "K1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1814,9 +1871,9 @@
 					)
 				)
 				(pin passive line
-					(at 3.81 0 180)
-					(length 2.54)
-					(name "A"
+					(at 7.62 2.54 180)
+					(length 3.81)
+					(name "A1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1824,6 +1881,42 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -2.54 0)
+					(length 3.048)
+					(name "K2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -2.54 180)
+					(length 3.81)
+					(name "A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4525,7 +4618,7 @@
 		)
 		(uuid "3facbc6c-8294-5623-8cbd-fca3cc4f35f9")
 	)
-	(text "SW1 and J6 are in parallel: use either or both. BTN uses the Pico internal pull-up.\nR10 (1k) suits a red, yellow or older-style green LED."
+	(text "SW1 and J6 are in parallel: use either or both. BTN uses the Pico internal pull-up.\nD3 is red on GP16 and green on GP17; both together make amber.\nJ7 is not fitted: use it in place of D3, not as well, for a light in a case."
 		(exclude_from_sim no)
 		(at 15.24 245.11 0)
 		(effects
@@ -4609,6 +4702,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "05ae1dc2-b4d9-5f11-83b1-559ed2140128")
+	)
+	(junction
+		(at 157.48 228.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "54607cf6-6d27-404e-8bbf-0924cf5fd8e9")
 	)
 	(junction
 		(at 281.94 175.26)
@@ -4759,10 +4858,6 @@
 		(uuid "ee4e75a7-1ff8-5a2f-addb-1b3763228a87")
 	)
 	(no_connect
-		(at 210.82 104.14)
-		(uuid "f0254b9f-57d0-5268-9aaa-0e3120626c0c")
-	)
-	(no_connect
 		(at 165.1 121.92)
 		(uuid "f9889550-8e1b-5456-a0a9-05e15e009589")
 	)
@@ -4822,13 +4917,43 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 223.52) (xy 149.86 224.79)
+			(xy 157.48 223.52) (xy 157.48 228.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "0ca9a17f-a523-525d-ac0e-ce2fb068b926")
+	)
+	(wire
+		(pts
+			(xy 157.48 228.6) (xy 157.48 232.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "409e82f0-5bce-4393-bbd1-ff67b9906365")
+	)
+	(wire
+		(pts
+			(xy 160.02 223.52) (xy 180.34 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f18509c-c776-4084-86ba-9438da91bcea")
+	)
+	(wire
+		(pts
+			(xy 160.02 228.6) (xy 180.34 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40dc04c0-11c4-4a15-b312-869ea239daa7")
 	)
 	(wire
 		(pts
@@ -4992,13 +5117,23 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 223.52) (xy 149.86 223.52)
+			(xy 128.27 223.52) (xy 142.24 223.52)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "28df2a37-eb68-5619-943d-6a8dcf7fbfdf")
+	)
+	(wire
+		(pts
+			(xy 128.27 228.6) (xy 142.24 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13bd1fb7-17c6-44b3-aff3-9d396b019304")
 	)
 	(wire
 		(pts
@@ -5452,6 +5587,16 @@
 	)
 	(wire
 		(pts
+			(xy 109.22 228.6) (xy 120.65 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14686636-f849-4d7b-b2f1-27b0733374fe")
+	)
+	(wire
+		(pts
 			(xy 297.18 73.66) (xy 309.88 73.66)
 		)
 		(stroke
@@ -5592,6 +5737,16 @@
 	)
 	(wire
 		(pts
+			(xy 210.82 104.14) (xy 215.9 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "925d4498-5a9c-4fc0-92de-bc1e3d4129ba")
+	)
+	(wire
+		(pts
 			(xy 266.7 73.66) (xy 281.94 73.66)
 		)
 		(stroke
@@ -5680,8 +5835,8 @@
 		)
 		(uuid "83b46d72-6adf-5a88-88c5-4ce8b97cde59")
 	)
-	(label "LED_A"
-		(at 132.08 223.52 0)
+	(label "LED_RED_A"
+		(at 129.54 223.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5689,6 +5844,36 @@
 			(justify left bottom)
 		)
 		(uuid "8abcd7c7-73a6-5852-9d5c-6e2e93cbe82f")
+	)
+	(label "LED_RED_A"
+		(at 160.02 223.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "01d9b961-9dae-401d-b68a-12d7bd6abee4")
+	)
+	(label "LED_GREEN_A"
+		(at 129.54 228.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e9c27dcd-e31b-4e7a-913a-a8ee94d46eb0")
+	)
+	(label "LED_GREEN_A"
+		(at 160.02 228.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0a65792e-75d7-4af0-913f-5a220fdba7e1")
 	)
 	(label "VSYS"
 		(at 182.88 73.66 0)
@@ -5886,7 +6071,7 @@
 			)
 		)
 	)
-	(global_label "LED_DRIVE"
+	(global_label "LED_RED"
 		(shape output)
 		(at 215.9 101.6 0)
 		(effects
@@ -5898,6 +6083,28 @@
 		(uuid "66eecbb0-4ac6-5220-942d-769f848da306")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 215.9 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "LED_GREEN"
+		(shape output)
+		(at 215.9 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d2c8a25a-095e-443d-a4ae-565466e701d2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 215.9 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6062,7 +6269,7 @@
 			)
 		)
 	)
-	(global_label "LED_DRIVE"
+	(global_label "LED_RED"
 		(shape input)
 		(at 109.22 223.52 180)
 		(effects
@@ -6074,6 +6281,28 @@
 		(uuid "c09f4ce3-ba37-5fcb-9c99-2814bee99de7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 109.22 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "LED_GREEN"
+		(shape input)
+		(at 109.22 228.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6683a643-dcda-4f4d-bf1f-4ca1ce29fbb2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 109.22 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6181,7 +6410,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
 			(at 266.7 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -6421,7 +6650,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
 			(at 355.6 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -6891,7 +7120,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 			(at 269.24 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -6902,8 +7131,9 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf"
 			(at 269.24 190.5 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6914,6 +7144,17 @@
 		)
 		(property "Description" ""
 			(at 269.24 190.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C1206C104K5RACTU"
+			(at 269.24 190.5 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7309,7 +7550,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "470"
 			(at 124.46 220.98 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7319,7 +7560,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
 			(at 124.46 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -7360,6 +7601,83 @@
 			(project "pixel-hub"
 				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
 					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 124.46 228.6 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cea6b195-53e4-4ab4-ba29-7d636ed29f75")
+		(property "Reference" "R11"
+			(at 124.46 231.14 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "470"
+			(at 124.46 233.68 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+			(at 124.46 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 124.46 228.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 124.46 228.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d646cd78-2201-4725-8ffc-4ea4ea64ba6c")
+		)
+		(pin "2"
+			(uuid "624190aa-9028-420e-9903-eb6fed9aafdf")
+		)
+		(instances
+			(project "pixel-hub"
+				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
+					(reference "R11")
 					(unit 1)
 				)
 			)
@@ -7668,7 +7986,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
 			(at 355.6 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -8803,7 +9121,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
 			(at 266.7 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -9293,6 +9611,88 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 185.42 226.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "5781e27c-337d-491c-8ffe-cdfd06ee41d7")
+		(property "Reference" "J7"
+			(at 184.15 217.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Case light"
+			(at 184.15 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+			(at 185.42 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Holes for a 3-pin 2.54 mm header or a 3 mm red/green LED with a shared cathode. Not fitted"
+			(at 185.42 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dab1794c-397b-493f-8556-bf9e19bf39e6")
+		)
+		(pin "2"
+			(uuid "440dbad4-c1b3-46d5-88af-e24ae6e19fcd")
+		)
+		(pin "3"
+			(uuid "e06687bf-cd87-4444-af50-18257aa30de1")
+		)
+		(instances
+			(project "pixel-hub"
+				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
+					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 383.54 118.11 0)
 		(unit 1)
@@ -9578,7 +9978,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
 			(at 73.66 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -9730,7 +10130,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
 			(at 266.7 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -10328,7 +10728,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
 			(at 355.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -10480,7 +10880,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
 			(at 355.6 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -11011,8 +11411,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:LED")
-		(at 149.86 228.6 90)
+		(lib_id "Device:LED_Dual_KAKA")
+		(at 149.86 226.06 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11022,7 +11423,7 @@
 		(dnp no)
 		(uuid "d8140297-aeae-5bf8-93e0-8d8a58fbdbb1")
 		(property "Reference" "D3"
-			(at 157.48 227.33 90)
+			(at 149.86 214.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11031,8 +11432,8 @@
 				)
 			)
 		)
-		(property "Value" "Indicator"
-			(at 157.48 229.87 90)
+		(property "Value" "VLMKG3400 red/green"
+			(at 149.86 217.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11041,8 +11442,8 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 149.86 228.6 0)
+		(property "Footprint" "pixel-hub:Vishay_VLMKG3400_PLCC-4"
+			(at 149.86 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11052,8 +11453,9 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 149.86 228.6 0)
+		(property "Datasheet" "https://www.vishay.com/docs/81359/vlmkg34.pdf"
+			(at 149.86 226.06 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11063,7 +11465,18 @@
 			)
 		)
 		(property "Description" ""
-			(at 149.86 228.6 0)
+			(at 149.86 226.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "VLMKG3400-GS08"
+			(at 149.86 226.06 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11078,6 +11491,12 @@
 		(pin "2"
 			(uuid "441a002a-d2b9-5847-ad99-13c1457c78a0")
 		)
+		(pin "3"
+			(uuid "372c169e-fe92-4f7b-9990-ed75d60c855b")
+		)
+		(pin "4"
+			(uuid "57b4b720-d94d-41fe-9e82-2d126823e8e0")
+		)
 		(instances
 			(project "pixel-hub"
 				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
@@ -11089,7 +11508,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 149.86 232.41 0)
+		(at 157.48 232.41 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11099,7 +11518,7 @@
 		(dnp no)
 		(uuid "de35ae13-b2cd-5991-b381-d4fb59822073")
 		(property "Reference" "#PWR27"
-			(at 149.86 228.6 0)
+			(at 157.48 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11110,7 +11529,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 149.86 237.49 0)
+			(at 157.48 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11120,7 +11539,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 149.86 232.41 0)
+			(at 157.48 232.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11131,7 +11550,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 149.86 232.41 0)
+			(at 157.48 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11141,7 +11560,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 149.86 232.41 0)
+			(at 157.48 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11157,6 +11576,81 @@
 			(project "pixel-hub"
 				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
 					(reference "#PWR27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 180.34 226.06 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "eff9d9c5-e555-4767-9525-b9084d550648")
+		(property "Reference" "#PWR35"
+			(at 157.48 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 175.26 226.06 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 180.34 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 180.34 226.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 180.34 226.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "56594609-228d-40ee-8771-c39a21773ed3")
+		)
+		(instances
+			(project "pixel-hub"
+				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
+					(reference "#PWR35")
 					(unit 1)
 				)
 			)
@@ -11764,7 +12258,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
 			(at 266.7 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -11927,7 +12421,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.littelfuse.com/assetdocs/tvs-diodes-smbj-series-datasheet?assetguid=ba555e99-a12d-4f72-a0b6-86b06c67171e"
+		(property "Datasheet" "https://www.smc-diodes.com/propdf/SMBJ%20SERIES%20N0193%20REV.D.pdf"
 			(at 96.52 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -11938,7 +12432,7 @@
 				)
 			)
 		)
-		(property "Description" "Littelfuse 600 W unidirectional TVS, SMB; pin 1 cathode"
+		(property "Description" "SMC Diode Solutions 600 W unidirectional TVS, SMB; pin 1 cathode"
 			(at 96.52 73.66 0)
 			(hide yes)
 			(show_name no)
