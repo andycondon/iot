@@ -4,7 +4,7 @@ These simulate the board's power input, the data lines to the pixels and the ind
 
     python3 simulate.py
 
-It takes about ten seconds and needs KiCad 10 and Python 3, with nothing else to install. It uses the ngspice simulator that comes with KiCad. If KiCad isn't in `/Applications`, set `NGSPICE_LIB` to its `libngspice` file. `kicad-cli` has to be on `PATH`. So far it has only been run on a Mac.
+It takes about ten seconds and needs KiCad 10 and Python 3, with nothing else to install. It uses the ngspice simulator that comes with KiCad. If KiCad isn't in `/Applications`, set `NGSPICE_LIB` to its `libngspice` file. `kicad-cli` has to be on `PATH`. It has been run on a Mac, and on Linux with the ngspice library from KiCad's own Docker image.
 
 It exits 0 when every check passes, 1 when one fails, and 2 when it can't run.
 

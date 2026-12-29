@@ -7120,7 +7120,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 			(at 269.24 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -7131,7 +7131,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://content.kemet.com/datasheets/KEM_C1050_GOLDMAX_X7R.pdf"
+		(property "Datasheet" "https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf"
 			(at 269.24 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -7152,7 +7152,7 @@
 				)
 			)
 		)
-		(property "MPN" "C322C104M5R5TA7303"
+		(property "MPN" "C1206C104K5RACTU"
 			(at 269.24 190.5 0)
 			(hide yes)
 			(show_name no)
