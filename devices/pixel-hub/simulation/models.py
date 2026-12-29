@@ -40,4 +40,4 @@ def _led(volts_1ma, volts_20ma, max_volts_20ma):
             "extra_volts_at_worst": round(max_volts_20ma - volts_20ma, 3)}
 
 
-LEDS = {"VLMKG3400-GS08": {"red": _led(1.71, 1.91, 2.6), "green": _led(1.86, 2.02, 2.6)}}
+LEDS = {"VLMKG3400-GS08": {"red": _led(1.71, 1.92, 2.6), "green": _led(1.86, 2.02, 2.6)}}
