@@ -213,15 +213,4 @@
 		(uuid "74f17eda-9c6c-4698-b56c-090864f82dc3")
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/Vishay_VLMKG3400_PLCC-4.step"
-		(offset
-			(xyz 0 0 0)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 0)
-		)
-	)
 )

@@ -1,6 +1,6 @@
 # Pixel hub schematic, rev A draft
 
-Open `pixel-hub.kicad_pro` in KiCad 10. `render/pixel-hub.png` (and `.svg`) show the sheet as drawn.
+Open `pixel-hub.kicad_pro` in KiCad 10. `render/pixel-hub.png` shows the sheet as drawn, for reading it without KiCad. It is made from KiCad's SVG export, which isn't kept.
 
 The `.kicad_sch` file is the source. It was first written by a throwaway script (not kept) that computed pin positions from the library symbols, then saved once by `kicad-cli sch upgrade --force` so it is in KiCad's own format. Edit it in KiCad or as text.
 
