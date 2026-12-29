@@ -51,8 +51,10 @@ parts:
   # Buttons and indicator LED. SW1 and J6 are in parallel: use either or both.
   SW1: bom_ccwazd                        # button on the board: 1 and 2 are joined, and so are 3 and 4
   J6: bom_43eag7                         # connector for an external button: 1 button, 2 ground
-  D3: bom_jk3nwe                         # LED: 1 cathode, 2 anode
-  R10: {line: bom_jk3nwe, value: 1k}     # LED series resistor, for a red, yellow or older-style green LED
+  D3: bom_jk3nwe                         # red/green LED: 1 red cathode, 2 red anode, 3 green cathode, 4 green anode
+  J7: bom_twty5f                         # bare holes, not fitted, for a light in a case: 1 red, 2 ground, 3 green
+  R10: {line: bom_jk3nwe, value: 470}    # series resistor for the red half
+  R11: {line: bom_jk3nwe, value: 470}    # series resistor for the green half
 
   # Test points: bare pads, so their line is the circuit board's
   TP1: bom_twty5f                        # 5 V
@@ -98,6 +100,8 @@ nets:
     - SW1.4
     - TP3.1
     - D3.1
+    - D3.3
+    - J7.2
 
   # Pixel data, from the Pico to U1
   PORT1_IN: [A1.GP0, U1.1A, R2.1]
@@ -117,8 +121,10 @@ nets:
 
   # Button and indicator LED
   BTN: [A1.GP15, J6.1, SW1.1, SW1.2]
-  LED_DRIVE: [A1.GP16, R10.1]
-  LED_A: [R10.2, D3.2]
+  LED_RED: [A1.GP16, R10.1]
+  LED_GREEN: [A1.GP17, R11.1]
+  LED_RED_A: [R10.2, D3.2, J7.1]
+  LED_GREEN_A: [R11.2, D3.4, J7.3]
 
 unconnected:
   - J1.3
@@ -133,7 +139,6 @@ unconnected:
   - A1.GP12
   - A1.GP13
   - A1.GP14
-  - A1.GP17
   - A1.GP18
   - A1.GP19
   - A1.GP20
