@@ -14,7 +14,7 @@ The `.kicad_sch` file is the source. It was first written by a throwaway script 
 | Ref | Used | Check before layout |
 | --- | --- | --- |
 | Q1 | `Transistor_FET:IRF7404` symbol (same SO-8 pinout: 1-3 S, 4 G, 5-8 D, as in the FDS6679AZ part record), value and fields changed | nothing |
-| D1 | `Diode:SMAJ5.0A` symbol (unidirectional), value SMBJ5.0A, footprint `D_SMB`. Pin 1 is the cathode | nothing |
+| D1 | `Diode:SMAJ5.0A` symbol (unidirectional), value SMBJ5.0A, for the SMC Diode Solutions part (2026-12-29), footprint `D_SMB`. Pin 1 is the cathode | nothing |
 | A1 | `RaspberryPi_Pico_W` symbol (KiCad has no Pico 2 W). Its AGND pin (33) is changed from power output to power input in this sheet's copy, so it can join GND without a power-output conflict | nothing |
 | J1 | `pixel-hub:Switchcraft_RAPC722X`, drawn for this board from the slots in the maker's recommended layout. KiCad's `BarrelJack_Horizontal` doesn't fit: 6.0 mm between the end terminals, against 6.25 mm. The maker's drawing doesn't label the terminals, so they were measured on a real jack with the board's supply plugged in (2026-12-28): +5.144 V from pad 1's terminal (rear, the centre pin) to pad 2's (front, the sleeve). Pad 3 is taken as the switch contact, which wasn't measured and isn't connected | nothing |
 | SW1 | `Switch:SW_MEC_5G` symbol, which has the B3F-4050's terminals: 1 and 2 joined, 3 and 4 joined, and one contact between the pairs. Footprint `pixel-hub:Omron_B3F-40xx`, a copy of KiCad's `SW_SPST_Omron_B3F-40xx` with the pads numbered as Omron numbers them. KiCad's calls the second pair 2, which is one of Omron's first pair | nothing |

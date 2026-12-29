@@ -17,7 +17,8 @@ MOSFETS = {
     },
 }
 
-# Littelfuse SMBJ5.0A. Breakdown is 6.4 to 7.0 V.
+# SMC Diode Solutions SMBJ5.0A. Breakdown is 6.4 to 7.0 V. The model was fitted to Littelfuse's part of the same
+# number, whose datasheet gives the same breakdown, clamping and surge figures.
 TVS_DIODES = {"SMBJ5.0A": {"model": "D is=1e-12 n=1.05 rs=0.03 bv={breakdown} ibv=10m cjo=5n",
                            "breakdown": {"low": 6.4, "typical": 6.7, "high": 7.0}}}
 
