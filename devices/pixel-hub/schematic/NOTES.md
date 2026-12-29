@@ -40,6 +40,15 @@ All four pixel ports are drawn and fitted. J7 is the only part marked "do not po
 - 5 V and ground carry up to 4 A in all, and up to about 2.6 A to one port with a 1 m strip.
 - One mounting hole near each corner, clear of copper.
 
+## First placement (2026-12-29, a draft for review)
+`pixel-hub.kicad_pcb` has every part placed on a 52 by 52 mm board, with no traces or copper areas yet. `render/board-top.png` and `render/board-angle.png` show it. The jack (J1), button (SW1) and light (D3) have no 3D model, so they show as bare pads.
+- **Back:** the Pico lies along the board, its USB connector over the left edge and its antenna at the right edge. Behind it are D2, the test points and J7.
+- **Under the Pico:** U1, C2, R2 to R11, all low. `pixel-hub.kicad_dru` allows those parts, and no others, to overlap the Pico's outline.
+- **Front:** J1 on the left edge, then C1, SW1, D3 and J6. Q1, D1 and R1 are out here rather than under the Pico, so that the 4 A path from J1 to the ports doesn't have to pass between the Pico's pins.
+- **Front edge:** ports 1 to 4 from left to right. Each is marked with its number over the data pin, then 5V and G.
+- **Mounting:** an M3 hole in each corner. H2 is about 8 mm from the Pico's antenna area, so a nylon screw is safer there.
+- **KiCad's design rules check:** no errors apart from the 76 connections still to be routed, and it matches the schematic. The 12 warnings are printed outlines: the Pico's and J1's reach the board's edge, and the Pico's crosses R2's outline and one of R4's pads.
+
 ## Lessons for future boards
 Symbols and libraries
 - Look for a library part with the same pinout before drawing a symbol. `IRF7404` served for an SO-8 P-FET, so the spike's custom symbol and its library warning went away.

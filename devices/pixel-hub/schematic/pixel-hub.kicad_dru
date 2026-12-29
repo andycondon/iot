@@ -1,0 +1,7 @@
+(version 1)
+
+# The Pico stands about 11 mm up on its sockets, so these low parts go under it on purpose.
+# Any other part whose courtyard overlaps the Pico's is still an error.
+(rule "Low parts under the Pico"
+	(constraint courtyard_clearance (min -30mm))
+	(condition "A.Reference == 'A1' && (B.Reference == 'U1' || B.Reference == 'C2' || B.Reference == 'R2' || B.Reference == 'R3' || B.Reference == 'R4' || B.Reference == 'R5' || B.Reference == 'R6' || B.Reference == 'R7' || B.Reference == 'R8' || B.Reference == 'R9' || B.Reference == 'R10' || B.Reference == 'R11')"))
