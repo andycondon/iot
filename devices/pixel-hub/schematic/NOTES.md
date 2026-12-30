@@ -15,12 +15,12 @@ This is rev A's history, with rev A's part numbers. The next section says what r
 - No project symbol library and no `sym-lib-table`: every symbol is from KiCad's own libraries. Three footprints are the board's own, in `pixel-hub.pretty/`: `Switchcraft_RAPC722X`, `Omron_B3F-40xx` and `Vishay_VLMKG3400_PLCC-4`. They are found through `fp-lib-table`.
 
 ## What rev B changes (2026-12-30)
-- **The supply side is VSUP,** after Q1: whatever the supply gives, 5 to 12 V. D4 (SMBJ12A) and C3 (56 uF 35 V) are on it. C3 is small on purpose: a live 12 V supply plugged into rev A's 1000 uF would push more current through Q1 than its 65 A pulse rating.
+- **The supply side is VSUP,** after Q1: whatever the supply gives, 5 to 12 V. D4 (SMBJ12A), C3 and C5 (47 uF 35 V each) are on it. C3 and C5 are small on purpose: a live 12 V supply plugged into rev A's 1000 uF would push more current through Q1 than its 65 A pulse rating.
 - **C4 is new,** from Q1's gate to its source. Without it, the simulation shows Q1 switching on for a moment when a 12 V supply is plugged in the wrong way round.
-- **The board's 5 V comes from JP1.** On 1-4 it is PS1, a three-pin converter module that isn't chosen yet. On 3-6 it is the supply itself, for a 5 V supply only. JP1 takes one double-wide shunt, so its two rows always move together. D1 and C1 (now 470 uF 16 V) are on the 5 V side.
+- **The board's 5 V comes from JP1.** On 1-4 it is PS1, a three-pin converter module that isn't chosen yet. On 3-6 it is the supply itself, for a 5 V supply only. JP1 takes one double-wide shunt, so its two rows always move together. D1 and C1 (now 470 uF 10 V) are on the 5 V side.
 - **Three pixel ports,** J2 to J4. U1's fourth channel drives the light instead, so one buffer chip does both.
 - **One PWM light output,** J5, from GP18. U1 drives Q2's gate at 5 V through R9, and Q2 switches the light's negative side. R12 keeps the light off when the 5 V side has no power. J5 is a 2 by 2 header: pins 1 and 2 are the supply (+), 3 and 4 the switched negative. No other port has that shape, so a pixel plug doesn't fit it by mistake. Use all four pins, with 22 AWG wire or thicker. On paper that is 6 A, from the header series' 3 A rating.
-- **Dim the light at about 500 Hz, and not above 1 kHz.** The switched current also flows through C3. In a rough simulation (12 V, half brightness), 3 A at 1 kHz put 230 to 370 mA through it, depending on the supply's cable, against its rating of about 350 mA. 5 A at 1 kHz went over. At 5 kHz and above it was far over. 500 Hz gives about 0.7 times the 1 kHz figures.
+- **Dim the light at about 500 Hz, and not above 1 kHz.** The switched current also flows through C3 and C5. In a rough simulation (12 V, half brightness), 3 A at 500 Hz put 160 to 240 mA through the pair, depending on the supply's cable, against a rating of about 370 mA. 5 A put 270 to 410 mA through it, so a light that size needs another look. At 1 kHz the figures are about 1.4 times these.
 - **Two ports for digital temperature and humidity probes,** J7 and J8: ground, 3.3 V, SDA, SCL. Each has its own I2C bus (GP4 and GP5, and GP6 and GP7), so two probes with the same address don't clash. Probes run on 3.3 V only: their own pull-up resistors go to their supply, and 5 V there would reach the Pico's pins. R13, R14, R17 and R18 pull the lines up when a probe has none of its own.
 - **The connector for a light in a case is gone** (rev A's J7). J6, for a button in a case, stays.
 
@@ -34,6 +34,7 @@ This is rev A's history, with rev A's part numbers. The next section says what r
 | SW1 | `Switch:SW_MEC_5G` symbol, which has the B3F-4050's terminals: 1 and 2 joined, 3 and 4 joined, and one contact between the pairs. Footprint `pixel-hub:Omron_B3F-40xx`, a copy of KiCad's `SW_SPST_Omron_B3F-40xx` with the pads numbered as Omron numbers them. KiCad's calls the second pair 2, which is one of Omron's first pair | nothing |
 | C2 | `Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder`, for a KEMET C1206C104K5RACTU, 0.1 µF, 50 V, X7R, 3.2 by 1.6 mm (2026-12-29). KEMET's datasheet covers wave and reflow soldering only. With an iron, heat the pad and don't press on the part, which is general practice and not from the datasheet | nothing |
 | D4 | as D1, for an SMBJ12A | nothing |
+| C1, C3, C5 | KiCad's `CP_Elec_6.3x7.7` and `CP_Elec_5x5.8`, for Panasonic EEEFTA471XAP (6.3 mm wide, at most 8.0 mm tall) and EEEFT1V470AR (5 mm wide, at most 6.1 mm tall). The pads match Panasonic's land pattern within 0.3 mm. With an iron: 350 °C, at most 3 s, and don't touch the can | nothing |
 | PS1 | `Converter_DCDC:TSR_1-2450` symbol, for the pin order input, ground, output. Footprint `pixel-hub:Pololu_S13V20F5`, drawn from Pololu's dimension drawing, as a stand-in | which converter it is, then its pin order, size and height |
 | Q2 | `Transistor_FET:IRF7403` symbol (1-3 S, 4 G, 5-8 D, as in the FDS6690A part record), value and fields changed | nothing |
 | D5, D6 | `Power_Protection:SP0502BAHT` symbol and its SOT-23 footprint, for a Littelfuse part whose datasheet hasn't been read | the part and its pins against the datasheet |
@@ -52,12 +53,13 @@ All three pixel ports, the light output and both probe ports are fitted. No part
 - `sparky check` compares the sheet with `pixel-hub.circuit.yaml`. Test points and mounting holes need entries there too, on the circuit board's line.
 
 ## For the layout
-- Keep the board as small as possible, with the button (SW1), the indicator (D3) and the ports (J2 to J5, J7 and J8) easy to reach. Put the ports along an edge, and keep tall parts such as C1 and the Pico from hiding D3 or crowding SW1. SW1's cap is 12 by 12 mm, so leave a little room around it.
+- Keep the board as small as possible, with the button (SW1), the indicator (D3) and the ports (J2 to J5, J7 and J8) easy to reach. Put the ports along an edge, and keep tall parts such as the Pico from hiding D3 or crowding SW1. SW1's cap is 12 by 12 mm, so leave a little room around it.
 - Put the Pico's USB end at the board's edge, so a cable plugs in, and leave its BOOTSEL button uncovered.
 - Put J1's mating face on the board's edge. The footprint marks the line.
 - Put C2 close to U1's supply pins, and R6 to R8 close to U1's outputs. Put R9 and R12 close to Q2.
 - The supply side and ground carry up to 5 A in all, shared by the light and the pixels. The 5 V side carries up to about 2.6 A to one port with a 1 m strip.
 - One mounting hole near each corner, clear of copper.
+- C1, C3 and C5 are short enough to go under the Pico, which stands about 11 mm up on its sockets. Panasonic says not to run traces directly under them. Put C5 close to PS1's input, and C3 close to J5 and Q2. Keep the copper to C3 and C5 even, since they share the ripple.
 
 ## Board layout of rev A (2026-12-29)
 This describes the board file here, which doesn't have rev B's parts yet.

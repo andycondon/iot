@@ -27,10 +27,10 @@ TVS_DIODES = {"SMBJ5.0A": {"model": "D is=1e-12 n=1.05 rs=0.03 bv={breakdown} ib
 
 SCHOTTKY_DIODES = {"1N5819": {"model": "D is=2e-6 n=1.05 rs=0.1 cjo=200p", "max_surge_amps": 25}}
 
-# Series resistance of the bulk capacitor: the datasheet's maximum impedance at 100 kHz, and a guess at a
+# Series resistance of the bulk capacitor: the datasheet's ESR at 100 kHz, and a guess at a
 # good one. high_scale is its +20% tolerance. The pair gives the largest surge.
-BULK_CAPACITORS = {"ESY477M016AH9": {"esr": "53m", "low_esr": "30m", "high_scale": 1.2},
-                   "ESY566M035AE3": {"esr": "130m", "low_esr": "75m", "high_scale": 1.2}}
+BULK_CAPACITORS = {"EEEFTA471XAP": {"esr": "160m", "low_esr": "90m", "high_scale": 1.2},
+                   "EEEFT1V470AR": {"esr": "360m", "low_esr": "210m", "high_scale": 1.2}}
 
 # Output resistance of the data buffer. An estimate, not a datasheet figure.
 BUFFERS = {"SN74LV4T125PWR": {"output_ohms": (15, 40)}}

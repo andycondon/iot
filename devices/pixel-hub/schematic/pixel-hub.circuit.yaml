@@ -27,13 +27,14 @@ parts:
   R1: {line: bom_x8q7gc, value: 100k}    # Q1's gate to ground
   C4: {line: bom_ne20ys, value: 0.1uF}   # Q1's gate to source: keeps it off when a supply is reversed
   D4: bom_8rmp0c                         # input surge TVS, 12 V: 1 cathode, 2 anode
-  C3: {line: bom_wtsf9n, value: 56 uF 35 V}  # input capacitor: 1 plus, 2 minus
+  C3: {line: bom_wtsf9n, value: 47 uF 35 V}  # input capacitors, a pair: 1 plus, 2 minus
+  C5: {line: bom_wtsf9n, value: 47 uF 35 V}
 
   # The board's 5 V
   PS1: bom_n1h6e4                        # converter module, not chosen: 1 in, 2 ground, 3 out
   JP1: bom_d1mmp8                        # source: 1 and 2 converter, 3 and 4 the board's 5 V, 5 and 6 the supply
   D1: bom_axr1kz                         # over-voltage TVS, 5 V: 1 cathode, 2 anode
-  C1: {line: bom_1y5kff, value: 470 uF 16 V}  # bulk capacitor: 1 plus, 2 minus
+  C1: {line: bom_1y5kff, value: 470 uF 10 V}  # bulk capacitor: 1 plus, 2 minus
   D2: bom_gnn84k                         # Pico power diode: 1 cathode, 2 anode
 
   # Pico and level shifter
@@ -99,7 +100,7 @@ nets:
   # Power
   VIN: [J1.1, Q1.D]
   GATE: [Q1.G, R1.1, C4.2]
-  VSUP: [Q1.S, C4.1, D4.1, C3.1, PS1.1, JP1.5, JP1.6, J5.1, J5.2]  # the supply, 5 to 12 V
+  VSUP: [Q1.S, C4.1, D4.1, C3.1, C5.1, PS1.1, JP1.5, JP1.6, J5.1, J5.2]  # the supply, 5 to 12 V
   CONV_5V: [PS1.3, JP1.1, JP1.2]
   +5V: [JP1.3, JP1.4, D1.1, C1.1, D2.2, U1.VCC, C2.1, J2.2, J3.2, J4.2, TP1.1]
   VSYS: [D2.1, A1.VSYS]
@@ -111,6 +112,7 @@ nets:
     - C1.2
     - D4.2
     - C3.2
+    - C5.2
     - PS1.2
     - A1.GND                             # every ground pin of the Pico
     - A1.GND / AGND
