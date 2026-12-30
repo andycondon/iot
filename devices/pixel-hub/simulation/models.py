@@ -21,9 +21,9 @@ MOSFETS = {
 # number, whose datasheet gives the same breakdown, clamping and surge figures.
 TVS_DIODES = {"SMBJ5.0A": {"model": "D is=1e-12 n=1.05 rs=0.03 bv={breakdown} ibv=10m cjo=5n",
                            "breakdown": {"low": 6.4, "typical": 6.7, "high": 7.0}},
-              # 12 V part of the same series: breakdown is 13.3 to 14.7 V. The forward side is taken as the same.
-              "SMBJ12A": {"model": "D is=1e-12 n=1.05 rs=0.03 bv={breakdown} ibv=1m cjo=3n",
-                          "breakdown": {"low": 13.3, "typical": 14.0, "high": 14.7}}}
+              # 12 V part of the same series: breakdown is 14.4 to 15.9 V. The forward side is taken as the same.
+              "SMBJ13A": {"model": "D is=1e-12 n=1.05 rs=0.03 bv={breakdown} ibv=1m cjo=3n",
+                          "breakdown": {"low": 14.4, "typical": 15.15, "high": 15.9}}}
 
 SCHOTTKY_DIODES = {"1N5819": {"model": "D is=2e-6 n=1.05 rs=0.1 cjo=200p", "max_surge_amps": 25}}
 

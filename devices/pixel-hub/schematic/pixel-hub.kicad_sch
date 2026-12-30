@@ -12971,7 +12971,7 @@
 				)
 			)
 		)
-		(property "Value" "SMBJ12A"
+		(property "Value" "SMBJ13A"
 			(at 104.14 95.25 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13014,7 +13014,7 @@
 				)
 			)
 		)
-		(property "MPN" "SMBJ12A"
+		(property "MPN" "SMBJ13A"
 			(at 96.52 93.98 0)
 			(hide yes)
 			(show_name no)

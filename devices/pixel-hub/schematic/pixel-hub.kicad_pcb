@@ -116,7 +116,7 @@
 				)
 			)
 		)
-		(property "Value" "SMBJ12A"
+		(property "Value" "SMBJ13A"
 			(at 0 3.1 0)
 			(layer "F.Fab")
 			(uuid "02537b40-0d81-4e27-8a2b-82c19f3054bc")
@@ -153,7 +153,7 @@
 				)
 			)
 		)
-		(property "MPN" "SMBJ12A"
+		(property "MPN" "SMBJ13A"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
