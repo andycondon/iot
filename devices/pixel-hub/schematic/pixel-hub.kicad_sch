@@ -9017,7 +9017,7 @@
 				)
 			)
 		)
-		(property "Value" "470uF 10V"
+		(property "Value" "330uF 10V"
 			(at 120.65 167.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9049,7 +9049,7 @@
 				)
 			)
 		)
-		(property "Description" "Aluminum electrolytic, 470 uF 10 V, 6.3 x 7.7 mm, Panasonic FT series"
+		(property "Description" "Aluminum electrolytic, 330 uF 10 V, 6.3 x 7.7 mm, Panasonic FT series"
 			(at 111.76 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -9060,7 +9060,7 @@
 				)
 			)
 		)
-		(property "MPN" "EEEFTA471XAP"
+		(property "MPN" "EEEFTA331XAP"
 			(at 111.76 166.37 0)
 			(hide yes)
 			(show_name no)

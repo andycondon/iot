@@ -34,7 +34,7 @@ parts:
   PS1: bom_n1h6e4                        # converter, left out with C5 on a 5 V board: 1 in, 2 ground, 3 out
   JP1: bom_d1mmp8                        # source: 1 and 2 converter, 3 and 4 the board's 5 V, 5 and 6 the supply
   D1: bom_axr1kz                         # over-voltage TVS, 5 V: 1 cathode, 2 anode
-  C1: {line: bom_1y5kff, value: 470 uF 10 V}  # bulk capacitor: 1 plus, 2 minus
+  C1: {line: bom_1y5kff, value: 330 uF 10 V}  # bulk capacitor: 1 plus, 2 minus
   D2: bom_gnn84k                         # Pico power diode: 1 cathode, 2 anode
 
   # Pico and level shifter
