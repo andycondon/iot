@@ -1,6 +1,6 @@
 # Pixel hub schematic, rev B draft
 
-Rev B takes a supply of 5 to 12 V, makes its own 5 V, and adds two PWM outputs. Rev A, for a 5 V supply only, is on the branch `iot-pixel-hub-board-placement` with its board layout. **The board file here is still rev A's,** and has to be laid out again for this schematic.
+Rev B takes a supply of 5 to 12 V, makes its own 5 V, and adds two PWM outputs and two probe ports. Rev A, for a 5 V supply only, is on the branch `iot-pixel-hub-board-placement` with its board layout. **The board file here is still rev A's,** and has to be laid out again for this schematic.
 
 Open `pixel-hub.kicad_pro` in KiCad 10. `render/pixel-hub.png` shows the sheet as drawn, for reading it without KiCad. It is made from KiCad's PDF export, which isn't kept.
 
@@ -18,6 +18,8 @@ The `.kicad_sch` file is the source. It was first written by a throwaway script 
 - **The board's 5 V comes from JP1.** On 1-4 it is PS1, a three-pin converter module that isn't chosen yet. On 3-6 it is the supply itself, for a 5 V supply only. JP1 takes one double-wide shunt, so its two rows always move together. D1 and C1 (now 470 uF 16 V) are on the 5 V side.
 - **Two PWM outputs,** J8 and J9, from GP18 and GP19 (one PWM slice, so they share a frequency). U2, a second SN74LV4T125, drives the gates of Q2 and Q3 at 5 V. R16 and R17 keep the lights off when the 5 V side has no power.
 
+- **Two ports for digital temperature and humidity probes,** J10 and J11: ground, 3.3 V, SDA, SCL. Each has its own I2C bus (GP4 and GP5, and GP6 and GP7), so two probes with the same address don't clash. Probes run on 3.3 V only: their own pull-up resistors go to their supply, and 5 V there would reach the Pico's pins. R18, R19, R22 and R23 pull the lines up when a probe has none of its own.
+
 ## Stand-in symbols and footprints
 | Ref | Used | Check before layout |
 | --- | --- | --- |
@@ -30,6 +32,7 @@ The `.kicad_sch` file is the source. It was first written by a throwaway script 
 | D4 | as D1, for an SMBJ12A | nothing |
 | PS1 | `Converter_DCDC:TSR_1-2450` symbol, for the pin order input, ground, output. Footprint `pixel-hub:Pololu_S13V20F5`, drawn from Pololu's dimension drawing, as a stand-in | which converter it is, then its pin order, size and height |
 | Q2, Q3 | `Transistor_FET:IRF7403` symbol (1-3 S, 4 G, 5-8 D, as in the FDS6690A part record), value and fields changed | nothing |
+| D5, D6 | `Power_Protection:SP0502BAHT` symbol and its SOT-23 footprint, for a Littelfuse part whose datasheet hasn't been read | the part and its pins against the datasheet |
 | J8, J9 | Phoenix Contact 1935161, whose datasheet hasn't been read | the footprint against the datasheet, or the sign's own plug instead |
 | D3 | `Device:LED_Dual_KAKA` symbol, for a Vishay VLMKG3400, red and green, 3.5 by 2.8 mm: 1 red cathode (the notched corner), 2 red anode, 3 green cathode, 4 green anode. Footprint `pixel-hub:Vishay_VLMKG3400_PLCC-4`, a copy of KiCad's `LED_Kingbright_AAA3528ESGCT`, which numbers the pads the same way, with the larger pads Vishay gives for wave soldering, to leave room for an iron. Vishay's general guidance for an iron is 25 W or less, under 350 °C, 3 s a joint | nothing |
 | J7 | `PinHeader_1x03`, left empty ("do not populate"). It takes a 3-pin header to a light in a case, or a 3 mm red/green LED with a shared cathode, in place of D3 | nothing |

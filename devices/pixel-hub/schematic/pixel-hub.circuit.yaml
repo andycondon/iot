@@ -13,6 +13,7 @@
 #   - test points for 5 V, 3.3 V and ground
 #   - a supply of 5 to 12 V: a converter and a jumper make the board's 5 V, and
 #     two PWM outputs switch lights at the supply's voltage
+#   - two ports for digital temperature and humidity probes, each on its own I2C bus
 #
 # A pin is written by its name in the selected part's record (Q1, U1, A1, SW1), and
 # a name stands for every pin that has it. The pins
@@ -71,6 +72,20 @@ parts:
   J8: bom_7c9jhq                         # light 1: 1 supply (+), 2 switched negative
   J9: bom_7c9jhq                         # light 2
 
+  # Ports for temperature and humidity probes: 1 ground, 2 3.3 V, 3 SDA (data), 4 SCL (clock)
+  J10: bom_wezpjk
+  J11: bom_wezpjk
+  R18: {line: bom_4rq6ve, value: 4.7k}   # pull the lines up to 3.3 V: R18 and R19 for J10, R22 and R23 for J11
+  R19: {line: bom_4rq6ve, value: 4.7k}
+  R22: {line: bom_4rq6ve, value: 4.7k}
+  R23: {line: bom_4rq6ve, value: 4.7k}
+  R20: {line: bom_6fh7gm, value: 330}    # between the Pico and the cable
+  R21: {line: bom_6fh7gm, value: 330}
+  R24: {line: bom_6fh7gm, value: 330}
+  R25: {line: bom_6fh7gm, value: 330}
+  D5: bom_c8v4tg                         # surge protector: 1 and 2 the lines, 3 ground
+  D6: bom_c8v4tg
+
   # Buttons and indicator LED. SW1 and J6 are in parallel: use either or both.
   SW1: bom_ccwazd                        # button on the board: 1 and 2 are joined, and so are 3 and 4
   J6: bom_43eag7                         # connector for an external button: 1 button, 2 ground
@@ -98,7 +113,7 @@ nets:
   CONV_5V: [PS1.3, JP1.1, JP1.2]
   +5V: [JP1.3, JP1.4, D1.1, C1.1, D2.2, U1.VCC, C2.1, U2.VCC, C4.1, J2.2, J3.2, J4.2, J5.2, TP1.1]
   VSYS: [D2.1, A1.VSYS]
-  +3V3: [A1.3V3 (OUT), TP2.1]            # the Pico's own 3.3 V output
+  +3V3: [A1.3V3 (OUT), TP2.1, J10.2, J11.2, R18.1, R19.1, R22.1, R23.1]            # the Pico's own 3.3 V output
   GND:
     - J1.2
     - R1.2
@@ -129,6 +144,10 @@ nets:
     - R17.2
     - Q2.S
     - Q3.S
+    - J10.1
+    - J11.1
+    - D5.3
+    - D6.3
     - R2.2
     - R3.2
     - R4.2
@@ -171,6 +190,16 @@ nets:
   LIGHT1-: [Q2.D, J8.2]
   LIGHT2-: [Q3.D, J9.2]
 
+  # Probes: I2C0 to J10, I2C1 to J11
+  PROBE1_SDA: [A1.GP4, R20.1]
+  PROBE1_SCL: [A1.GP5, R21.1]
+  PROBE2_SDA: [A1.GP6, R24.1]
+  PROBE2_SCL: [A1.GP7, R25.1]
+  SDA_J10: [R20.2, R18.2, D5.1, J10.3]
+  SCL_J10: [R21.2, R19.2, D5.2, J10.4]
+  SDA_J11: [R24.2, R22.2, D6.1, J11.3]
+  SCL_J11: [R25.2, R23.2, D6.2, J11.4]
+
   # Button and indicator LED
   BTN: [A1.GP15, J6.1, SW1.1, SW1.2]
   LED_RED: [A1.GP16, R10.1]
@@ -180,10 +209,6 @@ nets:
 
 unconnected:
   - J1.3
-  - A1.GP4
-  - A1.GP5
-  - A1.GP6
-  - A1.GP7
   - A1.GP8
   - A1.GP9
   - A1.GP10
