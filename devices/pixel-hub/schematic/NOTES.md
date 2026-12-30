@@ -16,8 +16,9 @@ This is rev A's history, with rev A's part numbers. The next section says what r
 
 ## What rev B changes (2026-12-30)
 - **The supply side is VSUP,** after Q1: whatever the supply gives, 5 to 12 V. D4 (SMBJ12A), C3 and C5 (47 uF 35 V each) are on it. C3 and C5 are small on purpose: a live 12 V supply plugged into rev A's 1000 uF would push more current through Q1 than its 65 A pulse rating.
+- **Three boards, fitted for where they go.** Two for a 12 V supply have PS1 and C5, with JP1 on 1-4. One for a 5 V supply leaves out PS1 and C5, with JP1 on 3-6, or two short wire links there in place of the header. Every other part is the same.
 - **C4 is new,** from Q1's gate to its source. Without it, the simulation shows Q1 switching on for a moment when a 12 V supply is plugged in the wrong way round.
-- **The board's 5 V comes from JP1.** On 1-4 it is PS1, a three-pin converter module that isn't chosen yet. On 3-6 it is the supply itself, for a 5 V supply only. JP1 takes one double-wide shunt, so its two rows always move together. D1 and C1 (now 470 uF 10 V) are on the 5 V side.
+- **The board's 5 V comes from JP1.** On 1-4 it is PS1, a Traco TSR 3-2450N, which needs a supply of 6.5 V or more. On 3-6 it is the supply itself, for a 5 V supply only. JP1 takes one double-wide shunt, so its two rows always move together. D1 and C1 (now 470 uF 10 V) are on the 5 V side.
 - **Three pixel ports,** J2 to J4. U1's fourth channel drives the light instead, so one buffer chip does both.
 - **One PWM light output,** J5, from GP18. U1 drives Q2's gate at 5 V through R9, and Q2 switches the light's negative side. R12 keeps the light off when the 5 V side has no power. J5 is a 2 by 2 header: pins 1 and 2 are the supply (+), 3 and 4 the switched negative. No other port has that shape, so a pixel plug doesn't fit it by mistake. Use all four pins, with 22 AWG wire or thicker. On paper that is 6 A, from the header series' 3 A rating.
 - **Dim the light at about 500 Hz, and not above 1 kHz.** The switched current also flows through C3 and C5. In a rough simulation (12 V, half brightness), 3 A at 500 Hz put 160 to 240 mA through the pair, depending on the supply's cable, against a rating of about 370 mA. 5 A put 270 to 410 mA through it, so a light that size needs another look. At 1 kHz the figures are about 1.4 times these.
@@ -35,7 +36,7 @@ This is rev A's history, with rev A's part numbers. The next section says what r
 | C2 | `Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder`, for a KEMET C1206C104K5RACTU, 0.1 µF, 50 V, X7R, 3.2 by 1.6 mm (2026-12-29). KEMET's datasheet covers wave and reflow soldering only. With an iron, heat the pad and don't press on the part, which is general practice and not from the datasheet | nothing |
 | D4 | as D1, for an SMBJ12A | nothing |
 | C1, C3, C5 | KiCad's `CP_Elec_6.3x7.7` and `CP_Elec_5x5.8`, for Panasonic EEEFTA471XAP (6.3 mm wide, at most 8.0 mm tall) and EEEFT1V470AR (5 mm wide, at most 6.1 mm tall). The pads match Panasonic's land pattern within 0.3 mm. With an iron: 350 °C, at most 3 s, and don't touch the can | nothing |
-| PS1 | `Converter_DCDC:TSR_1-2450` symbol, for the pin order input, ground, output. Footprint `pixel-hub:Pololu_S13V20F5`, drawn from Pololu's dimension drawing, as a stand-in | which converter it is, then its pin order, size and height |
+| PS1 | `Converter_DCDC:TSR_1-2450` symbol, for the pin order input, ground, output. Footprint `Converter_DCDC_TRACO_TSR2-24xxN_TSR2-24xxxN_THT`, KiCad's for the 2 A version. The TSR 3-2450N has the same 14 by 7.6 mm body and the same pins, by its datasheet's drawing | nothing |
 | Q2 | `Transistor_FET:IRF7403` symbol (1-3 S, 4 G, 5-8 D, as in the FDS6690A part record), value and fields changed | nothing |
 | D5, D6 | `Power_Protection:SP0502BAHT` symbol and its SOT-23 footprint, for a Littelfuse part whose datasheet hasn't been read | the part and its pins against the datasheet |
 | J5 | `Conn_02x02_Odd_Even` symbol and KiCad's 2 by 2 pin header, for a Sullins PBC02DAAN | the sign's current and plug |
@@ -59,7 +60,7 @@ All three pixel ports, the light output and both probe ports are fitted. No part
 - Put C2 close to U1's supply pins, and R6 to R8 close to U1's outputs. Put R9 and R12 close to Q2.
 - The supply side and ground carry up to 5 A in all, shared by the light and the pixels. The 5 V side carries up to about 2.6 A to one port with a 1 m strip.
 - One mounting hole near each corner, clear of copper.
-- C1, C3 and C5 are short enough to go under the Pico, which stands about 11 mm up on its sockets. Panasonic says not to run traces directly under them. Put C5 close to PS1's input, and C3 close to J5 and Q2. Keep the copper to C3 and C5 even, since they share the ripple.
+- C1, C3 and C5 are short enough to go under the Pico, which stands about 11 mm up on its sockets. Panasonic says not to run traces directly under them. Put C5 close to PS1's input. PS1 is 10.2 mm tall, so it stands in the open. Traco says to avoid traces under it. Put C3 close to J5 and Q2. Keep the copper to C3 and C5 even, since they share the ripple.
 
 ## Board layout of rev A (2026-12-29)
 This describes the board file here, which doesn't have rev B's parts yet.

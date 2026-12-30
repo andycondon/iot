@@ -34,7 +34,7 @@ CONNECTIONS = {
 SUPPLY_MAX = 5.25   # V, the top of the MEAN WELL supply's range
 SUPPLY_12_MAX = 12.6  # V, the top of a 12 V supply's range, taken as 5%
 RAIL_MAX = 5.5      # V, the pixels' and the Pico's limit
-SUPPLY_SIDE_MAX = 20  # V, below C3 and C5's 35 V and the 22 V of the Pololu converter. A long cable makes a brief peak.
+SUPPLY_SIDE_MAX = 20  # V, below C3 and C5's 35 V and the converter's 36 V. A long cable makes a brief peak.
 POWER_VECTORS = ["time", "v(sup)", "v(rail)", "i(Vin)", "i(Vsurge)", "i(Vtvs)", "i(Vpico)", "v(vin)"]
 
 

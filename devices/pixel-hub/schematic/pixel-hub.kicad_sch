@@ -6181,7 +6181,7 @@
 		)
 		(uuid "2c8c58af-d812-529e-94e1-efb5991d97eb")
 	)
-	(text "JP1 takes one double-wide shunt. On 1-4 (12V, the normal place) the converter\nmakes the 5 V. On 3-6 (5V) the supply is the 5 V: only with a 5 V supply. 12 V there\nwould destroy the Pico and pixels."
+	(text "JP1 takes one double-wide shunt. On 1-4 (12V, the normal place) the converter\nmakes the 5 V. On 3-6 (5V) the supply is the 5 V: only with a 5 V supply. 12 V there\nwould destroy the Pico and pixels. A board for a 5 V supply leaves out PS1 and C5."
 		(exclude_from_sim no)
 		(at 15.24 189.23 0)
 		(effects
@@ -13901,7 +13901,7 @@
 				)
 			)
 		)
-		(property "Value" "5V converter, not chosen"
+		(property "Value" "TSR 3-2450N"
 			(at 50.8 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13911,7 +13911,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pixel-hub:Pololu_S13V20F5"
+		(property "Footprint" "Converter_DCDC:Converter_DCDC_TRACO_TSR2-24xxN_TSR2-24xxxN_THT"
 			(at 50.8 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -13933,7 +13933,18 @@
 				)
 			)
 		)
-		(property "Description" "Three-pin 5 V converter module, not chosen yet; the footprint is the Pololu S13V20F5 outline as a stand-in"
+		(property "Description" "Traco Power 5 V 3 A step-down converter, 6.5 to 36 V in. Not fitted on a board for a 5 V supply"
+			(at 50.8 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TSR 3-2450N"
 			(at 50.8 139.7 0)
 			(hide yes)
 			(show_name no)
