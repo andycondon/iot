@@ -11,6 +11,8 @@
 #   - the Pico's analogue ground (AGND) is on GND
 #   - a push button on the board, SW1, in parallel with the connector J6
 #   - test points for 5 V, 3.3 V and ground
+#   - a supply of 5 to 12 V: a converter and a jumper make the board's 5 V, and
+#     two PWM outputs switch lights at the supply's voltage
 #
 # A pin is written by its name in the selected part's record (Q1, U1, A1, SW1), and
 # a name stands for every pin that has it. The pins
@@ -21,8 +23,15 @@ parts:
   J1: bom_zz4d01                         # barrel jack: 1 tip (+), 2 sleeve (ground), 3 switch
   Q1: bom_ww53eh                         # P-channel MOSFET: S source (1 to 3), G gate (4), D drain (5 to 8)
   R1: {line: bom_x8q7gc, value: 100k}    # Q1's gate to ground
-  D1: bom_axr1kz                         # over-voltage TVS: 1 cathode, 2 anode
-  C1: {line: bom_1y5kff, value: 1000 uF 16 V}  # bulk capacitor: 1 plus, 2 minus
+  C5: {line: bom_ne20ys, value: 0.1uF}   # Q1's gate to source: keeps it off when a supply is reversed
+  D4: bom_8rmp0c                         # input surge TVS, 12 V: 1 cathode, 2 anode
+  C3: {line: bom_wtsf9n, value: 56 uF 35 V}  # input capacitor: 1 plus, 2 minus
+
+  # The board's 5 V
+  PS1: bom_n1h6e4                        # converter module, not chosen: 1 in, 2 ground, 3 out
+  JP1: bom_d1mmp8                        # source: 1 and 2 converter, 3 and 4 the board's 5 V, 5 and 6 the supply
+  D1: bom_axr1kz                         # over-voltage TVS, 5 V: 1 cathode, 2 anode
+  C1: {line: bom_1y5kff, value: 470 uF 16 V}  # bulk capacitor: 1 plus, 2 minus
   D2: bom_gnn84k                         # Pico power diode: 1 cathode, 2 anode
 
   # Pico and level shifter
@@ -48,6 +57,20 @@ parts:
   J4: bom_fyettq
   J5: bom_fyettq
 
+  # PWM outputs: U2 drives the gates of Q2 and Q3 at 5 V
+  U2: bom_qctnj1
+  C4: {line: bom_an8bxq, value: 0.1uF}   # beside U2
+  R12: {line: bom_mwbpaa, value: 4.7k}   # hold the PWM signals low while the Pico boots
+  R13: {line: bom_mwbpaa, value: 4.7k}
+  R14: {line: bom_3yr8sd, value: 330}    # in series with each gate
+  R15: {line: bom_3yr8sd, value: 330}
+  R16: {line: bom_6ka7mb, value: 100k}   # hold each gate low when the 5 V side has no power
+  R17: {line: bom_6ka7mb, value: 100k}
+  Q2: bom_qeykw8                         # N-channel MOSFET: S source (1 to 3), G gate (4), D drain (5 to 8)
+  Q3: bom_qeykw8
+  J8: bom_7c9jhq                         # light 1: 1 supply (+), 2 switched negative
+  J9: bom_7c9jhq                         # light 2
+
   # Buttons and indicator LED. SW1 and J6 are in parallel: use either or both.
   SW1: bom_ccwazd                        # button on the board: 1 and 2 are joined, and so are 3 and 4
   J6: bom_43eag7                         # connector for an external button: 1 button, 2 ground
@@ -70,8 +93,10 @@ parts:
 nets:
   # Power
   VIN: [J1.1, Q1.D]
-  GATE: [Q1.G, R1.1]
-  +5V: [Q1.S, D1.1, C1.1, D2.2, U1.VCC, C2.1, J2.2, J3.2, J4.2, J5.2, TP1.1]
+  GATE: [Q1.G, R1.1, C5.2]
+  VSUP: [Q1.S, C5.1, D4.1, C3.1, PS1.1, JP1.5, JP1.6, J8.1, J9.1]  # the supply, 5 to 12 V
+  CONV_5V: [PS1.3, JP1.1, JP1.2]
+  +5V: [JP1.3, JP1.4, D1.1, C1.1, D2.2, U1.VCC, C2.1, U2.VCC, C4.1, J2.2, J3.2, J4.2, J5.2, TP1.1]
   VSYS: [D2.1, A1.VSYS]
   +3V3: [A1.3V3 (OUT), TP2.1]            # the Pico's own 3.3 V output
   GND:
@@ -79,6 +104,9 @@ nets:
     - R1.2
     - D1.2
     - C1.2
+    - D4.2
+    - C3.2
+    - PS1.2
     - A1.GND                             # every ground pin of the Pico
     - A1.GND / AGND
     - U1.GND
@@ -87,6 +115,20 @@ nets:
     - U1.3OE
     - U1.4OE
     - C2.2
+    - U2.GND
+    - U2.1OE                             # always on
+    - U2.2OE
+    - U2.3OE                             # the two unused buffers, inputs tied low
+    - U2.4OE
+    - U2.3A
+    - U2.4A
+    - C4.2
+    - R12.2
+    - R13.2
+    - R16.2
+    - R17.2
+    - Q2.S
+    - Q3.S
     - R2.2
     - R3.2
     - R4.2
@@ -119,6 +161,16 @@ nets:
   PORT3_DATA: [R8.2, J4.1]
   PORT4_DATA: [R9.2, J5.1]
 
+  # PWM outputs
+  PWM1: [A1.GP18, U2.1A, R12.1]
+  PWM2: [A1.GP19, U2.2A, R13.1]
+  PWM1_Y: [U2.1Y, R14.1]
+  PWM2_Y: [U2.2Y, R15.1]
+  GATE1: [R14.2, R16.1, Q2.G]
+  GATE2: [R15.2, R17.1, Q3.G]
+  LIGHT1-: [Q2.D, J8.2]
+  LIGHT2-: [Q3.D, J9.2]
+
   # Button and indicator LED
   BTN: [A1.GP15, J6.1, SW1.1, SW1.2]
   LED_RED: [A1.GP16, R10.1]
@@ -139,8 +191,8 @@ unconnected:
   - A1.GP12
   - A1.GP13
   - A1.GP14
-  - A1.GP18
-  - A1.GP19
+  - U2.3Y
+  - U2.4Y
   - A1.GP20
   - A1.GP21
   - A1.GP22

@@ -20,13 +20,17 @@ MOSFETS = {
 # SMC Diode Solutions SMBJ5.0A. Breakdown is 6.4 to 7.0 V. The model was fitted to Littelfuse's part of the same
 # number, whose datasheet gives the same breakdown, clamping and surge figures.
 TVS_DIODES = {"SMBJ5.0A": {"model": "D is=1e-12 n=1.05 rs=0.03 bv={breakdown} ibv=10m cjo=5n",
-                           "breakdown": {"low": 6.4, "typical": 6.7, "high": 7.0}}}
+                           "breakdown": {"low": 6.4, "typical": 6.7, "high": 7.0}},
+              # 12 V part of the same series: breakdown is 13.3 to 14.7 V. The forward side is taken as the same.
+              "SMBJ12A": {"model": "D is=1e-12 n=1.05 rs=0.03 bv={breakdown} ibv=1m cjo=3n",
+                          "breakdown": {"low": 13.3, "typical": 14.0, "high": 14.7}}}
 
 SCHOTTKY_DIODES = {"1N5819": {"model": "D is=2e-6 n=1.05 rs=0.1 cjo=200p", "max_surge_amps": 25}}
 
 # Series resistance of the bulk capacitor: the datasheet's maximum impedance at 100 kHz, and a guess at a
 # good one. high_scale is its +20% tolerance. The pair gives the largest surge.
-BULK_CAPACITORS = {"ESY108M016AH4": {"esr": "26m", "low_esr": "15m", "high_scale": 1.2}}
+BULK_CAPACITORS = {"ESY477M016AH9": {"esr": "53m", "low_esr": "30m", "high_scale": 1.2},
+                   "ESY566M035AE3": {"esr": "130m", "low_esr": "75m", "high_scale": 1.2}}
 
 # Output resistance of the data buffer. An estimate, not a datasheet figure.
 BUFFERS = {"SN74LV4T125PWR": {"output_ohms": (15, 40)}}

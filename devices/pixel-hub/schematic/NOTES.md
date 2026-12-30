@@ -1,6 +1,8 @@
-# Pixel hub schematic, rev A draft
+# Pixel hub schematic, rev B draft
 
-Open `pixel-hub.kicad_pro` in KiCad 10. `render/pixel-hub.png` shows the sheet as drawn, for reading it without KiCad. It is made from KiCad's SVG export, which isn't kept.
+Rev B takes a supply of 5 to 12 V, makes its own 5 V, and adds two PWM outputs. Rev A, for a 5 V supply only, is on the branch `iot-pixel-hub-board-placement` with its board layout. **The board file here is still rev A's,** and has to be laid out again for this schematic.
+
+Open `pixel-hub.kicad_pro` in KiCad 10. `render/pixel-hub.png` shows the sheet as drawn, for reading it without KiCad. It is made from KiCad's PDF export, which isn't kept.
 
 The `.kicad_sch` file is the source. It was first written by a throwaway script (not kept) that computed pin positions from the library symbols, then saved once by `kicad-cli sch upgrade --force` so it is in KiCad's own format. Edit it in KiCad or as text.
 
@@ -9,6 +11,12 @@ The `.kicad_sch` file is the source. It was first written by a throwaway script 
 - U1 is the SN74LV4T125, drawn with KiCad's multi-unit `74xx:74AHCT125` symbol as a stand-in (KiCad has no LV4T125; the pinout is the same, per `part_xrg4cj`): units A to D are the gates, unit E is power, with C2 beside it. Value, footprint (`TSSOP-14_4.4x5mm_P0.65mm`) and MPN (`SN74LV4T125PWR`) are the LV4T125's.
 - Single A3 sheet. Wires inside a region, global labels between regions. Local labels name the other nets.
 - No project symbol library and no `sym-lib-table`: every symbol is from KiCad's own libraries. Three footprints are the board's own, in `pixel-hub.pretty/`: `Switchcraft_RAPC722X`, `Omron_B3F-40xx` and `Vishay_VLMKG3400_PLCC-4`. They are found through `fp-lib-table`.
+
+## What rev B changes (2026-12-30)
+- **The supply side is VSUP,** after Q1: whatever the supply gives, 5 to 12 V. D4 (SMBJ12A) and C3 (56 uF 35 V) are on it. C3 is small on purpose: a live 12 V supply plugged into rev A's 1000 uF would push more current through Q1 than its 65 A pulse rating.
+- **C5 is new,** from Q1's gate to its source. Without it, the simulation shows Q1 switching on for a moment when a 12 V supply is plugged in the wrong way round.
+- **The board's 5 V comes from JP1.** On 1-4 it is PS1, a three-pin converter module that isn't chosen yet. On 3-6 it is the supply itself, for a 5 V supply only. JP1 takes one double-wide shunt, so its two rows always move together. D1 and C1 (now 470 uF 16 V) are on the 5 V side.
+- **Two PWM outputs,** J8 and J9, from GP18 and GP19 (one PWM slice, so they share a frequency). U2, a second SN74LV4T125, drives the gates of Q2 and Q3 at 5 V. R16 and R17 keep the lights off when the 5 V side has no power.
 
 ## Stand-in symbols and footprints
 | Ref | Used | Check before layout |
@@ -19,6 +27,10 @@ The `.kicad_sch` file is the source. It was first written by a throwaway script 
 | J1 | `pixel-hub:Switchcraft_RAPC722X`, drawn for this board from the slots in the maker's recommended layout. KiCad's `BarrelJack_Horizontal` doesn't fit: 6.0 mm between the end terminals, against 6.25 mm. The maker's drawing doesn't label the terminals, so they were measured on a real jack with the board's supply plugged in (2026-12-28): +5.144 V from pad 1's terminal (rear, the centre pin) to pad 2's (front, the sleeve). Pad 3 is taken as the switch contact, which wasn't measured and isn't connected | nothing |
 | SW1 | `Switch:SW_MEC_5G` symbol, which has the B3F-4050's terminals: 1 and 2 joined, 3 and 4 joined, and one contact between the pairs. Footprint `pixel-hub:Omron_B3F-40xx`, a copy of KiCad's `SW_SPST_Omron_B3F-40xx` with the pads numbered as Omron numbers them. KiCad's calls the second pair 2, which is one of Omron's first pair | nothing |
 | C2 | `Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder`, for a KEMET C1206C104K5RACTU, 0.1 µF, 50 V, X7R, 3.2 by 1.6 mm (2026-12-29). KEMET's datasheet covers wave and reflow soldering only. With an iron, heat the pad and don't press on the part, which is general practice and not from the datasheet | nothing |
+| D4 | as D1, for an SMBJ12A | nothing |
+| PS1 | `Converter_DCDC:TSR_1-2450` symbol, for the pin order input, ground, output. Footprint `pixel-hub:Pololu_S13V20F5`, drawn from Pololu's dimension drawing, as a stand-in | which converter it is, then its pin order, size and height |
+| Q2, Q3 | `Transistor_FET:IRF7403` symbol (1-3 S, 4 G, 5-8 D, as in the FDS6690A part record), value and fields changed | nothing |
+| J8, J9 | Phoenix Contact 1935161, whose datasheet hasn't been read | the footprint against the datasheet, or the sign's own plug instead |
 | D3 | `Device:LED_Dual_KAKA` symbol, for a Vishay VLMKG3400, red and green, 3.5 by 2.8 mm: 1 red cathode (the notched corner), 2 red anode, 3 green cathode, 4 green anode. Footprint `pixel-hub:Vishay_VLMKG3400_PLCC-4`, a copy of KiCad's `LED_Kingbright_AAA3528ESGCT`, which numbers the pads the same way, with the larger pads Vishay gives for wave soldering, to leave room for an iron. Vishay's general guidance for an iron is 25 W or less, under 350 °C, 3 s a joint | nothing |
 | J7 | `PinHeader_1x03`, left empty ("do not populate"). It takes a 3-pin header to a light in a case, or a 3 mm red/green LED with a shared cathode, in place of D3 | nothing |
 | J2 to J6, R | generic | that the headers bought for J2 to J5 are rated 3 A: some generic ones are rated 1 A |
@@ -40,7 +52,9 @@ All four pixel ports are drawn and fitted. J7 is the only part marked "do not po
 - 5 V and ground carry up to 4 A in all, and up to about 2.6 A to one port with a 1 m strip.
 - One mounting hole near each corner, clear of copper.
 
-## Board layout (2026-12-29, a draft for review)
+## Board layout of rev A (2026-12-29)
+This describes the board file here, which doesn't have rev B's parts yet.
+
 `pixel-hub.kicad_pcb` has every part placed on a 52 by 52 mm, two-layer board, and every connection routed. Andy approved the placement; the traces haven't been reviewed. `render/board-top.png` and `render/board-angle.png` show it. The jack (J1), button (SW1) and light (D3) have no 3D model, so they show as bare pads.
 - **Back:** the Pico lies along the board, its USB connector over the left edge and its antenna at the right edge. Behind it are D2, the test points and J7.
 - **Under the Pico:** U1, C2, R2 to R11, all low. `pixel-hub.kicad_dru` allows those parts, and no others, to overlap the Pico's outline.
