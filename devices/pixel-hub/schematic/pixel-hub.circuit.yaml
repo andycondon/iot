@@ -126,8 +126,8 @@ nets:
     - Q2.S
     - J7.1
     - J8.1
-    - D5.3
-    - D6.3
+    - D5.GND
+    - D6.GND
     - R2.2
     - R3.2
     - R4.2
@@ -166,10 +166,10 @@ nets:
   PROBE1_SCL: [A1.GP5, R16.1]
   PROBE2_SDA: [A1.GP6, R19.1]
   PROBE2_SCL: [A1.GP7, R20.1]
-  SDA_J7: [R15.2, R13.2, D5.1, J7.3]
-  SCL_J7: [R16.2, R14.2, D5.2, J7.4]
-  SDA_J8: [R19.2, R17.2, D6.1, J8.3]
-  SCL_J8: [R20.2, R18.2, D6.2, J8.4]
+  SDA_J7: [R15.2, R13.2, D5.CH1, J7.3]
+  SCL_J7: [R16.2, R14.2, D5.CH2, J7.4]
+  SDA_J8: [R19.2, R17.2, D6.CH1, J8.3]
+  SCL_J8: [R20.2, R18.2, D6.CH2, J8.4]
 
   # Button and indicator LED
   BTN: [A1.GP15, J6.1, SW1.1, SW1.2]
