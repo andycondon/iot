@@ -5917,7 +5917,7 @@
 		)
 		(uuid "f1a1385f-d328-5324-a0a0-d4c5fc28f4cf")
 	)
-	(text "Header pins: 1 -, 2 +. Up to about 4 A, at the\nvoltage of the supply. R5 and R12 keep the light off at boot\nand when the 5 V side has no power."
+	(text "Header pins: 1 -, 2 +. Up to about 4 A, at the\nvoltage of the supply. R5 and R12 keep it off at boot\nand when the 5 V side has no power."
 		(exclude_from_sim no)
 		(at 332.74 180.34 0)
 		(effects
@@ -5998,7 +5998,7 @@
 		)
 		(uuid "3facbc6c-8294-5623-8cbd-fca3cc4f35f9")
 	)
-	(text "Temperature and humidity probes"
+	(text "I2C ports"
 		(exclude_from_sim no)
 		(at 15.24 21.59 0)
 		(effects
@@ -6021,7 +6021,7 @@
 		)
 		(uuid "8df6a73e-2cfa-5fca-a360-671e668957fc")
 	)
-	(text "Light output"
+	(text "PWM output"
 		(exclude_from_sim no)
 		(at 332.74 133.35 0)
 		(effects
@@ -6078,7 +6078,7 @@
 		)
 		(uuid "cf00706c-006f-58ae-b7fc-e1df285742fb")
 	)
-	(text "Digital probes on 3.3 V, each on its own I2C bus."
+	(text "For digital probes on 3.3 V, each on its own bus."
 		(exclude_from_sim no)
 		(at 82.55 19.05 0)
 		(effects
@@ -7864,7 +7864,7 @@
 		)
 		(uuid "1781010f-6d50-501d-b5da-b8c1cd33f4b4")
 	)
-	(label "GATE_LIGHT"
+	(label "GATE_PWM"
 		(at 359.41 154.94 0)
 		(effects
 			(font
@@ -8064,7 +8064,7 @@
 		)
 		(uuid "f0096c94-0708-5ca7-9c7c-82a94c62ed6e")
 	)
-	(label "LIGHT-"
+	(label "PWM_OUT-"
 		(at 358.14 148.59 0)
 		(effects
 			(font
@@ -8206,7 +8206,7 @@
 			)
 		)
 	)
-	(global_label "PROBE1_SCL"
+	(global_label "I2C0_SCL"
 		(shape bidirectional)
 		(at 30.48 41.91 180)
 		(effects
@@ -8272,7 +8272,7 @@
 			)
 		)
 	)
-	(global_label "PROBE2_SDA"
+	(global_label "I2C1_SDA"
 		(shape bidirectional)
 		(at 30.48 52.07 180)
 		(effects
@@ -8294,7 +8294,7 @@
 			)
 		)
 	)
-	(global_label "PROBE1_SCL"
+	(global_label "I2C0_SCL"
 		(shape bidirectional)
 		(at 160.02 111.76 180)
 		(effects
@@ -8316,7 +8316,7 @@
 			)
 		)
 	)
-	(global_label "PROBE2_SCL"
+	(global_label "I2C1_SCL"
 		(shape bidirectional)
 		(at 160.02 116.84 180)
 		(effects
@@ -8360,7 +8360,7 @@
 			)
 		)
 	)
-	(global_label "PROBE1_SDA"
+	(global_label "I2C0_SDA"
 		(shape bidirectional)
 		(at 30.48 31.75 180)
 		(effects
@@ -8536,7 +8536,7 @@
 			)
 		)
 	)
-	(global_label "PROBE2_SCL"
+	(global_label "I2C1_SCL"
 		(shape bidirectional)
 		(at 30.48 62.23 180)
 		(effects
@@ -8624,7 +8624,7 @@
 			)
 		)
 	)
-	(global_label "PROBE1_SDA"
+	(global_label "I2C0_SDA"
 		(shape bidirectional)
 		(at 160.02 109.22 180)
 		(effects
@@ -8756,7 +8756,7 @@
 			)
 		)
 	)
-	(global_label "PROBE2_SDA"
+	(global_label "I2C1_SDA"
 		(shape bidirectional)
 		(at 160.02 114.3 180)
 		(effects
@@ -11159,7 +11159,7 @@
 				)
 			)
 		)
-		(property "Description" "Littelfuse two-line surge protector for the probe cable"
+		(property "Description" "Littelfuse two-line surge protector for the I2C cable"
 			(at 99.06 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -13332,7 +13332,7 @@
 				)
 			)
 		)
-		(property "Value" "Light"
+		(property "Value" "PWM"
 			(at 391.16 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13364,7 +13364,7 @@
 				)
 			)
 		)
-		(property "Description" "Light, dimmed by PWM: 1 switched negative (-), 2 supply (+). JST VH, 10 A"
+		(property "Description" "PWM port, for a light or sign at the supply voltage: 1 switched negative (-), 2 supply (+). JST VH, 10 A"
 			(at 391.16 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -14031,7 +14031,7 @@
 				)
 			)
 		)
-		(property "Description" "onsemi N-channel MOSFET, SO-8, switches the light on its negative side"
+		(property "Description" "onsemi N-channel MOSFET, SO-8, switches the PWM port on its negative side"
 			(at 378.46 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -14366,7 +14366,7 @@
 				)
 			)
 		)
-		(property "Description" "Littelfuse two-line surge protector for the probe cable"
+		(property "Description" "Littelfuse two-line surge protector for the I2C cable"
 			(at 99.06 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -16345,7 +16345,7 @@
 				)
 			)
 		)
-		(property "Value" "Probe 1"
+		(property "Value" "I2C0"
 			(at 124.46 29.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16377,7 +16377,7 @@
 				)
 			)
 		)
-		(property "Description" "Digital temperature and humidity probe: 1 ground, 2 3.3 V, 3 SDA (data), 4 SCL (clock)"
+		(property "Description" "I2C port, for a digital temperature and humidity probe: 1 ground, 2 3.3 V, 3 SDA (data), 4 SCL (clock)"
 			(at 124.46 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -16834,7 +16834,7 @@
 				)
 			)
 		)
-		(property "Value" "Probe 2"
+		(property "Value" "I2C1"
 			(at 124.46 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16866,7 +16866,7 @@
 				)
 			)
 		)
-		(property "Description" "Digital temperature and humidity probe: 1 ground, 2 3.3 V, 3 SDA (data), 4 SCL (clock)"
+		(property "Description" "I2C port, for a digital temperature and humidity probe: 1 ground, 2 3.3 V, 3 SDA (data), 4 SCL (clock)"
 			(at 124.46 54.61 0)
 			(hide yes)
 			(show_name no)

@@ -14,7 +14,7 @@
 #   - a supply of 5 to 12 V: a converter and a jumper make the board's 5 V, and
 #     a PWM output switches a light at the supply's voltage, in place of the
 #     fourth pixel port
-#   - two ports for digital temperature and humidity probes, each on its own I2C bus
+#   - two I2C ports, for digital temperature and humidity probes, each on its own bus
 #
 # A pin is written by its name in the selected part's record (Q1, U1, A1, SW1), and
 # a name stands for every pin that has it. The pins
@@ -59,12 +59,12 @@ parts:
   J3: bom_fyettq
   J4: bom_fyettq
 
-  # Light output, dimmed by PWM: U1's fourth channel drives Q2's gate at 5 V
+  # PWM output: U1's fourth channel drives Q2's gate at 5 V
   R12: {line: bom_6ka7mb, value: 100k}   # holds Q2's gate low when the 5 V side has no power
   Q2: bom_qeykw8                         # N-channel MOSFET: S source (1 to 3), G gate (4), D drain (5 to 8)
-  J5: bom_7c9jhq                         # the light: 1 switched negative, 2 supply (+)
+  J5: bom_7c9jhq                         # the PWM port: 1 switched negative, 2 supply (+)
 
-  # Ports for temperature and humidity probes: 1 ground, 2 3.3 V, 3 SDA (data), 4 SCL (clock)
+  # I2C ports, for temperature and humidity probes: 1 ground, 2 3.3 V, 3 SDA (data), 4 SCL (clock)
   J7: bom_wezpjk
   J8: bom_wezpjk
   R13: {line: bom_4rq6ve, value: 4.7k}   # pull the lines up to 3.3 V: R13 and R14 for J7, R17 and R18 for J8
@@ -155,17 +155,17 @@ nets:
   PORT2_DATA: [R7.2, J3.1]
   PORT3_DATA: [R8.2, J4.1]
 
-  # Light output
+  # PWM output
   PWM: [A1.GP18, U1.4A, R5.1]
   PWM_Y: [U1.4Y, R9.1]
-  GATE_LIGHT: [R9.2, R12.1, Q2.G]
-  LIGHT-: [Q2.D, J5.CKT1]
+  GATE_PWM: [R9.2, R12.1, Q2.G]
+  PWM_OUT-: [Q2.D, J5.CKT1]
 
-  # Probes: I2C0 to J7, I2C1 to J8
-  PROBE1_SDA: [A1.GP4, R15.1]
-  PROBE1_SCL: [A1.GP5, R16.1]
-  PROBE2_SDA: [A1.GP6, R19.1]
-  PROBE2_SCL: [A1.GP7, R20.1]
+  # I2C ports: I2C0 to J7, I2C1 to J8
+  I2C0_SDA: [A1.GP4, R15.1]
+  I2C0_SCL: [A1.GP5, R16.1]
+  I2C1_SDA: [A1.GP6, R19.1]
+  I2C1_SCL: [A1.GP7, R20.1]
   SDA_J7: [R15.2, R13.2, D5.CH1, J7.3]
   SCL_J7: [R16.2, R14.2, D5.CH2, J7.4]
   SDA_J8: [R19.2, R17.2, D6.CH1, J8.3]

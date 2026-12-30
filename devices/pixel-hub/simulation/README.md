@@ -33,6 +33,6 @@ Two things are outside what the board is designed to survive, so they are printe
 
 ## What it can't show
 
-The PWM light output, the probe ports, the converter, or anything about the layout, soldering, heat over time or Wi-Fi, or whether the supply trips for a moment when it's plugged in live. It supports testing the first board, and doesn't replace it.
+The PWM output, the I2C ports, the converter, or anything about the layout, soldering, heat over time or Wi-Fi, or whether the supply trips for a moment when it's plugged in live. It supports testing the first board, and doesn't replace it.
 
 `ngspice.py` and `drawing.py` know nothing about this board, so another board can use them.

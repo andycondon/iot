@@ -1,6 +1,6 @@
 # Pixel hub schematic, rev B draft
 
-Rev B takes a supply of 5 to 12 V, makes its own 5 V, and swaps the fourth pixel port for a PWM light output, and adds two probe ports. Rev A, for a 5 V supply only, is on the branch `iot-pixel-hub-board-placement` with its board layout. The board file here is rev B's, placed and routed.
+Rev B takes a supply of 5 to 12 V, makes its own 5 V, and swaps the fourth pixel port for a PWM port, and adds two I2C ports. Rev A, for a 5 V supply only, is on the branch `iot-pixel-hub-board-placement` with its board layout. The board file here is rev B's, placed and routed.
 
 Open `pixel-hub.kicad_pro` in KiCad 10. `render/pixel-hub.png` shows the sheet as drawn, for reading it without KiCad. It is made from KiCad's PDF export, which isn't kept.
 
@@ -19,10 +19,10 @@ This is rev A's history, with rev A's part numbers. The next section says what r
 - **Three boards, fitted for where they go.** Two for a 12 V supply have PS1 and C5, with JP1 on 1-4. One for a 5 V supply leaves out PS1 and C5, with JP1 on 3-6, or two short wire links there in place of the header. Every other part is the same.
 - **C4 is new,** from Q1's gate to its source. Without it, the simulation shows Q1 switching on for a moment when a 12 V supply is plugged in the wrong way round.
 - **The board's 5 V comes from JP1.** On 1-4 it is PS1, a Traco TSR 3-2450N, which needs a supply of 6.5 V or more. On 3-6 it is the supply itself, for a 5 V supply only. JP1 takes one double-wide shunt, so its two rows always move together. D1 and C1 (now 470 uF 10 V) are on the 5 V side.
-- **Three pixel ports,** J2 to J4. U1's fourth channel drives the light instead, so one buffer chip does both.
-- **One PWM light output,** J5, from GP18. U1 drives Q2's gate at 5 V through R9, and Q2 switches the light's negative side. R12 keeps the light off when the 5 V side has no power. J5 is a JST B2P-VH: pin 1 is the switched negative and pin 2 the supply (+). Its plug latches one way round, and a pixel plug doesn't fit it (4 mm between its posts, against 2.54 mm). It replaced a 2 by 2 header, which a pixel plug could be pushed onto. It is rated 10 A with 16 AWG wire.
-- **Dim the light at about 500 Hz, and not above 1 kHz.** The switched current also flows through C3 and C5. In a rough simulation (12 V, half brightness), 3 A at 500 Hz put 160 to 240 mA through the pair, depending on the supply's cable, against a rating of about 370 mA. 5 A put 270 to 410 mA through it, so a light that size needs another look. At 1 kHz the figures are about 1.4 times these.
-- **Two ports for digital temperature and humidity probes,** J7 and J8: ground, 3.3 V, SDA, SCL. Each has its own I2C bus (GP4 and GP5, and GP6 and GP7), so two probes with the same address don't clash. Probes run on 3.3 V only: their own pull-up resistors go to their supply, and 5 V there would reach the Pico's pins. R13, R14, R17 and R18 pull the lines up when a probe has none of its own.
+- **Three pixel ports,** J2 to J4. U1's fourth channel drives the PWM port instead, so one buffer chip does both.
+- **One PWM port,** J5, from GP18, for a light or sign at the supply's voltage. U1 drives Q2's gate at 5 V through R9, and Q2 switches the port's negative side. R12 keeps it off when the 5 V side has no power. J5 is a JST B2P-VH: pin 1 is the switched negative and pin 2 the supply (+). Its plug latches one way round, and a pixel plug doesn't fit it (4 mm between its posts, against 2.54 mm). It replaced a 2 by 2 header, which a pixel plug could be pushed onto. It is rated 10 A with 16 AWG wire.
+- **Run the PWM at about 500 Hz, and not above 1 kHz.** The switched current also flows through C3 and C5. In a rough simulation (12 V, half brightness), 3 A at 500 Hz put 160 to 240 mA through the pair, depending on the supply's cable, against a rating of about 370 mA. 5 A put 270 to 410 mA through it, so a light that size needs another look. At 1 kHz the figures are about 1.4 times these.
+- **Two I2C ports for digital temperature and humidity probes,** J7 (I2C0) and J8 (I2C1): ground, 3.3 V, SDA, SCL. Each has its own bus (GP4 and GP5, and GP6 and GP7), named after the Pico's controller, so two probes with the same address don't clash. Probes run on 3.3 V only: their own pull-up resistors go to their supply, and 5 V there would reach the Pico's pins. R13, R14, R17 and R18 pull the lines up when a probe has none of its own.
 - **The connector for a light in a case is gone** (rev A's J7). J6, for a button in a case, stays.
 
 ## Stand-in symbols and footprints
@@ -45,7 +45,7 @@ This is rev A's history, with rev A's part numbers. The next section says what r
 | J2 to J6, R | generic | that the headers bought for J2 to J4 are rated 3 A: some generic ones are rated 1 A |
 
 ## Ports
-All three pixel ports, the light output and both probe ports are fitted. No part is marked "do not populate".
+All three pixel ports, the PWM port and both I2C ports are fitted. No part is marked "do not populate".
 
 ## Checks
 - `kicad-cli sch erc --severity-all`: 0 errors, 0 warnings. KiCad's default ignored checks apply (single global label, four-way junction, SPICE model, footprint filters).
@@ -58,16 +58,16 @@ All three pixel ports, the light output and both probe ports are fitted. No part
 - Put the Pico's USB end at the board's edge, so a cable plugs in, and leave its BOOTSEL button uncovered.
 - Put J1's mating face on the board's edge. The footprint marks the line.
 - Put C2 close to U1's supply pins, and R6 to R8 close to U1's outputs. R9 and R12 can be anywhere along Q2's gate trace.
-- The supply side and ground carry up to 5 A in all, shared by the light and the pixels. The 5 V side carries up to about 2.6 A to one port with a 1 m strip.
+- The supply side and ground carry up to 5 A in all, shared by the PWM port and the pixels. The 5 V side carries up to about 2.6 A to one port with a 1 m strip.
 - One mounting hole near each corner, clear of copper.
 - C1, C3 and C5 are short enough to go under the Pico, which stands about 11 mm up on its sockets. Panasonic says not to run traces directly under them. Put C5 close to PS1's input. PS1 is 10.2 mm tall, so it stands in the open. Traco says to avoid traces under it. Put C3 close to J5 and Q2. Keep the copper to C3 and C5 even, since they share the ripple.
 
 ## Board layout of rev B (2026-12-30)
 `pixel-hub.kicad_pcb` has every part placed on a 52 by 65 mm, two-layer board. Every connection is routed. Andy approved the placement. An independent review measured the traces, and its faults are fixed (2026-12-30). J5 changed after that review, which moved C3, Q2, R9 and R12. `render/board-top.png`, `render/board-angle.png` and `render/board-without-pico.png` show it. J1, SW1, D3 and PS1 have no 3D model in the pictures, so they show as bare pads. Rev A's board, with its traces, is on the branch `iot-pixel-hub-board-placement`.
-- **Back edge:** the probe ports J7 and J8, the outside button's J6, and boxes to tick for a 5 V or a 12 V board. Behind them are the probes' resistors and surge protectors.
+- **Back edge:** the I2C ports J7 and J8, the outside button's J6, and boxes to tick for a 5 V or a 12 V board. Behind them are the I2C ports' resistors and surge protectors.
 - **Under the Pico:** U1, C2, D2 and 15 resistors, all low. `pixel-hub.kicad_dru` lets those, and no others, overlap the Pico's outline.
 - **Power** runs from J1 on the left edge through Q1 to VSUP in the middle, then to PS1, JP1 and, along the row below SW1, to J5. The 5 V side leaves JP1 to the right and runs along the front edge to the pixel ports, D1 and C1.
-- **Front edge:** pixel ports 1 to 3, then the light port with C3 and Q2 behind it. J5's latch faces the edge, where its body reaches about 0.1 mm past the board.
+- **Front edge:** pixel ports 1 to 3, then the PWM port with C3 and Q2 behind it. J5's latch faces the edge, where its body reaches about 0.1 mm past the board.
 - **Right:** SW1, with D3 in front of it.
 - **Power copper:** wide areas on the top. The narrowest part of the supply side is 2.7 mm (5 A), and of the 5 V side 1.7 mm (3 A). By the usual IPC-2221 estimate, that is about 10 °C of heating at those currents on 1 oz copper.
 - **Ground:** the bottom is one ground area, crossed only by signal traces, the longest about 30 mm, and the top is filled with ground too. Extra vias join the two at the power parts. There is no copper under the Pico's antenna.
