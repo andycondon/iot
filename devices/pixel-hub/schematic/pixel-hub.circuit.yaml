@@ -12,7 +12,8 @@
 #   - a push button on the board, SW1, in parallel with the connector J6
 #   - test points for 5 V, 3.3 V and ground
 #   - a supply of 5 to 12 V: a converter and a jumper make the board's 5 V, and
-#     two PWM outputs switch lights at the supply's voltage
+#     a PWM output switches a light at the supply's voltage, in place of the
+#     fourth pixel port
 #   - two ports for digital temperature and humidity probes, each on its own I2C bus
 #
 # A pin is written by its name in the selected part's record (Q1, U1, A1, SW1), and
@@ -24,7 +25,7 @@ parts:
   J1: bom_zz4d01                         # barrel jack: 1 tip (+), 2 sleeve (ground), 3 switch
   Q1: bom_ww53eh                         # P-channel MOSFET: S source (1 to 3), G gate (4), D drain (5 to 8)
   R1: {line: bom_x8q7gc, value: 100k}    # Q1's gate to ground
-  C5: {line: bom_ne20ys, value: 0.1uF}   # Q1's gate to source: keeps it off when a supply is reversed
+  C4: {line: bom_ne20ys, value: 0.1uF}   # Q1's gate to source: keeps it off when a supply is reversed
   D4: bom_8rmp0c                         # input surge TVS, 12 V: 1 cathode, 2 anode
   C3: {line: bom_wtsf9n, value: 56 uF 35 V}  # input capacitor: 1 plus, 2 minus
 
@@ -50,39 +51,29 @@ parts:
   R6: {line: bom_6myybb, value: 330}
   R7: {line: bom_6myybb, value: 330}
   R8: {line: bom_6myybb, value: 330}
-  R9: {line: bom_6myybb, value: 330}
+  R9: {line: bom_3yr8sd, value: 330}     # to Q2's gate
 
-  # Pixel ports 1 to 4: 1 data, 2 +5V, 3 ground
+  # Pixel ports 1 to 3: 1 data, 2 +5V, 3 ground
   J2: bom_fyettq
   J3: bom_fyettq
   J4: bom_fyettq
-  J5: bom_fyettq
 
-  # PWM outputs: U2 drives the gates of Q2 and Q3 at 5 V
-  U2: bom_qctnj1
-  C4: {line: bom_an8bxq, value: 0.1uF}   # beside U2
-  R12: {line: bom_mwbpaa, value: 4.7k}   # hold the PWM signals low while the Pico boots
-  R13: {line: bom_mwbpaa, value: 4.7k}
-  R14: {line: bom_3yr8sd, value: 330}    # in series with each gate
-  R15: {line: bom_3yr8sd, value: 330}
-  R16: {line: bom_6ka7mb, value: 100k}   # hold each gate low when the 5 V side has no power
-  R17: {line: bom_6ka7mb, value: 100k}
+  # Light output, dimmed by PWM: U1's fourth channel drives Q2's gate at 5 V
+  R12: {line: bom_6ka7mb, value: 100k}   # holds Q2's gate low when the 5 V side has no power
   Q2: bom_qeykw8                         # N-channel MOSFET: S source (1 to 3), G gate (4), D drain (5 to 8)
-  Q3: bom_qeykw8
-  J8: bom_7c9jhq                         # light 1: 1 supply (+), 2 switched negative
-  J9: bom_7c9jhq                         # light 2
+  J5: bom_7c9jhq                         # the light: 1 and 2 supply (+), 3 and 4 switched negative
 
   # Ports for temperature and humidity probes: 1 ground, 2 3.3 V, 3 SDA (data), 4 SCL (clock)
-  J10: bom_wezpjk
-  J11: bom_wezpjk
-  R18: {line: bom_4rq6ve, value: 4.7k}   # pull the lines up to 3.3 V: R18 and R19 for J10, R22 and R23 for J11
-  R19: {line: bom_4rq6ve, value: 4.7k}
-  R22: {line: bom_4rq6ve, value: 4.7k}
-  R23: {line: bom_4rq6ve, value: 4.7k}
-  R20: {line: bom_6fh7gm, value: 330}    # between the Pico and the cable
-  R21: {line: bom_6fh7gm, value: 330}
-  R24: {line: bom_6fh7gm, value: 330}
-  R25: {line: bom_6fh7gm, value: 330}
+  J7: bom_wezpjk
+  J8: bom_wezpjk
+  R13: {line: bom_4rq6ve, value: 4.7k}   # pull the lines up to 3.3 V: R13 and R14 for J7, R17 and R18 for J8
+  R14: {line: bom_4rq6ve, value: 4.7k}
+  R17: {line: bom_4rq6ve, value: 4.7k}
+  R18: {line: bom_4rq6ve, value: 4.7k}
+  R15: {line: bom_6fh7gm, value: 330}    # between the Pico and the cable
+  R16: {line: bom_6fh7gm, value: 330}
+  R19: {line: bom_6fh7gm, value: 330}
+  R20: {line: bom_6fh7gm, value: 330}
   D5: bom_c8v4tg                         # surge protector: 1 and 2 the lines, 3 ground
   D6: bom_c8v4tg
 
@@ -90,7 +81,6 @@ parts:
   SW1: bom_ccwazd                        # button on the board: 1 and 2 are joined, and so are 3 and 4
   J6: bom_43eag7                         # connector for an external button: 1 button, 2 ground
   D3: bom_jk3nwe                         # red/green LED: 1 red cathode, 2 red anode, 3 green cathode, 4 green anode
-  J7: bom_twty5f                         # bare holes, not fitted, for a light in a case: 1 red, 2 ground, 3 green
   R10: {line: bom_nrfcxj, value: 470}    # series resistor for the red half
   R11: {line: bom_nrfcxj, value: 470}    # series resistor for the green half
 
@@ -108,12 +98,12 @@ parts:
 nets:
   # Power
   VIN: [J1.1, Q1.D]
-  GATE: [Q1.G, R1.1, C5.2]
-  VSUP: [Q1.S, C5.1, D4.1, C3.1, PS1.1, JP1.5, JP1.6, J8.1, J9.1]  # the supply, 5 to 12 V
+  GATE: [Q1.G, R1.1, C4.2]
+  VSUP: [Q1.S, C4.1, D4.1, C3.1, PS1.1, JP1.5, JP1.6, J5.1, J5.2]  # the supply, 5 to 12 V
   CONV_5V: [PS1.3, JP1.1, JP1.2]
-  +5V: [JP1.3, JP1.4, D1.1, C1.1, D2.2, U1.VCC, C2.1, U2.VCC, C4.1, J2.2, J3.2, J4.2, J5.2, TP1.1]
+  +5V: [JP1.3, JP1.4, D1.1, C1.1, D2.2, U1.VCC, C2.1, J2.2, J3.2, J4.2, TP1.1]
   VSYS: [D2.1, A1.VSYS]
-  +3V3: [A1.3V3 (OUT), TP2.1, J10.2, J11.2, R18.1, R19.1, R22.1, R23.1]            # the Pico's own 3.3 V output
+  +3V3: [A1.3V3 (OUT), TP2.1, J7.2, J8.2, R13.1, R14.1, R17.1, R18.1]            # the Pico's own 3.3 V output
   GND:
     - J1.2
     - R1.2
@@ -130,22 +120,10 @@ nets:
     - U1.3OE
     - U1.4OE
     - C2.2
-    - U2.GND
-    - U2.1OE                             # always on
-    - U2.2OE
-    - U2.3OE                             # the two unused buffers, inputs tied low
-    - U2.4OE
-    - U2.3A
-    - U2.4A
-    - C4.2
     - R12.2
-    - R13.2
-    - R16.2
-    - R17.2
     - Q2.S
-    - Q3.S
-    - J10.1
-    - J11.1
+    - J7.1
+    - J8.1
     - D5.3
     - D6.3
     - R2.2
@@ -155,57 +133,48 @@ nets:
     - J2.3
     - J3.3
     - J4.3
-    - J5.3
     - J6.2
     - SW1.3
     - SW1.4
     - TP3.1
     - D3.1
     - D3.3
-    - J7.2
 
   # Pixel data, from the Pico to U1
   PORT1_IN: [A1.GP0, U1.1A, R2.1]
   PORT2_IN: [A1.GP1, U1.2A, R3.1]
   PORT3_IN: [A1.GP2, U1.3A, R4.1]
-  PORT4_IN: [A1.GP3, U1.4A, R5.1]
 
   # Pixel data, from U1 to the ports
   PORT1_Y: [U1.1Y, R6.1]
   PORT2_Y: [U1.2Y, R7.1]
   PORT3_Y: [U1.3Y, R8.1]
-  PORT4_Y: [U1.4Y, R9.1]
   PORT1_DATA: [R6.2, J2.1]
   PORT2_DATA: [R7.2, J3.1]
   PORT3_DATA: [R8.2, J4.1]
-  PORT4_DATA: [R9.2, J5.1]
 
-  # PWM outputs
-  PWM1: [A1.GP18, U2.1A, R12.1]
-  PWM2: [A1.GP19, U2.2A, R13.1]
-  PWM1_Y: [U2.1Y, R14.1]
-  PWM2_Y: [U2.2Y, R15.1]
-  GATE1: [R14.2, R16.1, Q2.G]
-  GATE2: [R15.2, R17.1, Q3.G]
-  LIGHT1-: [Q2.D, J8.2]
-  LIGHT2-: [Q3.D, J9.2]
+  # Light output
+  PWM: [A1.GP18, U1.4A, R5.1]
+  PWM_Y: [U1.4Y, R9.1]
+  GATE_LIGHT: [R9.2, R12.1, Q2.G]
+  LIGHT-: [Q2.D, J5.3, J5.4]
 
-  # Probes: I2C0 to J10, I2C1 to J11
-  PROBE1_SDA: [A1.GP4, R20.1]
-  PROBE1_SCL: [A1.GP5, R21.1]
-  PROBE2_SDA: [A1.GP6, R24.1]
-  PROBE2_SCL: [A1.GP7, R25.1]
-  SDA_J10: [R20.2, R18.2, D5.1, J10.3]
-  SCL_J10: [R21.2, R19.2, D5.2, J10.4]
-  SDA_J11: [R24.2, R22.2, D6.1, J11.3]
-  SCL_J11: [R25.2, R23.2, D6.2, J11.4]
+  # Probes: I2C0 to J7, I2C1 to J8
+  PROBE1_SDA: [A1.GP4, R15.1]
+  PROBE1_SCL: [A1.GP5, R16.1]
+  PROBE2_SDA: [A1.GP6, R19.1]
+  PROBE2_SCL: [A1.GP7, R20.1]
+  SDA_J7: [R15.2, R13.2, D5.1, J7.3]
+  SCL_J7: [R16.2, R14.2, D5.2, J7.4]
+  SDA_J8: [R19.2, R17.2, D6.1, J8.3]
+  SCL_J8: [R20.2, R18.2, D6.2, J8.4]
 
   # Button and indicator LED
   BTN: [A1.GP15, J6.1, SW1.1, SW1.2]
   LED_RED: [A1.GP16, R10.1]
   LED_GREEN: [A1.GP17, R11.1]
-  LED_RED_A: [R10.2, D3.2, J7.1]
-  LED_GREEN_A: [R11.2, D3.4, J7.3]
+  LED_RED_A: [R10.2, D3.2]
+  LED_GREEN_A: [R11.2, D3.4]
 
 unconnected:
   - J1.3
@@ -216,8 +185,8 @@ unconnected:
   - A1.GP12
   - A1.GP13
   - A1.GP14
-  - U2.3Y
-  - U2.4Y
+  - A1.GP3
+  - A1.GP19
   - A1.GP20
   - A1.GP21
   - A1.GP22

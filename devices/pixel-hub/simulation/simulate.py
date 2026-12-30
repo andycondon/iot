@@ -18,16 +18,15 @@ SCHEMATIC = Path(__file__).parent.parent / "schematic" / "pixel-hub.kicad_sch"
 # What the hand-written circuits below assume is joined. KiCad's pin numbers.
 CONNECTIONS = {
     "supply input": ["J1.1", "Q1.5", "Q1.6", "Q1.7", "Q1.8"],
-    "gate": ["Q1.4", "R1.1", "C5.2"],
-    "supply side": ["Q1.1", "Q1.2", "Q1.3", "C5.1", "D4.1", "C3.1", "PS1.1", "JP1.5", "JP1.6"],
+    "gate": ["Q1.4", "R1.1", "C4.2"],
+    "supply side": ["Q1.1", "Q1.2", "Q1.3", "C4.1", "D4.1", "C3.1", "PS1.1", "JP1.5", "JP1.6"],
     "converter output": ["PS1.3", "JP1.1", "JP1.2"],
-    "5 V rail": ["JP1.3", "JP1.4", "D1.1", "C1.1", "C2.1", "D2.2", "U1.14", "J2.2", "J3.2", "J4.2", "J5.2"],
+    "5 V rail": ["JP1.3", "JP1.4", "D1.1", "C1.1", "C2.1", "D2.2", "U1.14", "J2.2", "J3.2", "J4.2"],
     "Pico supply": ["D2.1", "A1.39"],
-    "ground": ["J1.2", "R1.2", "D1.2", "D4.2", "C1.2", "C3.2", "PS1.2", "C2.2", "U1.7", "J2.3", "J3.3", "J4.3", "J5.3", "D3.1", "D3.3"],
+    "ground": ["J1.2", "R1.2", "D1.2", "D4.2", "C1.2", "C3.2", "PS1.2", "C2.2", "U1.7", "J2.3", "J3.3", "J4.3", "D3.1", "D3.3"],
     "port 1 buffer": ["U1.3", "R6.1"], "port 1 data": ["R6.2", "J2.1"],
     "port 2 buffer": ["U1.6", "R7.1"], "port 2 data": ["R7.2", "J3.1"],
     "port 3 buffer": ["U1.8", "R8.1"], "port 3 data": ["R8.2", "J4.1"],
-    "port 4 buffer": ["U1.11", "R9.1"], "port 4 data": ["R9.2", "J5.1"],
     "red pin": ["A1.21", "R10.1"], "red LED": ["R10.2", "D3.2"],
     "green pin": ["A1.22", "R11.1"], "green LED": ["R11.2", "D3.4"],
 }
@@ -89,7 +88,7 @@ def power_circuit(board, volts, *, jumper, threshold="typical", breakdown="typic
         ".model PLUG SW(Ron=0.1m Roff=1e8 Vt=0.5 Vh=0.1)",
         f"Rjack tip j {jack}", "Vin j vin 0",
         "M1 vin gate source QP", "Vsource source sup 0", f"R1 gate 0 {board.value('R1')}",
-        f"C5 gate sup {board.value('C5')} IC={-charged_to}",
+        f"C4 gate sup {board.value('C4')} IC={-charged_to}",
         "D4 0 surge DSURGE", "Vsurge sup surge 0", *bulk("3", "C3", "sup", charged_to),
         f"Rjumper sup rail {'10m' if jumper == '5V' else '1e9'}",
         "D1 0 tvs DTVS", "Vtvs rail tvs 0", *bulk("1", "C1", "rail", rail),
@@ -186,7 +185,7 @@ def width_above(result, volts, *, unbroken):
 
 def simulate_data(board, report):
     report.section("Pixel data, at the first pixel's input")
-    ports = {port: board.value(ref) for port, ref in enumerate(("R6", "R7", "R8", "R9"), 1)}
+    ports = {port: board.value(ref) for port, ref in enumerate(("R6", "R7", "R8"), 1)}
     outputs = board.model("U1", models.BUFFERS)["output_ohms"]
     pulses = {"0": (300, 150, 450), "1": (600, 450, 750)}  # ns sent, and what an SK6812 accepts
     corners = list(product(outputs, (5, 40), (80, 130), (5.0, 4.43)))
