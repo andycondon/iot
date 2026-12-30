@@ -20,7 +20,7 @@ This is rev A's history, with rev A's part numbers. The next section says what r
 - **C4 is new,** from Q1's gate to its source. Without it, the simulation shows Q1 switching on for a moment when a 12 V supply is plugged in the wrong way round.
 - **The board's 5 V comes from JP1.** On 1-4 it is PS1, a Traco TSR 3-2450N, which needs a supply of 6.5 V or more. On 3-6 it is the supply itself, for a 5 V supply only. JP1 takes one double-wide shunt, so its two rows always move together. D1 and C1 (now 470 uF 10 V) are on the 5 V side.
 - **Three pixel ports,** J2 to J4. U1's fourth channel drives the light instead, so one buffer chip does both.
-- **One PWM light output,** J5, from GP18. U1 drives Q2's gate at 5 V through R9, and Q2 switches the light's negative side. R12 keeps the light off when the 5 V side has no power. J5 is a 2 by 2 header: pins 1 and 2 are the supply (+), 3 and 4 the switched negative. No other port has that shape, so a pixel plug doesn't fit it by mistake. Use all four pins, with 22 AWG wire or thicker. On paper that is 6 A, from the header series' 3 A rating.
+- **One PWM light output,** J5, from GP18. U1 drives Q2's gate at 5 V through R9, and Q2 switches the light's negative side. R12 keeps the light off when the 5 V side has no power. J5 is a 2 by 2 header: pins 1 and 2 are the supply (+), 3 and 4 the switched negative. No other port has that shape, but it isn't keyed: a 3-pin pixel plug can still be pushed onto one of its rows, which on a 12 V board would put 12 V on the pixels. A 2 by 2 plug also fits turned round, which swaps + and -. Use all four pins, with 22 AWG wire or thicker. On paper that is 6 A, from the header series' 3 A rating.
 - **Dim the light at about 500 Hz, and not above 1 kHz.** The switched current also flows through C3 and C5. In a rough simulation (12 V, half brightness), 3 A at 500 Hz put 160 to 240 mA through the pair, depending on the supply's cable, against a rating of about 370 mA. 5 A put 270 to 410 mA through it, so a light that size needs another look. At 1 kHz the figures are about 1.4 times these.
 - **Two ports for digital temperature and humidity probes,** J7 and J8: ground, 3.3 V, SDA, SCL. Each has its own I2C bus (GP4 and GP5, and GP6 and GP7), so two probes with the same address don't clash. Probes run on 3.3 V only: their own pull-up resistors go to their supply, and 5 V there would reach the Pico's pins. R13, R14, R17 and R18 pull the lines up when a probe has none of its own.
 - **The connector for a light in a case is gone** (rev A's J7). J6, for a button in a case, stays.
@@ -38,7 +38,7 @@ This is rev A's history, with rev A's part numbers. The next section says what r
 | C1, C3, C5 | KiCad's `CP_Elec_6.3x7.7` and `CP_Elec_5x5.8`, for Panasonic EEEFTA471XAP (6.3 mm wide, at most 8.0 mm tall) and EEEFT1V470AR (5 mm wide, at most 6.1 mm tall). The pads match Panasonic's land pattern within 0.3 mm. With an iron: 350 °C, at most 3 s, and don't touch the can | nothing |
 | PS1 | `Converter_DCDC:TSR_1-2450` symbol, for the pin order input, ground, output. Footprint `Converter_DCDC_TRACO_TSR2-24xxN_TSR2-24xxxN_THT`, KiCad's for the 2 A version. The TSR 3-2450N has the same 14 by 7.6 mm body and the same pins, by its datasheet's drawing | nothing |
 | Q2 | `Transistor_FET:IRF7403` symbol (1-3 S, 4 G, 5-8 D, as in the FDS6690A part record), value and fields changed | nothing |
-| D5, D6 | `Power_Protection:SP0502BAHT` symbol and its SOT-23 footprint, for a Littelfuse part whose datasheet hasn't been read | the part and its pins against the datasheet |
+| D5, D6 | `Power_Protection:SP0502BAHT` symbol and its SOT-23 footprint, for the current SP0502BAHTG. Its datasheet gives the same pins: 1 and 2 the lines, 3 ground | nothing |
 | J5 | `Conn_02x02_Odd_Even` symbol and KiCad's 2 by 2 pin header, for a Sullins PBC02DAAN | the sign's current and plug |
 | J7, J8 | KiCad's 1 by 4 pin header, for a Sullins PBC04SAAN | the wire order of the real probe |
 | D3 | `Device:LED_Dual_KAKA` symbol, for a Vishay VLMKG3400, red and green, 3.5 by 2.8 mm: 1 red cathode (the notched corner), 2 red anode, 3 green cathode, 4 green anode. Footprint `pixel-hub:Vishay_VLMKG3400_PLCC-4`, a copy of KiCad's `LED_Kingbright_AAA3528ESGCT`, which numbers the pads the same way, with the larger pads Vishay gives for wave soldering, to leave room for an iron. Vishay's general guidance for an iron is 25 W or less, under 350 °C, 3 s a joint | nothing |
@@ -63,20 +63,25 @@ All three pixel ports, the light output and both probe ports are fitted. No part
 - C1, C3 and C5 are short enough to go under the Pico, which stands about 11 mm up on its sockets. Panasonic says not to run traces directly under them. Put C5 close to PS1's input. PS1 is 10.2 mm tall, so it stands in the open. Traco says to avoid traces under it. Put C3 close to J5 and Q2. Keep the copper to C3 and C5 even, since they share the ripple.
 
 ## Board layout of rev B (2026-12-30)
-`pixel-hub.kicad_pcb` has every part placed on a 52 by 65 mm, two-layer board. Every connection is routed. Andy approved the placement; the traces haven't been reviewed. `render/board-top.png`, `render/board-angle.png` and `render/board-without-pico.png` show it. J1, SW1, D3 and PS1 have no 3D model in the pictures, so they show as bare pads. Rev A's board, with its traces, is on the branch `iot-pixel-hub-board-placement`.
+`pixel-hub.kicad_pcb` has every part placed on a 52 by 65 mm, two-layer board. Every connection is routed. Andy approved the placement. An independent review measured the traces, and its faults are fixed (2026-12-30). `render/board-top.png`, `render/board-angle.png` and `render/board-without-pico.png` show it. J1, SW1, D3 and PS1 have no 3D model in the pictures, so they show as bare pads. Rev A's board, with its traces, is on the branch `iot-pixel-hub-board-placement`.
 - **Back edge:** the probe ports J7 and J8, the outside button's J6, and boxes to tick for a 5 V or a 12 V board. Behind them are the probes' resistors and surge protectors.
 - **Under the Pico:** U1, C2, D2 and 13 resistors, all low. `pixel-hub.kicad_dru` lets those, and no others, overlap the Pico's outline.
 - **Power** runs from J1 on the left edge through Q1 to VSUP in the middle, then to PS1, JP1 and, along the row below SW1, to J5. The 5 V side leaves JP1 to the right and runs along the front edge to the pixel ports, D1 and C1.
 - **Front edge:** pixel ports 1 to 3, then the light port with C3 and Q2 behind it.
 - **Right:** SW1, with D3 in front of it.
 - **Power copper:** wide areas on the top. The narrowest part of the supply side is 2.7 mm (5 A), and of the 5 V side 1.7 mm (3 A). By the usual IPC-2221 estimate, that is about 10 °C of heating at those currents on 1 oz copper.
-- **Ground:** the bottom is ground, crossed only by short signal traces, and the top is filled with ground too. Extra vias join the two at the power parts. There is no copper under the Pico's antenna.
-- **PS1 and C1** have no other part's traces under them, as their makers advise. PS1's ground pin gets one spoke on the top and four on the bottom, and `pixel-hub.kicad_dru` allows that.
+- **Ground:** the bottom is one ground area, crossed only by signal traces, the longest about 30 mm, and the top is filled with ground too. Extra vias join the two at the power parts. There is no copper under the Pico's antenna.
+- **PS1, C1, C3 and C5** have no other part's traces under them, as their makers advise. PS1's ground pin gets one spoke on the top and four on the bottom, and `pixel-hub.kicad_dru` allows that.
+- **Keep-outs on the board** stop traces under PS1 and under the four screw heads, and all copper by the antenna. Non-ground copper is at least 3.6 mm from each screw's centre, so an M3 washer (7 mm) clears it.
+- **C1, C3 and C5** join their power areas through spokes, so an iron can heat the pads in the 3 s Panasonic allows. Q2 has drain copper on both sides to spread its heat.
+- **Soldering order:** everything under the Pico before the Pico's sockets, and PS1 last.
+- **After any reroute,** check that no ground via lands on a cut-off piece of ground. KiCad's check doesn't catch it.
 - **Sizes:** signal traces 0.25 mm, gaps at least 0.2 mm, vias 0.6 mm with a 0.3 mm drill, inside OSH Park's 2-layer limits, which are set in the project.
 - **How it was routed:** by a throwaway script (not kept), then checked in KiCad. Edit it in KiCad from here.
 - **KiCad's design rules check:** no errors, nothing unconnected, and it matches the schematic. The 19 warnings are printed outlines and labels.
 - **Why it isn't smaller:** the Pico sets the width. C1 and D1 under the Pico would save about 3.5 mm, and parts on the bottom about 10 mm (estimates), for two-sided soldering and a broken-up ground.
-- **Before ordering:** have the traces reviewed, then print the board 1:1 on paper and lay the real parts on it.
+- **Not checked:** OSH Park's rules for J1's plated slots, and which side J1's third terminal is on.
+- **Before ordering:** print the board 1:1 on paper and lay the real parts on it.
 
 ## Lessons for future boards
 Symbols and libraries
