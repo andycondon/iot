@@ -100,8 +100,8 @@ nets:
   # Power
   VIN: [J1.1, Q1.D]
   GATE: [Q1.G, R1.1, C4.2]
-  VSUP: [Q1.S, C4.1, D4.1, C3.1, C5.1, PS1.1, JP1.5, JP1.6, J5.1, J5.2]  # the supply, 5 to 12 V
-  CONV_5V: [PS1.3, JP1.1, JP1.2]
+  VSUP: [Q1.S, C4.1, D4.1, C3.1, C5.1, PS1.+Vin, JP1.5, JP1.6, J5.1, J5.2]  # the supply, 5 to 12 V
+  CONV_5V: [PS1.+Vout, JP1.1, JP1.2]
   +5V: [JP1.3, JP1.4, D1.1, C1.1, D2.2, U1.VCC, C2.1, J2.2, J3.2, J4.2, TP1.1]
   VSYS: [D2.1, A1.VSYS]
   +3V3: [A1.3V3 (OUT), TP2.1, J7.2, J8.2, R13.1, R14.1, R17.1, R18.1]            # the Pico's own 3.3 V output
@@ -113,7 +113,7 @@ nets:
     - D4.2
     - C3.2
     - C5.2
-    - PS1.2
+    - PS1.Ground
     - A1.GND                             # every ground pin of the Pico
     - A1.GND / AGND
     - U1.GND

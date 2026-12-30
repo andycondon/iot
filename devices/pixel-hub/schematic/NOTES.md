@@ -1,6 +1,6 @@
 # Pixel hub schematic, rev B draft
 
-Rev B takes a supply of 5 to 12 V, makes its own 5 V, and swaps the fourth pixel port for a PWM light output, and adds two probe ports. Rev A, for a 5 V supply only, is on the branch `iot-pixel-hub-board-placement` with its board layout. **The board file here is still rev A's,** and has to be laid out again for this schematic.
+Rev B takes a supply of 5 to 12 V, makes its own 5 V, and swaps the fourth pixel port for a PWM light output, and adds two probe ports. Rev A, for a 5 V supply only, is on the branch `iot-pixel-hub-board-placement` with its board layout. The board file here has rev B's parts placed, and no traces yet.
 
 Open `pixel-hub.kicad_pro` in KiCad 10. `render/pixel-hub.png` shows the sheet as drawn, for reading it without KiCad. It is made from KiCad's PDF export, which isn't kept.
 
@@ -62,21 +62,15 @@ All three pixel ports, the light output and both probe ports are fitted. No part
 - One mounting hole near each corner, clear of copper.
 - C1, C3 and C5 are short enough to go under the Pico, which stands about 11 mm up on its sockets. Panasonic says not to run traces directly under them. Put C5 close to PS1's input. PS1 is 10.2 mm tall, so it stands in the open. Traco says to avoid traces under it. Put C3 close to J5 and Q2. Keep the copper to C3 and C5 even, since they share the ripple.
 
-## Board layout of rev A (2026-12-29)
-This describes the board file here, which doesn't have rev B's parts yet.
-
-`pixel-hub.kicad_pcb` has every part placed on a 52 by 52 mm, two-layer board, and every connection routed. Andy approved the placement; the traces haven't been reviewed. `render/board-top.png` and `render/board-angle.png` show it. The jack (J1), button (SW1) and light (D3) have no 3D model, so they show as bare pads.
-- **Back:** the Pico lies along the board, its USB connector over the left edge and its antenna at the right edge. Behind it are D2, the test points and J7.
-- **Under the Pico:** U1, C2, R2 to R11, all low. `pixel-hub.kicad_dru` allows those parts, and no others, to overlap the Pico's outline.
-- **Front:** J1 on the left edge, then C1, SW1, D3 and J6. Q1, D1 and R1 are out here rather than under the Pico, so that the 4 A path from J1 to the ports doesn't have to pass between the Pico's pins.
-- **Front edge:** ports 1 to 4 from left to right. Each is marked with its number over the data pin, then 5V and G.
-- **Mounting:** an M3 hole in each corner. H2 is about 8 mm from the Pico's antenna area, so a nylon screw is safer there.
-- **Power:** wide copper on the top carries the 4 A from J1 through Q1 to C1 and along the ports. The strip along the ports is about 2 mm wide.
-- **Ground:** the bottom is one ground area, crossed only by short traces, and the top is filled with ground too. There is no copper under the Pico's antenna.
-- **Sizes:** traces are at least 0.25 mm, gaps at least 0.2 mm, and vias 0.6 mm with a 0.3 mm drill. OSH Park's published 2-layer limits (0.152 mm traces and gaps, 0.254 mm drills, 0.381 mm to the edge) are set in the project, so the design rules check uses them.
-- **How it was routed:** by a throwaway script (not kept), then checked in KiCad. Edit it in KiCad from here.
-- **KiCad's design rules check:** no errors, nothing unconnected, and it matches the schematic. The 12 warnings are printed outlines: the Pico's and J1's reach the board's edge, and the Pico's crosses R2's outline and one of R4's pads.
-- **Not checked:** heating at 4 A, Wi-Fi range, and whether the real parts fit. Print the board 1:1 on paper and lay the parts on it before ordering.
+## Board placement of rev B (2026-12-30)
+`pixel-hub.kicad_pcb` has every part placed on a 52 by 65 mm, two-layer board. There are no traces, and nobody has approved the placement yet. `render/board-top.png`, `render/board-angle.png` and `render/board-without-pico.png` show it. J1, SW1, D3 and PS1 have no 3D model in the pictures, so they show as bare pads. Rev A's board, with its traces, is on the branch `iot-pixel-hub-board-placement`.
+- **Back edge:** the probe ports J7 and J8, the outside button's J6, and boxes to tick for a 5 V or a 12 V board. Behind them are the probes' resistors and surge protectors.
+- **Under the Pico:** U1, C2, D2 and 13 resistors, all low. `pixel-hub.kicad_dru` lets those, and no others, overlap the Pico's outline.
+- **Power** runs from J1 on the left edge through Q1 to VSUP in the middle, then to PS1, JP1 and, along the row below SW1, to J5. The 5 V side leaves JP1 to the right and runs along the front edge to the pixel ports, D1 and C1.
+- **Front edge:** pixel ports 1 to 3, then the light port with C3 and Q2 behind it.
+- **Right:** SW1, with D3 in front of it.
+- **KiCad's design rules check:** no errors apart from the connections still to route, and it matches the schematic. The warnings are printed outlines and labels.
+- **Before ordering:** draw the traces, check them, then print the board 1:1 on paper and lay the real parts on it.
 
 ## Lessons for future boards
 Symbols and libraries
