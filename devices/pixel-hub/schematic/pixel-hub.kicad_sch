@@ -5917,7 +5917,7 @@
 		)
 		(uuid "f1a1385f-d328-5324-a0a0-d4c5fc28f4cf")
 	)
-	(text "Header pins: 1 -, 2 +. Up to about 4 A, at the\nvoltage of the supply. R5 and R12 keep it off at boot\nand when the 5 V side has no power."
+	(text "Header pins: 1 -, 2 +. Up to about 4 A, at the\nvoltage of the supply. R5 and R12 keep it off at boot\nand when the 5 V side has no power.\nD7 carries a pump's current when Q2 switches off."
 		(exclude_from_sim no)
 		(at 332.74 180.34 0)
 		(effects
@@ -8074,6 +8074,16 @@
 		)
 		(uuid "f5cf52ec-69e0-5e44-8b25-81b84e75f2a1")
 	)
+	(label "PWM_OUT-"
+		(at 396.24 166.37 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fda420e3-9843-59da-998e-ef438b55a0e2")
+	)
 	(global_label "BTN"
 		(shape input)
 		(at 160.02 137.16 180)
@@ -8416,6 +8426,28 @@
 		(uuid "5fcdf739-413f-5025-92bb-3b4956972fae")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 309.88 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "VSUP"
+		(shape output)
+		(at 396.24 158.75 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6390cf95-9b97-5f99-ac51-7a9d0bd37440")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 121.92 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13364,7 +13396,7 @@
 				)
 			)
 		)
-		(property "Description" "PWM port, for a light or sign at the supply voltage: 1 switched negative (-), 2 supply (+). JST VH, 10 A"
+		(property "Description" "PWM port, for a light, sign or small pump at the supply voltage: 1 switched negative (-), 2 supply (+). JST VH, 10 A"
 			(at 391.16 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -13896,6 +13928,98 @@
 			(project "pixel-hub"
 				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
 					(reference "D2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 396.24 162.56 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "96eb81bd-7ff0-555c-a857-989fead2ca95")
+		(property "Reference" "D7"
+			(at 398.78 161.29 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "B340A"
+			(at 398.78 163.83 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA"
+			(at 396.24 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.diodes.com/part/view/B340A"
+			(at 396.24 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Schottky diode, 40 V, 3 A, SMA, across the PWM port: carries a motor's current when Q2 switches off"
+			(at 396.24 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B340A-13-F"
+			(at 396.24 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "23947cb5-5044-5c9f-9f70-84d2717cbc93")
+		)
+		(pin "2"
+			(uuid "6b1f5d43-4624-5fc8-ad36-23f1e053cdb4")
+		)
+		(instances
+			(project "pixel-hub"
+				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
+					(reference "D7")
 					(unit 1)
 				)
 			)

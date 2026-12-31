@@ -3,22 +3,8 @@
 # `sparky check pixel-hub.kicad_sch` compares the drawing with this file. When
 # they differ, this file is taken as right. A person approves every change to it.
 #
-# Written from the nets table of the first experiment (commit 816b84e,
-# devices/pixel-hub/schematic-spike/README.md), not from the drawing, and
-# brought up to date with the decisions made since:
-#   - no input fuse: F1 and the VFUSED net are gone, and J1.1 goes to Q1's drain
-#   - U1 is the SN74LV4T125 in place of the SN74AHCT125
-#   - the Pico's analogue ground (AGND) is on GND
-#   - a push button on the board, SW1, in parallel with the connector J6
-#   - test points for 5 V, 3.3 V and ground
-#   - a supply of 5 to 12 V: a converter and a jumper make the board's 5 V, and
-#     a PWM output switches a light at the supply's voltage, in place of the
-#     fourth pixel port
-#   - two I2C ports, for digital temperature and humidity probes, each on its own bus
-#
-# A pin is written by its name in the selected part's record (Q1, U1, A1, SW1), and
-# a name stands for every pin that has it. The pins
-# of the other parts are written by number.
+# A pin is written by its name in the selected part's record, and a name
+# stands for every pin that has it. Pins without a name are written by number.
 
 parts:
   # Power input
@@ -63,6 +49,7 @@ parts:
   R12: {line: bom_6ka7mb, value: 100k}   # holds Q2's gate low when the 5 V side has no power
   Q2: bom_qeykw8                         # N-channel MOSFET: S source (1 to 3), G gate (4), D drain (5 to 8)
   J5: bom_7c9jhq                         # the PWM port: 1 switched negative, 2 supply (+)
+  D7: bom_j9cpc8                         # across J5, carries a motor's current when Q2 switches off: 1 cathode, 2 anode
 
   # I2C ports, for temperature and humidity probes: 1 ground, 2 3.3 V, 3 SDA (data), 4 SCL (clock)
   J7: bom_wezpjk
@@ -100,7 +87,7 @@ nets:
   # Power
   VIN: [J1.1, Q1.D]
   GATE: [Q1.G, R1.1, C4.2]
-  VSUP: [Q1.S, C4.1, D4.1, C3.1, C5.1, PS1.+Vin, JP1.5, JP1.6, J5.CKT2]  # the supply, 5 to 12 V
+  VSUP: [Q1.S, C4.1, D4.1, C3.1, C5.1, PS1.+Vin, JP1.5, JP1.6, J5.CKT2, D7.1]  # the supply, 5 to 12 V
   CONV_5V: [PS1.+Vout, JP1.1, JP1.2]
   +5V: [JP1.3, JP1.4, D1.1, C1.1, D2.2, U1.VCC, C2.1, J2.2, J3.2, J4.2, TP1.1]
   VSYS: [D2.1, A1.VSYS]
@@ -159,7 +146,7 @@ nets:
   PWM: [A1.GP18, U1.4A, R5.1]
   PWM_Y: [U1.4Y, R9.1]
   GATE_PWM: [R9.2, R12.1, Q2.G]
-  PWM_OUT-: [Q2.D, J5.CKT1]
+  PWM_OUT-: [Q2.D, J5.CKT1, D7.2]
 
   # I2C ports: I2C0 to J7, I2C1 to J8
   I2C0_SDA: [A1.GP4, R15.1]
