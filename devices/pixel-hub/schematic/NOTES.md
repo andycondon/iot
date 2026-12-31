@@ -82,6 +82,7 @@ All three pixel ports, the PWM port and both I2C ports are fitted. No part is ma
 - **Sizes:** signal traces 0.25 mm, gaps at least 0.2 mm, vias 0.6 mm with a 0.3 mm drill, inside OSH Park's 2-layer limits, which are set in the project.
 - **How it was routed:** by a throwaway script (not kept), then checked in KiCad. Edit it in KiCad from here.
 - **KiCad's design rules check:** no errors, nothing unconnected, and it matches the schematic. The 20 warnings are printed outlines and labels.
+- **The bottom's artwork** (2026-12-31) is white silkscreen only: Frontier Robotics' robot, 42 mm tall or wide at most, with the board's name, revision and maker below it, and "co-designed with Claude" at the back edge. The robot is traced from [their icon](https://github.com/FrontierRobotics/frontier-robotics), with the tire bottoms drawn in where the icon's round window cuts them off. It stays 0.3 mm off the solder joints. If a through-hole part moves, trim the artwork again. `render/board-bottom.png` shows it.
 - **Why it isn't smaller:** the Pico sets the width. C1 and D1 under the Pico would save about 3.5 mm, and parts on the bottom about 10 mm (estimates), for two-sided soldering and a broken-up ground.
 - **Not checked:** OSH Park's rules for J1's plated slots.
 - **Before ordering:** print the board 1:1 on paper and lay the real parts on it.
