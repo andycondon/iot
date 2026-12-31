@@ -1,6 +1,6 @@
 # Pixel hub v1.0
 
-A Raspberry Pi Pico 2 W board that takes a 5 to 12 V supply and drives three ports of addressable lights (pixels), one PWM port for a light or sign, and two I2C ports for temperature and humidity probes.
+A Raspberry Pi Pico 2 W board that takes a 5 to 12 V supply and drives three ports of addressable lights (pixels), one PWM port for a light, sign or small pump, and two I2C ports for temperature and humidity probes.
 
 - `pixel-hub.kicad_sch` and `pixel-hub.kicad_pcb` are the source. Open `pixel-hub.kicad_pro` in KiCad 10.
 - `pixel-hub.circuit.yaml` is the intended circuit, which `sparky check` compares the schematic with.
@@ -12,6 +12,7 @@ A Raspberry Pi Pico 2 W board that takes a 5 to 12 V supply and drives three por
 
 - [ ] Print the board 1:1 on paper and lay the real parts on it.
 - [ ] Check the sign's voltage, current and plug against J5.
+- [ ] Check D7's ratings against its datasheet. They are from distributors' listings so far.
 - [ ] Check the probe's wire order against J7 and J8.
 - [ ] Measure the 12 V supply with no load: under 14 V, centre pin positive.
 - [ ] Check J1's three plated slots in OSH Park's preview. Its rules for them are unconfirmed.
@@ -28,13 +29,13 @@ Every other part is the same on both.
 
 - **JP1 takes one double-wide shunt,** so its two rows move together. On a 12 V board an ordinary shunt across pins 1 and 3 can stand in. **Never fit two:** one on each side would put the supply on the 5 V side.
 - **Never put more than 5 V in with JP1 on 3-6.** It would destroy the Pico and the pixels.
-- **Solder** everything under the Pico before the Pico's sockets, and PS1 after the other power parts.
+- **Solder** everything under the Pico before the Pico's sockets, D7 before J5, and PS1 after the other power parts.
 
 ## Using it
 
 - **The supply side and ground carry up to 5 A in all,** shared by the PWM port and the pixels.
 - **Pixel ports (J2 to J4)** are rated 3 A and have no fuse. On a 12 V board, PS1 can put about 7 A into a partial short without the supply cutting out. Where a board runs unattended, put an inline fuse in the pixel cable's 5 V wire, close to the board: about 2 A for a pixel stick, 4 A for a 1 m strip.
-- **The PWM port (J5)** gives the supply's voltage, and Q2 switches its negative side: pin 1 is the switched negative, pin 2 the supply (+). The connector is rated 10 A with 16 AWG wire. It is for lights only: a motor, relay or solenoid needs a diode across it, which the board doesn't have.
+- **The PWM port (J5)** gives the supply's voltage, and Q2 switches its negative side: pin 1 is the switched negative, pin 2 the supply (+). The connector is rated 10 A with 16 AWG wire. D7 sits across it, so it can also run a brushed motor, such as a small pump, a relay or a solenoid, up to 3 A. Switch anything with its own electronics, such as a brushless pump or a USB mister, fully on or off, with no PWM. The port gives the supply's voltage, so a 5 V device needs a board on a 5 V supply.
 - **Run the PWM at about 500 Hz, and not above 1 kHz.** The switched current also flows through C3 and C5, rated about 370 mA of ripple as a pair. In a rough simulation at 12 V, half brightness and 500 Hz, a 3 A light puts 160 to 240 mA through them and a 5 A light 270 to 410 mA, so a light that size needs another look. At 1 kHz the figures are about 1.4 times these.
 - **The I2C ports (J7 on I2C0, J8 on I2C1)** are ground, 3.3 V, SDA, SCL. Use probes on 3.3 V only: a probe's pull-up resistors go to its supply, and 5 V there would reach the Pico's pins. Each port has its own bus, so two probes with the same address don't clash. Run them at 100 kHz: with 1.5 m of cable the lines rise too slowly for 400 kHz.
 - **SW1 and J6** (a button in a case) are in parallel. Use either or both.
@@ -59,6 +60,7 @@ Every other part is the same on both.
 - **C4 keeps Q1 off** when a 12 V supply is plugged in the wrong way round. Without it, Q1 switches on for a moment.
 - **R2 to R5 hold the data lines low** while the Pico boots. R12 keeps Q2 off when the 5 V side has no power.
 - **U1's fourth channel drives Q2's gate at 5 V,** so one buffer chip does both jobs.
+- **D7 gives a motor's current a path when Q2 switches off.** Without it, the voltage across Q2 would rise until Q2 broke down.
 - **J5 is a keyed JST VH connector,** so that a pixel plug can't be pushed onto it.
 
 ## Symbols and footprints that aren't an exact match
@@ -71,6 +73,7 @@ These use a KiCad symbol or footprint made for another part, or one drawn for th
 | Q2 | `Transistor_FET:IRF7403` symbol | same SO-8 pins as the FDS6690A: 1-3 S, 4 G, 5-8 D |
 | U1 | `74xx:74AHCT125` symbol | same pins as the SN74LV4T125 |
 | D1, D4 | `Diode:SMAJ5.0A` symbol, `D_SMB` footprint | a one-way TVS with pin 1 the cathode, for the SMBJ5.0A and SMBJ13A |
+| D7 | `Device:D_Schottky` symbol, `Diode_SMD:D_SMA` footprint | pin 1 is the cathode, the striped end |
 | D3 | `Device:LED_Dual_KAKA` symbol, `pixel-hub:Vishay_VLMKG3400_PLCC-4` | 1 red cathode (the notched corner), 2 red anode, 3 green cathode, 4 green anode. The pads are the larger ones Vishay gives for wave soldering, to leave room for an iron |
 | D5, D6 | `Power_Protection:SP0502BAHT` symbol | same pins as the SP0502BAHTG: 1 and 2 the lines, 3 ground |
 | A1 | `RaspberryPi_Pico_W` symbol | same pins as the Pico 2 W. AGND (pin 33) is a power input in this sheet's copy, so it can join GND |
@@ -88,12 +91,13 @@ These use a KiCad symbol or footprint made for another part, or one drawn for th
 - **Right:** SW1, with D3 in front of it.
 - **Front edge:** pixel ports 1 to 3, then J5 with C3 and Q2 behind it. A mated J5 plug reaches about 2 mm past the edge.
 - **Under the Pico,** which stands about 11 mm up on its sockets: only the low parts that `pixel-hub.kicad_dru` lists.
-- **Ground:** the bottom is one ground area, crossed only by signal traces. The top has ground only where parts carry real current and around U1 and C2. The rest of the top is bare so that After Dark looks black.
+- **On the bottom:** D7, behind J5's pins, with its stripe toward pin 2. It is the only part there.
+- **Ground:** the bottom is one ground area, crossed only by signal traces and the copper that joins D7 to J5. The top has ground only where parts carry real current and around U1 and C2. The rest of the top is bare so that After Dark looks black.
 - **Artwork:** the bottom has the board's name and version, the maker, and Frontier Robotics' robot, traced from [their icon](https://github.com/FrontierRobotics/frontier-robotics), in white silkscreen.
 
 ### If you change the layout
 
-- Keep C2 close to U1's supply pins, R6 to R8 close to U1's outputs, C5 close to PS1's input, and C3 close to J5 and Q2. Keep the copper to C3 and C5 even, since they share the ripple.
+- Keep C2 close to U1's supply pins, R6 to R8 close to U1's outputs, C5 close to PS1's input, C3 close to J5 and Q2, and D7 close to J5. Keep the copper to C3 and C5 even, since they share the ripple.
 - Keep the supply side at least 2.7 mm wide (5 A) and the 5 V side at least 1.7 mm (3 A). By the usual IPC-2221 estimate, that is about 10 °C of heating on 1 oz copper.
 - Keep Q2's drain copper on both sides, to spread its heat.
 - Keep C1, C3 and C5 joined to their power areas through spokes, so an iron can heat the pads in the 3 s Panasonic allows.
