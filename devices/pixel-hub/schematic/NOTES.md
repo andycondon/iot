@@ -1,20 +1,20 @@
-# Pixel hub schematic, rev B draft
+# Pixel hub schematic, v1.0
 
-Rev B takes a supply of 5 to 12 V, makes its own 5 V, and swaps the fourth pixel port for a PWM port, and adds two I2C ports. Rev A, for a 5 V supply only, is on the branch `iot-pixel-hub-board-placement` with its board layout. The board file here is rev B's, placed and routed.
+Version 1.0 (called rev B until 2026-12-31) takes a supply of 5 to 12 V, makes its own 5 V, and swaps the fourth pixel port for a PWM port, and adds two I2C ports. Rev A, for a 5 V supply only, is on the branch `iot-pixel-hub-board-placement` with its board layout. The board file here is v1.0's, placed and routed.
 
 Open `pixel-hub.kicad_pro` in KiCad 10. `render/pixel-hub.png` shows the sheet as drawn, for reading it without KiCad. It is made from KiCad's PDF export, which isn't kept.
 
 The `.kicad_sch` file is the source. It was first written by a throwaway script (not kept) that computed pin positions from the library symbols, then saved once by `kicad-cli sch upgrade --force` so it is in KiCad's own format. Edit it in KiCad or as text.
 
 ## What it is
-This is rev A's history, with rev A's part numbers. The next section says what rev B changes.
+This is rev A's history, with rev A's part numbers. The next section says what v1.0 changes.
 
 - Circuit: the parts and nets tables in [the first experiment's README](https://github.com/andycondon/iot/blob/816b84e/devices/pixel-hub/schematic-spike/README.md), since deleted from the repo. Its values for R2 to R10 were placeholders, and are now chosen (2026-12-28). R2 to R5 are 4.7k, in place of 10k. R6 to R9 stay at 330. R10 and R11 are 470, one for each half of the red/green indicator, in place of a single 330. R1 to R11 are 1206 surface-mount, 1/4 W, on hand-soldering pads (2026-12-28). Added on 2026-12-28: a push button on the board (SW1), in parallel with J6; test points for 5 V, 3.3 V and ground (TP1 to TP3); and four M3 mounting holes (H1 to H4). C2 became through-hole (and 1206 surface-mount on 2026-12-29), and J1 got its own footprint. D3 became a red/green LED, and J7 was added for a light in a case. Changed since (2026-12-21): no input fuse, so F1 is gone and J1.1 goes straight to Q1's drain on VIN (the VFUSED net is gone); U1 is the SN74LV4T125 in TSSOP-14 in place of the SN74AHCT125. Both follow decisions in the ai-workspace graph: no input fuse (`dec_kfpgh3`, since replaced by `dec_5yd99v`) and the SN74LV4T125 buffer (`dec_j47036`, accepted).
 - U1 is the SN74LV4T125, drawn with KiCad's multi-unit `74xx:74AHCT125` symbol as a stand-in (KiCad has no LV4T125; the pinout is the same, per `part_xrg4cj`): units A to D are the gates, unit E is power, with C2 beside it. Value, footprint (`TSSOP-14_4.4x5mm_P0.65mm`) and MPN (`SN74LV4T125PWR`) are the LV4T125's.
 - Single A3 sheet. Wires inside a region, global labels between regions. Local labels name the other nets.
 - No project symbol library and no `sym-lib-table`: every symbol is from KiCad's own libraries. Three footprints are the board's own, in `pixel-hub.pretty/`: `Switchcraft_RAPC722X`, `Omron_B3F-40xx` and `Vishay_VLMKG3400_PLCC-4`. They are found through `fp-lib-table`.
 
-## What rev B changes (2026-12-30)
+## What v1.0 changes (2026-12-30)
 - **The supply side is VSUP,** after Q1: whatever the supply gives, 5 to 12 V. D4 (SMBJ13A), C3 and C5 (47 uF 35 V each) are on it. C3 and C5 are small on purpose: a live 12 V supply plugged into rev A's 1000 uF would push more current through Q1 than its 65 A pulse rating.
 - **Three boards, fitted for where they go.** Two for a 12 V supply have PS1 and C5, with JP1 on 1-4. One for a 5 V supply leaves out PS1 and C5, with JP1 on 3-6, or two short wire links there in place of the header. Every other part is the same.
 - **C4 is new,** from Q1's gate to its source. Without it, the simulation shows Q1 switching on for a moment when a 12 V supply is plugged in the wrong way round.
@@ -65,7 +65,7 @@ All three pixel ports, the PWM port and both I2C ports are fitted. No part is ma
 - One mounting hole near each corner, clear of copper.
 - C1, C3 and C5 are short enough to go under the Pico, which stands about 11 mm up on its sockets. Panasonic says not to run traces directly under them. Put C5 close to PS1's input. PS1 is 10.2 mm tall, so it stands in the open. Traco says to avoid traces under it. Put C3 close to J5 and Q2. Keep the copper to C3 and C5 even, since they share the ripple.
 
-## Board layout of rev B (2026-12-30)
+## Board layout of v1.0 (2026-12-30)
 `pixel-hub.kicad_pcb` has every part placed on a 52 by 65 mm, two-layer board. Every connection is routed. Andy approved the placement. An independent review measured the traces, and its faults are fixed (2026-12-30). J5 changed after that review, which moved C3, Q2, R9 and R12. `render/board-top.png`, `render/board-angle.png` and `render/board-without-pico.png` show it. In the pictures, J1, SW1 with its cap, D3, PS1 and J5 are plain stand-in blocks, which aren't in the board file: KiCad has no 3D model for them. Rev A's board, with its traces, is on the branch `iot-pixel-hub-board-placement`.
 - **Back edge:** the I2C ports J7 and J8, the outside button's J6, and boxes to tick for a 5 V or a 12 V board. Behind them are the I2C ports' resistors and surge protectors.
 - **Under the Pico:** U1, C2, D2 and 15 resistors, all low. `pixel-hub.kicad_dru` lets those, and no others, overlap the Pico's outline.

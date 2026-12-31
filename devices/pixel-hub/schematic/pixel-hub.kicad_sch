@@ -7,7 +7,7 @@
 	(title_block
 		(title "Pixel hub")
 		(date "2026-12-30")
-		(rev "B draft")
+		(rev "1.0")
 	)
 	(lib_symbols
 		(symbol "74xx:74AHCT125"

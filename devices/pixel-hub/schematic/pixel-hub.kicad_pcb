@@ -14165,7 +14165,7 @@
 			(justify left mirror)
 		)
 	)
-	(gr_text "PIXEL HUB  REV B"
+	(gr_text "PIXEL HUB  v1.0"
 		(at 76 106.6 0)
 		(layer "B.SilkS")
 		(uuid "d0f86ecc-8267-4837-8a64-353303029483")
