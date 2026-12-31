@@ -12900,7 +12900,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds13004.pdf"
+		(property "Datasheet" "https://www.diodes.com/part/view/B340A"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")

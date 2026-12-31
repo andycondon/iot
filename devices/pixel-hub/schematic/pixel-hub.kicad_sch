@@ -13977,7 +13977,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds13004.pdf"
+		(property "Datasheet" "https://www.diodes.com/part/view/B340A"
 			(at 396.24 162.56 0)
 			(hide yes)
 			(show_name no)
