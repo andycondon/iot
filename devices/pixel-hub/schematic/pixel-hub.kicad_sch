@@ -4980,7 +4980,7 @@
 		)
 		(uuid "f1a1385f-d328-5324-a0a0-d4c5fc28f4cf")
 	)
-	(text "Header pins: 1 -, 2 +5V, 3 GND. Up to 3 A.\nR5 and R12 keep it off at boot.\nD7 carries a pump's current when Q2 switches off."
+	(text "Header pins: 1 -, 2 +5V, 3 GND. Up to 3 A.\nR5 and R12 keep it off at boot.\nD4 carries a pump's current when Q2 switches off."
 		(exclude_from_sim no)
 		(at 332.74 180.34 0)
 		(effects
