@@ -10,7 +10,7 @@ parts:
   # Power input
   J1: bom_zz4d01                         # barrel jack: 1 tip (+), 2 sleeve (ground), 3 switch
   Q1: bom_ww53eh                         # P-channel MOSFET: S source (1 to 3), G gate (4), D drain (5 to 8)
-  R1: {line: bom_x8q7gc, value: 100k}    # Q1's gate to ground
+  R1: {line: bom_x8q7gc, value: 4.7k}    # Q1's gate to ground
   # The board's 5 V
   D1: bom_axr1kz                         # over-voltage TVS, 5 V: 1 cathode, 2 anode
   C1: {line: bom_1y5kff, value: 330 uF 10 V}  # bulk capacitor: 1 plus, 2 minus
@@ -28,10 +28,10 @@ parts:
   R5: {line: bom_mwbpaa, value: 4.7k}
 
   # Series resistors on U1's outputs: they limit current and ringing.
-  R6: {line: bom_6myybb, value: 330}
-  R7: {line: bom_6myybb, value: 330}
-  R8: {line: bom_6myybb, value: 330}
-  R9: {line: bom_3yr8sd, value: 330}     # to Q2's gate
+  R6: {line: bom_6myybb, value: 470}
+  R7: {line: bom_6myybb, value: 470}
+  R8: {line: bom_6myybb, value: 470}
+  R9: {line: bom_3yr8sd, value: 470}     # to Q2's gate
 
   # Pixel ports 1 to 3: 1 data, 2 +5V, 3 ground
   J2: bom_fyettq
@@ -39,9 +39,9 @@ parts:
   J4: bom_fyettq
 
   # PWM output: U1's fourth channel drives Q2's gate at 5 V
-  R12: {line: bom_6ka7mb, value: 100k}   # holds Q2's gate low if U1 doesn't drive it
+  R12: {line: bom_6ka7mb, value: 4.7k}   # holds Q2's gate low if U1 doesn't drive it
   Q2: bom_qeykw8                         # N-channel MOSFET: S source (1 to 3), G gate (4), D drain (5 to 8)
-  J5: bom_7c9jhq                         # the PWM port: 1 switched negative, 2 +5V
+  J5: bom_7c9jhq                         # the PWM port: 1 switched negative, 2 +5V, 3 ground
   D7: bom_j9cpc8                         # across J5, carries a motor's current when Q2 switches off: 1 cathode, 2 anode
 
   # Buttons and indicator LED. SW1 and J6 are in parallel: use either or both.
@@ -60,13 +60,12 @@ parts:
   H1: bom_twty5f
   H2: bom_twty5f
   H3: bom_twty5f
-  H4: bom_twty5f
 
 nets:
   # Power
   VIN: [J1.1, Q1.D]
   GATE: [Q1.G, R1.1]
-  +5V: [Q1.S, D1.1, C1.1, D2.2, U1.VCC, C2.1, J2.2, J3.2, J4.2, J5.CKT2, D7.1, TP1.1]
+  +5V: [Q1.S, D1.1, C1.1, D2.2, U1.VCC, C2.1, J2.2, J3.2, J4.2, J5.2, D7.1, TP1.1]
   VSYS: [D2.1, A1.VSYS]
   +3V3: [A1.3V3 (OUT), TP2.1]            # the Pico's own 3.3 V output
   GND:
@@ -91,6 +90,7 @@ nets:
     - J2.3
     - J3.3
     - J4.3
+    - J5.3
     - J6.2
     - SW1.3
     - SW1.4
@@ -115,7 +115,7 @@ nets:
   PWM: [A1.GP18, U1.4A, R5.1]
   PWM_Y: [U1.4Y, R9.1]
   GATE_PWM: [R9.2, R12.1, Q2.G]
-  PWM_OUT-: [Q2.D, J5.CKT1, D7.2]
+  PWM_OUT-: [Q2.D, J5.1, D7.2]
 
   # Button and indicator LED
   BTN: [A1.GP15, J6.1, SW1.1, SW1.2]

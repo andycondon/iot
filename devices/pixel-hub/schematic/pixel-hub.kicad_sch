@@ -4980,7 +4980,7 @@
 		)
 		(uuid "f1a1385f-d328-5324-a0a0-d4c5fc28f4cf")
 	)
-	(text "Header pins: 1 -, 2 +. Always 5 V, up to 3 A.\nR5 and R12 keep it off at boot.\nD7 carries a pump's current when Q2 switches off."
+	(text "Header pins: 1 -, 2 +5V, 3 GND. Up to 3 A.\nR5 and R12 keep it off at boot.\nD7 carries a pump's current when Q2 switches off."
 		(exclude_from_sim no)
 		(at 332.74 180.34 0)
 		(effects
@@ -5027,7 +5027,7 @@
 		)
 		(uuid "2c8c58af-d812-529e-94e1-efb5991d97eb")
 	)
-	(text "R2-R5 (4.7k) hold the lines low at boot.\nR6-R8 (330) limit current and ringing."
+	(text "R2-R5 (4.7k) hold the lines low at boot.\nR6-R8 (470) limit current and ringing."
 		(exclude_from_sim no)
 		(at 332.74 123.19 0)
 		(effects
@@ -7012,7 +7012,7 @@
 				)
 			)
 		)
-		(property "Value" "330"
+		(property "Value" "470"
 			(at 355.6 152.4 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8346,7 +8346,7 @@
 				)
 			)
 		)
-		(property "Value" "330"
+		(property "Value" "470"
 			(at 355.6 71.12 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10056,97 +10056,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 391.16 148.59 0)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "81c5fa82-e16a-560b-84a4-c8d54cecc914")
-		(property "Reference" "J5"
-			(at 391.16 139.7 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWM"
-			(at 391.16 142.24 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical"
-			(at 391.16 148.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 391.16 148.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "PWM port, for a 5 V light, sign or small pump: 1 switched negative (-), 2 5 V (+). JST VH, 10 A"
-			(at 391.16 148.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "B2P-VH"
-			(at 391.16 148.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0c11a6d4-f1e0-508e-91c6-7ab4d5547650")
-		)
-		(pin "2"
-			(uuid "a2a850e6-8c02-5175-9b58-7df9157fdd46")
-		)
-		(instances
-			(project "pixel-hub"
-				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
-					(reference "J5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector:Barrel_Jack_Switch")
 		(at 25.4 35.56 0)
 		(unit 1)
@@ -10259,7 +10168,7 @@
 				)
 			)
 		)
-		(property "Value" "1N5819"
+		(property "Value" "B340A"
 			(at 170.18 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10269,7 +10178,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
+		(property "Footprint" "Diode_SMD:D_SMA"
 			(at 170.18 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -10280,8 +10189,9 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.diodes.com/part/view/B340A"
 			(at 170.18 66.04 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10290,8 +10200,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Schottky diode, 40 V, 3 A, SMA: powers the Pico and keeps USB power off the 5 V rail"
 			(at 170.18 66.04 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10300,7 +10211,7 @@
 				)
 			)
 		)
-		(property "MPN" "1N5819"
+		(property "MPN" "B340A-13-F"
 			(at 170.18 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -10439,7 +10350,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "4.7k"
 			(at 78.74 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10922,7 +10833,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "4.7k"
 			(at 370.84 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11299,7 +11210,7 @@
 				)
 			)
 		)
-		(property "Value" "330"
+		(property "Value" "470"
 			(at 355.6 35.56 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11451,7 +11362,7 @@
 				)
 			)
 		)
-		(property "Value" "330"
+		(property "Value" "470"
 			(at 355.6 106.68 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12234,77 +12145,6 @@
 			(project "pixel-hub"
 				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
 					(reference "#PWR27")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 314.96 240.03 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "de4a570b-bbe1-57de-b7b3-d4444162c5d7")
-		(property "Reference" "H4"
-			(at 314.96 236.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "M3"
-			(at 314.96 243.84 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 314.96 240.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 314.96 240.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 314.96 240.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "pixel-hub"
-				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
-					(reference "H4")
 					(unit 1)
 				)
 			)
@@ -13289,6 +13129,185 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 391.16 146.05 0)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ff8922e8-6de4-573c-8800-4868ebea8cec")
+		(property "Reference" "J5"
+			(at 391.16 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWM"
+			(at 391.16 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+			(at 391.16 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://s3.amazonaws.com/catalogspreads-pdf/PAGE112-113%20.100%20MALE%20HDR.pdf"
+			(at 391.16 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "PWM port, for a 5 V light, sign or small pump: 1 switched negative (-), 2 5 V (+), 3 ground. The same header as the pixel ports"
+			(at 391.16 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "PBC03SAAN"
+			(at 391.16 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f99f8790-05be-52e6-a9c5-e12c3c08b78e")
+		)
+		(pin "2"
+			(uuid "28c323a8-4d3c-51fc-8dc2-73a1e01a2f07")
+		)
+		(pin "3"
+			(uuid "15b27d2a-93c5-5aac-bbd0-9dbe8994d58e")
+		)
+		(instances
+			(project "pixel-hub"
+				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
+					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 381 143.51 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d3c894fe-0e22-5250-8dde-fa04ae733b73")
+		(property "Reference" "#PWR45"
+			(at 381 143.51 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 375.92 143.51 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 381 143.51 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 381 143.51 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 381 143.51 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "351058dd-7725-5a4e-86ef-7f192b05bc42")
+		)
+		(instances
+			(project "pixel-hub"
+				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
+					(reference "#PWR45")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 381 143.51) (xy 386.08 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "139b0f94-83d2-55c9-bf9f-e2c73f1f1706")
 	)
 	(sheet_instances
 		(path "/"

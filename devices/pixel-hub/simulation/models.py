@@ -22,7 +22,8 @@ MOSFETS = {
 TVS_DIODES = {"SMBJ5.0A": {"model": "D is=1e-12 n=1.05 rs=0.03 bv={breakdown} ibv=10m cjo=5n",
                            "breakdown": {"low": 6.4, "typical": 6.7, "high": 7.0}}}
 
-SCHOTTKY_DIODES = {"1N5819": {"model": "D is=2e-6 n=1.05 rs=0.1 cjo=200p", "max_surge_amps": 25}}
+# Diodes Incorporated B340A. Fitted to the datasheet's 25 C curve: 0.22 V at 10 mA, 0.37 V at 1 A, 0.46 V at 3 A.
+SCHOTTKY_DIODES = {"B340A-13-F": {"model": "D is=3.1e-6 n=1.05 rs=25m cjo=600p", "max_surge_amps": 80}}
 
 # Series resistance of the bulk capacitor: the datasheet's ESR at 100 kHz, and a guess at a
 # good one. high_scale is its +20% tolerance. The pair gives the largest surge.
