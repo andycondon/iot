@@ -1,6 +1,6 @@
 # Pixel hub simulations
 
-These simulate the board's power input, the data lines to the pixels and the indicator LED, and check the results against the parts' limits. Run them after changing the schematic:
+These simulate the board's power input, the PWM port with a light on it, the data lines to the pixels and the indicator LED, and check the results against the parts' limits. Run them after changing the schematic:
 
     python3 simulate.py
 
@@ -20,7 +20,6 @@ It doesn't replace `sparky check`, which compares the drawing with the intended 
 ## What is written by hand
 
 - **The simulated circuits**, in `simulate.py`. They aren't converted from the drawing, so a part added to one of these nets isn't simulated until someone adds it.
-- **The converter isn't simulated.** With the jumper on 12V, only the supply side is.
 - **The models**, in `models.py`, fitted to the makers' datasheets.
 - **Estimates of what isn't on the board or in a datasheet:** the supply's output capacitance and resistance, the cables, the jack's contact, the pixel input's capacitance (5 to 40 pF), and the output resistance of the buffer (15 to 40 ohms) and of the Pico's pins.
 
@@ -28,11 +27,11 @@ It doesn't replace `sparky check`, which compares the drawing with the intended 
 
 Two things are outside what the board is designed to survive, so they are printed as notes and never pass or fail:
 
-- **A reversed supply while the board is still charged.** The MOSFET is still on, and up to about 120 A flows from a 12 V supply. Test reverse polarity before the board has ever been powered, or check that the supply side is below 0.5 V first.
-- **A 9 V or 12 V supply with the jumper on 5V.** The pixels and the Pico get more than their 5.5 V limit, and the TVS diode overheats.
+- **A reversed supply while the board is still charged.** The MOSFET is still on, and up to about 50 A flows. Test reverse polarity before the board has ever been powered, or check that the 5 V rail is below 0.5 V first.
+- **A 9 V or 12 V supply.** The pixels and the Pico get more than their 5.5 V limit, and the TVS diode overheats.
 
 ## What it can't show
 
-The PWM output, the I2C ports, the converter, or anything about the layout, soldering, heat over time or Wi-Fi, or whether the supply trips for a moment when it's plugged in live. It supports testing the first board, and doesn't replace it.
+A motor on the PWM port, its transistor's switching, or anything about the layout, soldering, heat over time or Wi-Fi, or whether the supply trips for a moment when it's plugged in live. It supports testing the first board, and doesn't replace it.
 
 `ngspice.py` and `drawing.py` know nothing about this board, so another board can use them.
