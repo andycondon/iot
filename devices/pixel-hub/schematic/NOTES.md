@@ -5,7 +5,7 @@ A Raspberry Pi Pico 2 W board that takes a 5 V supply and drives three ports of 
 - `pixel-hub.kicad_sch` and `pixel-hub.kicad_pcb` are the source. Open `pixel-hub.kicad_pro` in KiCad 10.
 - `pixel-hub.circuit.yaml` is the intended circuit, which `sparky check` compares the schematic with.
 - `pixel-hub.pretty/` holds the board's own footprints, found through `fp-lib-table`. Every symbol comes from KiCad's libraries.
-- `render/` has pictures of the schematic and the board. J1, SW1 with its cap and D3 are plain blocks in them, because KiCad has no 3D model for those parts.
+- `render/` has pictures of the schematic, the board with its parts, and the bare board (`board-bare-top.png` and `board-bare-bottom.png`). J1, SW1 with its cap and D3 are plain blocks in them, because KiCad has no 3D model for those parts.
 - `check-cases/` has broken schematics for testing a schematic check.
 
 v1.0, a larger board for a 5 to 12 V supply with two I2C ports, is in this repository's history. It was never made.
