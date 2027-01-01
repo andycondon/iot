@@ -8056,7 +8056,7 @@
 		(at 88.5 87.1 180)
 		(descr "Diode SMA (DO-214AC)")
 		(tags "Diode SMA (DO-214AC)")
-		(property "Reference" "D7"
+		(property "Reference" "D4"
 			(at -5.1 0.8 0)
 			(layer "B.SilkS")
 			(uuid "1fddd1d2-9737-4d5b-95ea-4c8dbaa64428")

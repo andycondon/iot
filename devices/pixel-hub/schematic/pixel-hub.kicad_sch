@@ -10248,7 +10248,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "96eb81bd-7ff0-555c-a857-989fead2ca95")
-		(property "Reference" "D7"
+		(property "Reference" "D4"
 			(at 398.78 161.29 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10323,7 +10323,7 @@
 		(instances
 			(project "pixel-hub"
 				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
-					(reference "D7")
+					(reference "D4")
 					(unit 1)
 				)
 			)

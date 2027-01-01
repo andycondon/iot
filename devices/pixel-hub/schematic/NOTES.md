@@ -21,7 +21,7 @@ v1.0, a larger board for a 5 to 12 V supply with two I2C ports, is in this repos
 - **5 V only, centre pin positive.** A higher voltage would destroy the Pico and the pixels.
 - **The ports share the supply.** With a 4 A supply, that is 4 A for the pixels, the PWM port and the Pico together. The jack is rated 5 A.
 - **Pixel ports (J2 to J4)** are data, 5 V, ground. They are rated 3 A and have no fuse. Where a board runs unattended, put an inline fuse in the pixel cable's 5 V wire, close to the board: about 2 A for a pixel stick, 4 A for a 1 m strip.
-- **The PWM port (J5)** uses the same header: pin 1 is the switched negative, pin 2 is 5 V, pin 3 is ground. Connect a light between pins 1 and 2. It is rated 3 A. D7 sits across it, so it can also run a brushed motor, such as a small pump, a relay or a solenoid: up to 3 A at half speed or more, and up to 1.5 A at any speed. D7 carries the current while Q2 is off, so it runs hottest at low speeds. Switch anything with its own electronics, such as a brushless pump, fully on or off, with no PWM.
+- **The PWM port (J5)** uses the same header: pin 1 is the switched negative, pin 2 is 5 V, pin 3 is ground. Connect a light between pins 1 and 2. It is rated 3 A. D4 sits across it, so it can also run a brushed motor, such as a small pump, a relay or a solenoid: up to 3 A at half speed or more, and up to 1.5 A at any speed. D4 carries the current while Q2 is off, so it runs hottest at low speeds. Switch anything with its own electronics, such as a brushless pump, fully on or off, with no PWM.
 - **Run the PWM at about 500 Hz, and not above 1 kHz.** The switched current also flows through C1. In simulation at 500 Hz, a 3 A light puts about 260 mA of ripple through it, and it takes about 390 mA.
 - **A light and a pixel strip in each other's ports** won't work, but meet only 5 V, ground and a signal. Plug everything in with the power off.
 - **SW1 and J6** (a button in a case) are in parallel. Use either or both. J6 takes a straight header, or a 90 degree one that points over the board's edge.
@@ -43,7 +43,7 @@ v1.0, a larger board for a 5 to 12 V supply with two I2C ports, is in this repos
 Solder in this order, since later parts get in the way of earlier ones:
 
 1. Everything under the Pico, and Q1, Q2 and D3.
-2. D1 and D7, the only parts on the back.
+2. D1 and D4, the only parts on the back.
 3. C1, then the Pico's sockets, the headers, J1 and SW1.
 
 Put the screw in the middle hole before plugging in the Pico.
@@ -54,8 +54,8 @@ Put the screw in the middle hole before plugging in the Pico.
 - **R2 to R5 hold the data lines low** while the Pico boots. R12 keeps Q2 off if U1 isn't driving it.
 - **U1's fourth channel drives Q2's gate at 5 V,** so one buffer chip does both jobs.
 - **D2 keeps USB power off the 5 V rail.**
-- **D7 gives a motor's current a path when Q2 switches off.** Without it, the voltage across Q2 would rise until Q2 broke down.
-- **Parts are shared:** D2 and D7 are the same diode, every resistor is 470 Ω or 4.7 kΩ, and all four ports have the same header.
+- **D4 gives a motor's current a path when Q2 switches off.** Without it, the voltage across Q2 would rise until Q2 broke down.
+- **Parts are shared:** D2 and D4 are the same diode, every resistor is 470 Ω or 4.7 kΩ, and all four ports have the same header.
 
 ## Symbols and footprints that aren't an exact match
 
@@ -82,13 +82,13 @@ These use a KiCad symbol or footprint made for another part, or one drawn for th
 - **Left:** J1. Power runs from it through Q1 to C1 and the ports.
 - **Right:** SW1, with J6 and D3 beside it.
 - **Front edge:** pixel ports 1 to 3, then the PWM port, between the other two mounting holes.
-- **On the back:** D1, below Q1, with its stripe toward J1, and D7, behind J5, with its stripe toward the board's right edge.
-- **Ground:** the back is one ground area, crossed by signal traces, the 5 V trace to the Pico, and the copper around D1 and D7. The top has ground only where parts carry real current and around U1 and C2. The rest of the top is bare so that After Dark looks black.
+- **On the back:** D1, below Q1, with its stripe toward J1, and D4, behind J5, with its stripe toward the board's right edge.
+- **Ground:** the back is one ground area, crossed by signal traces, the 5 V trace to the Pico, and the copper around D1 and D4. The top has ground only where parts carry real current and around U1 and C2. The rest of the top is bare so that After Dark looks black.
 - **Artwork:** the back has the board's name and version, the maker, and Frontier Robotics' robot, traced from [their icon](https://github.com/FrontierRobotics/frontier-robotics), in white silkscreen. The middle mounting hole is one of its eyes.
 
 ### If you change the layout
 
-- Keep C2 close to U1's supply pins, R6 to R8 close to U1's outputs, and D7 close to J5.
+- Keep C2 close to U1's supply pins, R6 to R8 close to U1's outputs, and D4 close to J5.
 - Keep the 5 V side at least 2.7 mm wide up to C1 (5 A), and at least 1.7 mm after it (3 A). By the usual IPC-2221 estimate, that is about 10 °C of heating on 1 oz copper.
 - Keep C1 joined to its power areas through spokes, so an iron can heat the pads in the 3 s Panasonic allows.
 - Run no other part's traces under C1, as its maker advises.

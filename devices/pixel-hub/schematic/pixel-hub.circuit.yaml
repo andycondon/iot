@@ -42,7 +42,7 @@ parts:
   R12: {line: bom_6ka7mb, value: 4.7k}   # holds Q2's gate low if U1 doesn't drive it
   Q2: bom_qeykw8                         # N-channel MOSFET: S source (1 to 3), G gate (4), D drain (5 to 8)
   J5: bom_7c9jhq                         # the PWM port: 1 switched negative, 2 +5V, 3 ground
-  D7: bom_j9cpc8                         # across J5, carries a motor's current when Q2 switches off: 1 cathode, 2 anode
+  D4: bom_j9cpc8                         # across J5, carries a motor's current when Q2 switches off: 1 cathode, 2 anode
 
   # Buttons and indicator LED. SW1 and J6 are in parallel: use either or both.
   SW1: bom_ccwazd                        # button on the board: 1 and 2 are joined, and so are 3 and 4
@@ -65,7 +65,7 @@ nets:
   # Power
   VIN: [J1.1, Q1.D]
   GATE: [Q1.G, R1.1]
-  +5V: [Q1.S, D1.1, C1.1, D2.2, U1.VCC, C2.1, J2.2, J3.2, J4.2, J5.2, D7.1, TP1.1]
+  +5V: [Q1.S, D1.1, C1.1, D2.2, U1.VCC, C2.1, J2.2, J3.2, J4.2, J5.2, D4.1, TP1.1]
   VSYS: [D2.1, A1.VSYS]
   +3V3: [A1.3V3 (OUT), TP2.1]            # the Pico's own 3.3 V output
   GND:
@@ -115,7 +115,7 @@ nets:
   PWM: [A1.GP18, U1.4A, R5.1]
   PWM_Y: [U1.4Y, R9.1]
   GATE_PWM: [R9.2, R12.1, Q2.G]
-  PWM_OUT-: [Q2.D, J5.1, D7.2]
+  PWM_OUT-: [Q2.D, J5.1, D4.2]
 
   # Button and indicator LED
   BTN: [A1.GP15, J6.1, SW1.1, SW1.2]
