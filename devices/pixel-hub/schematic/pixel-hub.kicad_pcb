@@ -797,13 +797,13 @@
 		(descr "Switchcraft RAPC722X right-angle DC power jack, 5.5 x 2.1 mm, 5 A. Slots from the maker's recommended PC board layout (rev A). Pad 1 centre pin, 2 sleeve, 3 switch. The mating face is on the board edge, at x = -13.74.")
 		(tags "DC power barrel jack")
 		(property "Reference" "J1"
-			(at -6.5 -6 0)
-			(layer "F.Fab")
+			(at -11.24 0 0)
+			(layer "F.SilkS")
 			(uuid "29a17f79-67d2-4d3b-96d0-32e7d54e9ce1")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1.2 1.2)
+					(thickness 0.18)
 				)
 			)
 		)
@@ -4399,13 +4399,13 @@
 		(descr "KiCad SW_SPST_Omron_B3F-40xx with its pads numbered as Omron numbers the terminals: 1 and 2 are joined, 3 and 4 are joined. SW_THT_Tactile_Omron_B3F-40xx, 12x12 mm, Through hole switch from the B3F Family manufactured by Omron,  https://www.omron.com/ecb/products/pdf/en-b3f.pdf")
 		(tags "tactile switch THT button push B3F-4000 B3F-4050 B3F-4005 B3F-4055  ")
 		(property "Reference" "SW1"
-			(at 6.25 -5.8 0)
-			(layer "F.Fab")
+			(at 6.25 2.5 0)
+			(layer "F.SilkS")
 			(uuid "8a9123bf-4078-4122-883d-23bf93b5b671")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1.2 1.2)
+					(thickness 0.18)
 				)
 			)
 		)
@@ -10240,7 +10240,7 @@
 		(uuid "b04df915-bbc0-4393-b3ae-ad2991d3dc2e")
 	)
 	(via
-		(at 77.06 73.47)
+		(at 78.6 72.3)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
