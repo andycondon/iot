@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Simulate the pixel hub's power input, data lines and indicator. See README.md.
+"""Simulate the pixel hub's power input, PWM port, data lines and indicator. See README.md.
 
     python3 simulate.py [schematic]
 
@@ -18,12 +18,12 @@ SCHEMATIC = Path(__file__).parent.parent / "schematic" / "pixel-hub.kicad_sch"
 # What the hand-written circuits below assume is joined. KiCad's pin numbers.
 CONNECTIONS = {
     "supply input": ["J1.1", "Q1.5", "Q1.6", "Q1.7", "Q1.8"],
-    "gate": ["Q1.4", "R1.1", "C4.2"],
-    "supply side": ["Q1.1", "Q1.2", "Q1.3", "C4.1", "D4.1", "C3.1", "C5.1", "PS1.1", "JP1.5", "JP1.6"],
-    "converter output": ["PS1.3", "JP1.1", "JP1.2"],
-    "5 V rail": ["JP1.3", "JP1.4", "D1.1", "C1.1", "C2.1", "D2.2", "U1.14", "J2.2", "J3.2", "J4.2"],
+    "gate": ["Q1.4", "R1.1"],
+    "5 V rail": ["Q1.1", "Q1.2", "Q1.3", "D1.1", "C1.1", "C2.1", "D2.2", "U1.14", "J2.2", "J3.2", "J4.2", "J5.2", "D7.1"],
     "Pico supply": ["D2.1", "A1.39"],
-    "ground": ["J1.2", "R1.2", "D1.2", "D4.2", "C1.2", "C3.2", "C5.2", "PS1.2", "C2.2", "U1.7", "J2.3", "J3.3", "J4.3", "D3.1", "D3.3"],
+    "ground": ["J1.2", "R1.2", "D1.2", "C1.2", "C2.2", "U1.7", "J2.3", "J3.3", "J4.3", "D3.1", "D3.3",
+               "Q2.1", "Q2.2", "Q2.3"],
+    "PWM port": ["Q2.5", "Q2.6", "Q2.7", "Q2.8", "J5.1", "D7.2"],
     "port 1 buffer": ["U1.3", "R6.1"], "port 1 data": ["R6.2", "J2.1"],
     "port 2 buffer": ["U1.6", "R7.1"], "port 2 data": ["R7.2", "J3.1"],
     "port 3 buffer": ["U1.8", "R8.1"], "port 3 data": ["R8.2", "J4.1"],
@@ -32,10 +32,12 @@ CONNECTIONS = {
 }
 
 SUPPLY_MAX = 5.25   # V, the top of the MEAN WELL supply's range
-SUPPLY_12_MAX = 12.6  # V, the top of a 12 V supply's range, taken as 5%
+SUPPLY_MIN = 4.75   # V, the bottom of it
 RAIL_MAX = 5.5      # V, the pixels' and the Pico's limit
-SUPPLY_SIDE_MAX = 20  # V, below C3 and C5's 35 V and the converter's 36 V. A long cable makes a brief peak.
-POWER_VECTORS = ["time", "v(sup)", "v(rail)", "i(Vin)", "i(Vsurge)", "i(Vtvs)", "i(Vpico)", "v(vin)"]
+RAIL_MIN = 4.0      # V, above the 3.7 V the SK6812 needs
+PWM_HERTZ = 500
+PWM_LOADS = ((2.1, 1.5), (3, 1))  # A on J5 and A of pixels, 4 A in all at most
+POWER_VECTORS = ["time", "v(rail)", "i(Vin)", "i(Vtvs)", "i(Vpico)", "v(vin)"]
 
 
 class Report:
@@ -55,22 +57,23 @@ class Report:
 
 # --- Power input ---------------------------------------------------------------------------------
 
-def power_circuit(board, volts, *, jumper, threshold="typical", breakdown="typical", jack="30m", cable="1u",
+def bulk(board, best, volts):
+    """C1, with its series resistance."""
+    model = board.model("C1", models.BULK_CAPACITORS)
+    return [f"C1 c1 0 {board.value('C1')} IC={volts} m={model['high_scale'] if best else 1}", "Vbulk rail cesr 0",
+            f"Resr cesr c1 {model['low_esr' if best else 'esr']}"]
+
+
+def power_circuit(board, volts, *, threshold="typical", breakdown="typical", jack="30m", cable="1u",
                   supply_cap=None, amps=None, best_bulk=False, charged_to=0):
     """The supply is connected to the board through its cable and jack.
 
-    jumper is where JP1's shunt is: "5V" joins the 5 V rail to the supply side. "12V" leaves the rail to the
-    converter, which isn't simulated, so the rail stays empty. amps makes the supply fold back at that current.
-    charged_to starts the board charged, and connects the supply 3 ms later, once the MOSFET's gate has settled.
+    amps makes the supply fold back at that current. charged_to starts the board charged, and connects the
+    supply 3 ms later, once the MOSFET's gate has settled.
     """
     mosfet = board.model("Q1", models.MOSFETS)
-    surge = board.model("D4", models.TVS_DIODES)
     tvs = board.model("D1", models.TVS_DIODES)
     schottky = board.model("D2", models.SCHOTTKY_DIODES)
-    def bulk(name, ref, node, volts):
-        model = board.model(ref, models.BULK_CAPACITORS)
-        return [f"C{name} {node} c{name} {board.value(ref)} IC={volts} m={model['high_scale'] if best_bulk else 1}",
-                f"Resr{name} c{name} 0 {model['low_esr' if best_bulk else 'esr']}"]
     supply_cap = supply_cap or ("1000u" if amps else None)
     if amps:
         source = [f"Bs 0 s I=min({amps}, max(0, ({volts}-v(s))*200))"]
@@ -80,23 +83,18 @@ def power_circuit(board, volts, *, jumper, threshold="typical", breakdown="typic
         source += [f"Cs s2 0 {supply_cap} IC={volts}", "Rcs s s2 20m"]
     start = 3e-3 if charged_to else 10e-6
     length = start + (60e-3 if amps else 3e-3)
-    rail = charged_to if jumper == "5V" else 0
     return "\n".join([
         "power input", *source,
         "Rcable s c 26m", f"Lcable c plug {cable} IC=0",
         "Splug plug tip control 0 PLUG", f"Vcontrol control 0 PWL(0 0 {start} 0 {start + 1e-7} 1)",
         ".model PLUG SW(Ron=0.1m Roff=1e8 Vt=0.5 Vh=0.1)",
         f"Rjack tip j {jack}", "Vin j vin 0",
-        "M1 vin gate source QP", "Vsource source sup 0", f"R1 gate 0 {board.value('R1')}",
-        f"C4 gate sup {board.value('C4')} IC={-charged_to}",
-        "D4 0 surge DSURGE", "Vsurge sup surge 0", *bulk("3", "C3", "sup", charged_to), *bulk("5", "C5", "sup", charged_to),
-        f"Rjumper sup rail {'10m' if jumper == '5V' else '1e9'}",
-        "D1 0 tvs DTVS", "Vtvs rail tvs 0", *bulk("1", "C1", "rail", rail),
-        f"C2 rail 0 {board.value('C2')} IC={rail}",
-        "D2 rail d2 DPICO", "Vpico d2 vsys 0", f"Cpico vsys 0 47u IC={max(rail - 0.3, 0)}",
+        "M1 vin gate source QP", "Vsource source rail 0", f"R1 gate 0 {board.value('R1')}",
+        "D1 0 tvs DTVS", "Vtvs rail tvs 0", *bulk(board, best_bulk, charged_to),
+        f"C2 rail 0 {board.value('C2')} IC={charged_to}",
+        "D2 rail d2 DPICO", "Vpico d2 vsys 0", f"Cpico vsys 0 47u IC={max(charged_to - 0.3, 0)}",
         f"Rpico vsys 0 {'5k' if charged_to else '50'}",
         ".model QP " + mosfet["model"].format(vto=mosfet["threshold"][threshold]),
-        ".model DSURGE " + surge["model"].format(breakdown=surge["breakdown"][breakdown]),
         ".model DTVS " + tvs["model"].format(breakdown=tvs["breakdown"][breakdown]),
         ".model DPICO " + schottky["model"],
         ".options reltol=1e-3 method=gear gmin=1e-10",
@@ -105,55 +103,81 @@ def power_circuit(board, volts, *, jumper, threshold="typical", breakdown="typic
 
 def summarise_power(result, charged_to):
     first = next(i for i, t in enumerate(result["time"]) if t >= (2.99e-3 if charged_to else 0))
-    sup, rail, amps, surge, tvs, pico, vin = (result[name][first:] for name in POWER_VECTORS[1:])
-    return {"amps": max(map(abs, amps)), "sup_max": max(sup), "sup_min": min(sup), "rail_max": max(rail),
-            "rail_end": rail[-1], "tvs_end": tvs[-1], "tvs_max": max(map(abs, tvs)),
-            "surge_max": max(map(abs, surge)), "pico_amps": max(map(abs, pico)),
-            "mosfet_watts": max(abs((v - r) * a) for v, r, a in zip(vin, sup, amps))}
+    rail, amps, tvs, pico, vin = (result[name][first:] for name in POWER_VECTORS[1:])
+    return {"amps": max(map(abs, amps)), "rail_max": max(rail), "rail_min": min(rail), "rail_end": rail[-1],
+            "tvs_end": tvs[-1], "tvs_max": max(map(abs, tvs)), "pico_amps": max(map(abs, pico)),
+            "mosfet_watts": max(abs((v - r) * a) for v, r, a in zip(vin, rail, amps))}
 
 
 def simulate_power(board, report):
     mosfet = board.model("Q1", models.MOSFETS)
     schottky = board.model("D2", models.SCHOTTKY_DIODES)
     worst_contact = dict(jack="5m", best_bulk=True)
-    plug_in = [(f"{threshold} MOSFET", dict(threshold=threshold)) for threshold in mosfet["threshold"]] + [
+    cases = [("plug", f"{threshold} MOSFET", SUPPLY_MAX, dict(threshold=threshold)) for threshold in mosfet["threshold"]]
+    cases += [("plug", name, SUPPLY_MAX, options) for name, options in (
         ("best contact, short cable", dict(worst_contact, cable="0.5u")),
         ("best contact, long cable", dict(worst_contact, cable="2u")),
         ("supply with 1000 uF inside", dict(supply_cap="1000u")),
-        ("supply with 3300 uF inside, best contact", dict(worst_contact, supply_cap="3300u"))]
-    setups = [(SUPPLY_MAX, "5V"), (SUPPLY_12_MAX, "12V")]
-    cases = []
-    for volts, jumper in setups:
-        cases += [(("plug", volts), n, volts, dict(k, jumper=jumper)) for n, k in plug_in]
-        cases += [(("reversed", volts), f"{t} MOSFET", -volts, dict(threshold=t, jumper=jumper))
-                  for t in mosfet["threshold"]]
-        cases += [("charged", f"{volts} V, board at {v} V, {t} MOSFET", -volts,
-                   dict(charged_to=v, threshold=t, jumper=jumper))
-                  for v in ((5, 2, 1) if jumper == "5V" else (12, 5, 1)) for t in ("typical", "early")]
-    cases += [("wrong", f"{v} V {a} A supply, jumper on 5V, {b} TVS", v, dict(amps=a, breakdown=b, jumper="5V"))
+        ("supply with 3300 uF inside, best contact", dict(worst_contact, supply_cap="3300u")))]
+    cases += [("reversed", f"{t} MOSFET", -SUPPLY_MAX, dict(threshold=t)) for t in mosfet["threshold"]]
+    cases += [("charged", f"board at {v} V, {t} MOSFET", -SUPPLY_MAX, dict(charged_to=v, threshold=t))
+              for v in (5, 2, 1) for t in ("typical", "early")]
+    cases += [("wrong", f"{v} V {a} A supply, {b} TVS", v, dict(amps=a, breakdown=b))
               for v, a in ((9, 2), (12, 1), (12, 5)) for b in ("low", "high")]
     results = run_all([(power_circuit(board, volts, **options), POWER_VECTORS) for _, _, volts, options in cases])
     rows = {}
     for (group, name, _, options), result in zip(cases, results):
         rows.setdefault(group, []).append((name, summarise_power(result, options.get("charged_to", 0))))
 
-    for volts, jumper in setups:
-        report.section(f"Plugging in a live {volts} V supply, jumper on {jumper}")
-        for name, r in rows["plug", volts]:
-            ok = (r["amps"] < mosfet["max_pulse_amps"] and r["mosfet_watts"] < mosfet["max_1ms_watts"]
-                  and r["sup_max"] < SUPPLY_SIDE_MAX and r["rail_max"] < RAIL_MAX and r["tvs_max"] < 0.1
-                  and r["pico_amps"] < schottky["max_surge_amps"])
-            report.check(name, ok, f"{r['amps']:.0f} A peak, MOSFET {r['mosfet_watts']:.0f} W peak, "
-                                   f"supply side up to {r['sup_max']:.2f} V")
-        report.section(f"A reversed {volts} V supply, board discharged")
-        for name, r in rows["reversed", volts]:
-            report.check(name, r["sup_min"] > -0.3, f"supply side down to {r['sup_min']:.2f} V")
+    report.section(f"Plugging in a live {SUPPLY_MAX} V supply")
+    for name, r in rows["plug"]:
+        ok = (r["amps"] < mosfet["max_pulse_amps"] and r["mosfet_watts"] < mosfet["max_1ms_watts"]
+              and r["rail_max"] < RAIL_MAX and r["tvs_max"] < 0.1 and r["pico_amps"] < schottky["max_surge_amps"])
+        report.check(name, ok, f"{r['amps']:.0f} A peak, MOSFET {r['mosfet_watts']:.0f} W peak, "
+                               f"5 V rail up to {r['rail_max']:.2f} V")
+    report.section(f"A reversed {SUPPLY_MAX} V supply, board discharged")
+    for name, r in rows["reversed"]:
+        report.check(name, r["rail_min"] > -0.3, f"5 V rail down to {r['rail_min']:.2f} V")
     report.section("Known limits of the design: avoid these, nothing here is a pass")
     for name, r in rows["charged"]:
         over = " (over the MOSFET's pulse rating)" if r["amps"] > mosfet["max_pulse_amps"] else ""
-        report.known(f"reversed {name}", f"{r['amps']:.0f} A{over}, supply side down to {r['sup_min']:.2f} V")
+        report.known(f"reversed supply, {name}", f"{r['amps']:.0f} A{over}, 5 V rail down to {r['rail_min']:.2f} V")
     for name, r in rows["wrong"]:
         report.known(name, f"5 V rail settles at {r['rail_end']:.2f} V, D1 takes {r['rail_end'] * r['tvs_end']:.0f} W")
+
+
+# --- PWM port ------------------------------------------------------------------------------------
+
+def pwm_circuit(board, volts, amps, duty, hertz, cable, pixel_amps):
+    """A resistive light on J5 is switched while the pixels draw a steady current. Q2 is an ideal switch here."""
+    period = 1 / hertz
+    return "\n".join([
+        "pwm port", f"Vs s 0 {volts}", "Rcable s c 36m", f"Lcable c j {cable}", "Rjack j vin 30m", "Rq1 vin rail 15m",
+        *bulk(board, False, volts), f"Ipixels rail 0 {pixel_amps}", f"Rload rail out {volts / amps}", "Sq2 out 0 g 0 Q2",
+        ".model Q2 SW(Ron=15m Roff=1e7 Vt=2.5 Vh=0.1)",
+        f"Vgate g 0 PULSE(0 5 0 2u 2u {duty * period - 2e-6} {period})",
+        f".tran 1u {14 * period} {10 * period} 1u", ".end"])
+
+
+def rms(times, values):
+    """Root mean square of values over unevenly spaced times."""
+    total = sum((b - a) * (x * x + x * y + y * y) / 3 for a, b, x, y in zip(times, times[1:], values, values[1:]))
+    return (total / (times[-1] - times[0])) ** 0.5
+
+
+def simulate_pwm(board, report):
+    report.section(f"PWM port at {PWM_HERTZ} Hz, with the pixels also lit")
+    limit = board.model("C1", models.BULK_CAPACITORS)["ripple_amps"]
+    for amps, pixels in PWM_LOADS:
+        corners = list(product((0.1, 0.25, 0.5, 0.75, 0.9), ("0.5u", "2u")))
+        jobs = [(pwm_circuit(board, SUPPLY_MIN, amps, duty, PWM_HERTZ, cable, pixels), ["time", "v(rail)", "i(Vbulk)"])
+                for duty, cable in corners]
+        results = run_all(jobs)
+        ripple = max(rms(r["time"], r["i(Vbulk)"]) for r in results)
+        low, high = min(min(r["v(rail)"]) for r in results), max(max(r["v(rail)"]) for r in results)
+        report.check(f"{amps} A light, {pixels} A of pixels", low > RAIL_MIN and high < RAIL_MAX and ripple < limit,
+                     f"5 V rail from {low:.2f} to {high:.2f} V on a {SUPPLY_MIN} V supply, "
+                     f"C1 carries {ripple * 1e3:.0f} mA of ripple (limit {limit * 1e3:.0f})")
 
 
 # --- Pixel data ----------------------------------------------------------------------------------
@@ -239,6 +263,7 @@ def main():
         board.require_connected(CONNECTIONS)
         print(f"{schematic.name}: the parts and connections match what the simulations assume")
         simulate_power(board, report)
+        simulate_pwm(board, report)
         simulate_data(board, report)
         simulate_led(board, report)
     except (DrawingError, SimulationError) as problem:

@@ -20,17 +20,14 @@ MOSFETS = {
 # SMC Diode Solutions SMBJ5.0A. Breakdown is 6.4 to 7.0 V. The model was fitted to Littelfuse's part of the same
 # number, whose datasheet gives the same breakdown, clamping and surge figures.
 TVS_DIODES = {"SMBJ5.0A": {"model": "D is=1e-12 n=1.05 rs=0.03 bv={breakdown} ibv=10m cjo=5n",
-                           "breakdown": {"low": 6.4, "typical": 6.7, "high": 7.0}},
-              # 12 V part of the same series: breakdown is 14.4 to 15.9 V. The forward side is taken as the same.
-              "SMBJ13A": {"model": "D is=1e-12 n=1.05 rs=0.03 bv={breakdown} ibv=1m cjo=3n",
-                          "breakdown": {"low": 14.4, "typical": 15.15, "high": 15.9}}}
+                           "breakdown": {"low": 6.4, "typical": 6.7, "high": 7.0}}}
 
 SCHOTTKY_DIODES = {"1N5819": {"model": "D is=2e-6 n=1.05 rs=0.1 cjo=200p", "max_surge_amps": 25}}
 
 # Series resistance of the bulk capacitor: the datasheet's ESR at 100 kHz, and a guess at a
 # good one. high_scale is its +20% tolerance. The pair gives the largest surge.
-BULK_CAPACITORS = {"EEEFTA331XAP": {"esr": "160m", "low_esr": "90m", "high_scale": 1.2},
-                   "EEEFT1V470AR": {"esr": "360m", "low_esr": "210m", "high_scale": 1.2}}
+# ripple_amps is the 600 mA rating times the datasheet's 0.65 for 120 Hz, the nearest figure below 500 Hz.
+BULK_CAPACITORS = {"EEEFTA331XAP": {"esr": "160m", "low_esr": "90m", "high_scale": 1.2, "ripple_amps": 0.39}}
 
 # Output resistance of the data buffer. An estimate, not a datasheet figure.
 BUFFERS = {"SN74LV4T125PWR": {"output_ohms": (15, 40)}}
