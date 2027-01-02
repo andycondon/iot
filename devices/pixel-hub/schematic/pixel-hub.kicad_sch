@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Pixel hub")
-		(date "2027-01-01")
+		(date "2027-01-02")
 		(rev "1.1")
 	)
 	(lib_symbols
@@ -5142,7 +5142,7 @@
 		(uuid "f703f14a-e972-5b24-b727-d9721ba1a2eb")
 	)
 	(junction
-		(at 111.76 33.02)
+		(at 102.87 33.02)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "05ae1dc2-b4d9-5f11-83b1-559ed2140128")
@@ -5196,7 +5196,7 @@
 		(uuid "60ca0712-e99d-50ed-a5ec-14662031d21a")
 	)
 	(junction
-		(at 96.52 33.02)
+		(at 87.63 33.02)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "643d73a1-3ea4-5c32-b995-bc9d00624385")
@@ -5307,7 +5307,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 46.99) (xy 111.76 50.8)
+			(xy 102.87 46.99) (xy 102.87 50.8)
 		)
 		(stroke
 			(width 0)
@@ -5397,7 +5397,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 33.02) (xy 111.76 39.37)
+			(xy 102.87 33.02) (xy 102.87 39.37)
 		)
 		(stroke
 			(width 0)
@@ -5717,7 +5717,7 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 46.99) (xy 96.52 50.8)
+			(xy 87.63 46.99) (xy 87.63 50.8)
 		)
 		(stroke
 			(width 0)
@@ -5787,7 +5787,7 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 33.02) (xy 96.52 39.37)
+			(xy 87.63 33.02) (xy 87.63 39.37)
 		)
 		(stroke
 			(width 0)
@@ -7627,7 +7627,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 96.52 50.8 0)
+		(at 87.63 50.8 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7637,7 +7637,7 @@
 		(dnp no)
 		(uuid "2a814817-e196-512f-9c7e-349d2a37a209")
 		(property "Reference" "#PWR03"
-			(at 96.52 46.99 0)
+			(at 87.63 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7648,7 +7648,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 96.52 55.88 0)
+			(at 87.63 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7658,7 +7658,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 96.52 50.8 0)
+			(at 87.63 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7669,7 +7669,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 96.52 50.8 0)
+			(at 87.63 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7679,7 +7679,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 96.52 50.8 0)
+			(at 87.63 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10891,7 +10891,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 111.76 50.8 0)
+		(at 102.87 50.8 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10901,7 +10901,7 @@
 		(dnp no)
 		(uuid "aee31763-6446-5d5f-be76-947eae0d6488")
 		(property "Reference" "#PWR04"
-			(at 111.76 46.99 0)
+			(at 102.87 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10912,7 +10912,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 111.76 55.88 0)
+			(at 102.87 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10922,7 +10922,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 111.76 50.8 0)
+			(at 102.87 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10933,7 +10933,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 111.76 50.8 0)
+			(at 102.87 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10943,7 +10943,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 111.76 50.8 0)
+			(at 102.87 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12727,7 +12727,7 @@
 	)
 	(symbol
 		(lib_id "Diode:SMAJ5.0A")
-		(at 96.52 43.18 270)
+		(at 87.63 43.18 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12737,7 +12737,7 @@
 		(dnp no)
 		(uuid "fb12a45f-cadf-5464-b8b6-85971f46a51c")
 		(property "Reference" "D1"
-			(at 104.14 41.91 90)
+			(at 95.25 41.91 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12747,7 +12747,7 @@
 			)
 		)
 		(property "Value" "SMBJ5.0A"
-			(at 104.14 44.45 90)
+			(at 95.25 44.45 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12757,7 +12757,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SMB"
-			(at 96.52 43.18 0)
+			(at 87.63 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12768,7 +12768,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.smc-diodes.com/propdf/SMBJ%20SERIES%20N0193%20REV.D.pdf"
-			(at 96.52 43.18 0)
+			(at 87.63 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12779,7 +12779,7 @@
 			)
 		)
 		(property "Description" "SMC Diode Solutions 600 W unidirectional TVS, SMB; pin 1 cathode"
-			(at 96.52 43.18 0)
+			(at 87.63 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12790,7 +12790,7 @@
 			)
 		)
 		(property "MPN" "SMBJ5.0A"
-			(at 96.52 43.18 0)
+			(at 87.63 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12817,7 +12817,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
-		(at 111.76 43.18 0)
+		(at 102.87 43.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12827,7 +12827,7 @@
 		(dnp no)
 		(uuid "07e5a1b8-9bed-5633-bca5-98b7ccf38459")
 		(property "Reference" "C1"
-			(at 120.65 41.91 0)
+			(at 110.96 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12837,7 +12837,7 @@
 			)
 		)
 		(property "Value" "330uF 10V"
-			(at 120.65 44.45 0)
+			(at 110.96 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12847,7 +12847,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7"
-			(at 111.76 43.18 0)
+			(at 102.87 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12858,7 +12858,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 111.76 43.18 0)
+			(at 102.87 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12869,7 +12869,7 @@
 			)
 		)
 		(property "Description" "Aluminum electrolytic, 330 uF 10 V, 6.3 x 7.7 mm, Panasonic FT series"
-			(at 111.76 43.18 0)
+			(at 102.87 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12880,7 +12880,7 @@
 			)
 		)
 		(property "MPN" "EEEFTA331XAP"
-			(at 111.76 43.18 0)
+			(at 102.87 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13308,6 +13308,197 @@
 			(type default)
 		)
 		(uuid "139b0f94-83d2-55c9-bf9f-e2c73f1f1706")
+	)
+	(junction
+		(at 118.11 33.02)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e15a3f05-f7b1-50df-b809-9031fbccc167")
+	)
+	(wire
+		(pts
+			(xy 118.11 46.99) (xy 118.11 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f82288ff-9421-5827-9180-46810344d50f")
+	)
+	(wire
+		(pts
+			(xy 118.11 33.02) (xy 118.11 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a19888ee-0c71-5aa6-ab2e-731d694a99c7")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 118.11 50.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3ad70d18-ca79-5f79-aa83-e82db1fc7298")
+		(property "Reference" "#PWR46"
+			(at 118.11 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 118.11 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 118.11 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 118.11 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 118.11 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "78e307dd-3b28-505e-9e79-e6ddf7728d22")
+		)
+		(instances
+			(project "pixel-hub"
+				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
+					(reference "#PWR46")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 118.11 43.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1804b065-a30c-52e7-a6ef-0d2cf6423a45")
+		(property "Reference" "C3"
+			(at 126.2 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "330uF 10V"
+			(at 126.2 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7"
+			(at 118.11 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 118.11 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Aluminum electrolytic, 330 uF 10 V, 6.3 x 7.7 mm, Panasonic FT series"
+			(at 118.11 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "EEEFTA331XAP"
+			(at 118.11 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "782de9b8-5f47-5351-90bb-beea24276acd")
+		)
+		(pin "2"
+			(uuid "768bb7d1-e8b2-54b5-b8fe-3a5d4cddea14")
+		)
+		(instances
+			(project "pixel-hub"
+				(path "/8b79e0a5-1a7a-5e10-8e9a-c849cefe0039"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(sheet_instances
 		(path "/"

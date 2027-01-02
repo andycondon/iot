@@ -27,8 +27,9 @@ SCHOTTKY_DIODES = {"B340A-13-F": {"model": "D is=3.1e-6 n=1.05 rs=25m cjo=600p",
 
 # Series resistance of the bulk capacitor: the datasheet's ESR at 100 kHz, and a guess at a
 # good one. high_scale is its +20% tolerance. The pair gives the largest surge.
-# ripple_amps is the 600 mA rating times the datasheet's 0.65 for 120 Hz, the nearest figure below 500 Hz.
-BULK_CAPACITORS = {"EEEFTA331XAP": {"esr": "160m", "low_esr": "90m", "high_scale": 1.2, "ripple_amps": 0.39}}
+# ripple_amps is the rating at 100 kHz, and ripple_factors the datasheet's factor for lower frequencies.
+BULK_CAPACITORS = {"EEEFTA331XAP": {"esr": "160m", "low_esr": "90m", "high_scale": 1.2, "ripple_amps": 0.6,
+                                    "ripple_factors": {120: 0.65, 1000: 0.85, 10000: 0.95, 100000: 1}}}
 
 # Output resistance of the data buffer. An estimate, not a datasheet figure.
 BUFFERS = {"SN74LV4T125PWR": {"output_ohms": (15, 40)}}

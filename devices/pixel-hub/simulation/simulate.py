@@ -19,9 +19,9 @@ SCHEMATIC = Path(__file__).parent.parent / "schematic" / "pixel-hub.kicad_sch"
 CONNECTIONS = {
     "supply input": ["J1.1", "Q1.5", "Q1.6", "Q1.7", "Q1.8"],
     "gate": ["Q1.4", "R1.1"],
-    "5 V rail": ["Q1.1", "Q1.2", "Q1.3", "D1.1", "C1.1", "C2.1", "D2.2", "U1.14", "J2.2", "J3.2", "J4.2", "J5.2", "D4.1"],
+    "5 V rail": ["Q1.1", "Q1.2", "Q1.3", "D1.1", "C1.1", "C3.1", "C2.1", "D2.2", "U1.14", "J2.2", "J3.2", "J4.2", "J5.2", "D4.1"],
     "Pico supply": ["D2.1", "A1.39"],
-    "ground": ["J1.2", "R1.2", "D1.2", "C1.2", "C2.2", "U1.7", "J2.3", "J3.3", "J4.3", "J5.3", "D3.1", "D3.3",
+    "ground": ["J1.2", "R1.2", "D1.2", "C1.2", "C3.2", "C2.2", "U1.7", "J2.3", "J3.3", "J4.3", "J5.3", "D3.1", "D3.3",
                "Q2.1", "Q2.2", "Q2.3"],
     "PWM port": ["Q2.5", "Q2.6", "Q2.7", "Q2.8", "J5.1", "D4.2"],
     "port 1 buffer": ["U1.3", "R6.1"], "port 1 data": ["R6.2", "J2.1"],
@@ -35,8 +35,8 @@ SUPPLY_MAX = 5.25   # V, the top of the MEAN WELL supply's range
 SUPPLY_MIN = 4.75   # V, the bottom of it
 RAIL_MAX = 5.5      # V, the pixels' and the Pico's limit
 RAIL_MIN = 4.0      # V, above the 3.7 V the SK6812 needs
-PWM_HERTZ = 500
-PWM_LOADS = ((2.1, 1.5), (3, 1))  # A on J5 and A of pixels, 4 A in all at most
+# Hz, A on J5 and A of pixels, 4 A in all at most. The sign draws an estimated 1.6 to 1.9 A.
+PWM_LOADS = ((25000, 1.9, 1.5), (25000, 2.1, 1.5), (1000, 3, 1))
 POWER_VECTORS = ["time", "v(rail)", "i(Vin)", "i(Vtvs)", "i(Vpico)", "v(vin)"]
 
 
@@ -58,10 +58,13 @@ class Report:
 # --- Power input ---------------------------------------------------------------------------------
 
 def bulk(board, best, volts):
-    """C1, with its series resistance."""
-    model = board.model("C1", models.BULK_CAPACITORS)
-    return [f"C1 c1 0 {board.value('C1')} IC={volts} m={model['high_scale'] if best else 1}", "Vbulk rail cesr 0",
-            f"Resr cesr c1 {model['low_esr' if best else 'esr']}"]
+    """C1 and C3, each with its series resistance. Vbulk1 and Vbulk3 measure their currents."""
+    lines = []
+    for ref in ("C1", "C3"):
+        model, n = board.model(ref, models.BULK_CAPACITORS), ref[1]
+        lines += [f"{ref} plate{n} 0 {board.value(ref)} IC={volts} m={model['high_scale'] if best else 1}",
+                  f"Vbulk{n} rail lead{n} 0", f"Resr{n} lead{n} plate{n} {model['low_esr' if best else 'esr']}"]
+    return lines
 
 
 def power_circuit(board, volts, *, threshold="typical", breakdown="typical", jack="30m", cable="1u",
@@ -159,6 +162,11 @@ def pwm_circuit(board, volts, amps, duty, hertz, cable, pixel_amps):
         f".tran 1u {14 * period} {10 * period} 1u", ".end"])
 
 
+def ripple_limit(model, hertz):
+    """The datasheet's rating, times its factor for the nearest listed frequency below this one."""
+    return model["ripple_amps"] * max((f, factor) for f, factor in model["ripple_factors"].items() if f <= hertz)[1]
+
+
 def rms(times, values):
     """Root mean square of values over unevenly spaced times."""
     total = sum((b - a) * (x * x + x * y + y * y) / 3 for a, b, x, y in zip(times, times[1:], values, values[1:]))
@@ -166,18 +174,19 @@ def rms(times, values):
 
 
 def simulate_pwm(board, report):
-    report.section(f"PWM port at {PWM_HERTZ} Hz, with the pixels also lit")
-    limit = board.model("C1", models.BULK_CAPACITORS)["ripple_amps"]
-    for amps, pixels in PWM_LOADS:
+    report.section("PWM port, with the pixels also lit")
+    for hertz, amps, pixels in PWM_LOADS:
         corners = list(product((0.1, 0.25, 0.5, 0.75, 0.9), ("0.5u", "2u")))
-        jobs = [(pwm_circuit(board, SUPPLY_MIN, amps, duty, PWM_HERTZ, cable, pixels), ["time", "v(rail)", "i(Vbulk)"])
-                for duty, cable in corners]
-        results = run_all(jobs)
-        ripple = max(rms(r["time"], r["i(Vbulk)"]) for r in results)
+        vectors = ["time", "v(rail)", "i(Vbulk1)", "i(Vbulk3)"]
+        results = run_all([(pwm_circuit(board, SUPPLY_MIN, amps, duty, hertz, cable, pixels), vectors)
+                           for duty, cable in corners])
+        ripple = max(rms(r["time"], r[name]) for r in results for name in vectors[2:])
+        limit = min(ripple_limit(board.model(ref, models.BULK_CAPACITORS), hertz) for ref in ("C1", "C3"))
         low, high = min(min(r["v(rail)"]) for r in results), max(max(r["v(rail)"]) for r in results)
-        report.check(f"{amps} A light, {pixels} A of pixels", low > RAIL_MIN and high < RAIL_MAX and ripple < limit,
+        report.check(f"{hertz} Hz, {amps} A light, {pixels} A of pixels",
+                     low > RAIL_MIN and high < RAIL_MAX and ripple < limit,
                      f"5 V rail from {low:.2f} to {high:.2f} V on a {SUPPLY_MIN} V supply, "
-                     f"C1 carries {ripple * 1e3:.0f} mA of ripple (limit {limit * 1e3:.0f})")
+                     f"C1 and C3 carry {ripple * 1e3:.0f} mA of ripple each (limit {limit * 1e3:.0f})")
 
 
 # --- Pixel data ----------------------------------------------------------------------------------

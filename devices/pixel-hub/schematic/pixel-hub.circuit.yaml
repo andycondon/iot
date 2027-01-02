@@ -13,7 +13,8 @@ parts:
   R1: {line: bom_x8q7gc, value: 4.7k}    # Q1's gate to ground
   # The board's 5 V
   D1: bom_axr1kz                         # over-voltage TVS, 5 V: 1 cathode, 2 anode
-  C1: {line: bom_1y5kff, value: 330 uF 10 V}  # bulk capacitor: 1 plus, 2 minus
+  C1: {line: bom_1y5kff, value: 330 uF 10 V}  # bulk capacitors, a pair: 1 plus, 2 minus
+  C3: {line: bom_1y5kff, value: 330 uF 10 V}
   D2: bom_gnn84k                         # Pico power diode: 1 cathode, 2 anode
 
   # Pico and level shifter
@@ -65,7 +66,7 @@ nets:
   # Power
   VIN: [J1.1, Q1.D]
   GATE: [Q1.G, R1.1]
-  +5V: [Q1.S, D1.1, C1.1, D2.2, U1.VCC, C2.1, J2.2, J3.2, J4.2, J5.2, D4.1, TP1.1]
+  +5V: [Q1.S, D1.1, C1.1, C3.1, D2.2, U1.VCC, C2.1, J2.2, J3.2, J4.2, J5.2, D4.1, TP1.1]
   VSYS: [D2.1, A1.VSYS]
   +3V3: [A1.3V3 (OUT), TP2.1]            # the Pico's own 3.3 V output
   GND:
@@ -73,6 +74,7 @@ nets:
     - R1.2
     - D1.2
     - C1.2
+    - C3.2
     - A1.GND                             # every ground pin of the Pico
     - A1.GND / AGND
     - U1.GND
