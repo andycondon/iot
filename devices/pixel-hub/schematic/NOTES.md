@@ -13,8 +13,7 @@ v1.0, a larger board for a 5 to 12 V supply with two I2C ports, is in this repos
 ## Before ordering
 
 - [ ] Print the board 1:1 on paper and lay the real parts on it.
-- [x] Measure what the sign gets from its own dimmer: 4.4 V and 1.3 A at full brightness, dimmed by PWM at about 15 kHz.
-- [ ] Note which of the sign's wires is positive.
+- [x] Measure what the sign gets from its own dimmer: 4.4 V and 1.3 A at full brightness, dimmed by PWM at about 15 kHz. Red is positive.
 - [ ] Check J1's three plated slots in OSH Park's preview. Its rules for them are unconfirmed.
 
 ## Using it
@@ -22,7 +21,7 @@ v1.0, a larger board for a 5 to 12 V supply with two I2C ports, is in this repos
 - **5 V only, centre pin positive.** A higher voltage would destroy the Pico and the pixels.
 - **The ports share the supply.** With a 4 A supply, that is 4 A for the pixels, the PWM port and the Pico together. The jack is rated 5 A.
 - **Pixel ports (J2 to J4)** are data, 5 V, ground. They are rated 3 A and have no fuse. Where a board runs unattended, put an inline fuse in the pixel cable's 5 V wire, close to the board: about 2 A for a pixel stick, 4 A for a 1 m strip. A 4 A fuse protects the cable, not the 3 A header.
-- **The PWM port (J5)** uses the same header: pin 1 is the switched negative, pin 2 is 5 V, pin 3 is ground. Connect a light between pins 1 and 2. It is rated 3 A. D4 sits across it, so it can also run a brushed motor, such as a small pump, a relay or a solenoid: up to 3 A at half speed or more, and up to 1.5 A at any speed. D4 carries the current while Q2 is off, so it runs hottest at low speeds. Switch anything with its own electronics, such as a brushless pump, fully on or off, with no PWM.
+- **The PWM port (J5)** uses the same header: pin 1 is the switched negative, pin 2 is 5 V, pin 3 is ground. Connect a light between pins 1 and 2: the sign's black wire to pin 1 and its red wire to pin 2. With the black wire on pin 3, it would stay on at full brightness. It is rated 3 A. D4 sits across it, so it can also run a brushed motor, such as a small pump, a relay or a solenoid: up to 3 A at half speed or more, and up to 1.5 A at any speed. D4 carries the current while Q2 is off, so it runs hottest at low speeds. Switch anything with its own electronics, such as a brushless pump, fully on or off, with no PWM.
 - **Run the PWM at about 500 Hz, and not above 1 kHz.** The switched current also flows through C1. In simulation at 500 Hz, a 3 A light puts about 260 mA of ripple through it, and it takes about 390 mA. At the 15 kHz some dimmers use, a 2 A light would put more through C1 than its rating.
 - **Cap the sign's brightness in the firmware,** at about 70% to start. The board gives it nearly 5 V, where its own dimmer gives 4.4 V, so at 100% it would draw an estimated 1.7 to 1.9 A in place of 1.3 A, and run hotter. Measure its current on the board, then adjust.
 - **A light and a pixel strip in each other's ports** won't work, but meet only 5 V, ground and a signal. Plug everything in with the power off.
